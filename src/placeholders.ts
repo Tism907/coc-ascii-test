@@ -119,3 +119,6 @@ export const PH_BATTLE_FLEE_STUN_TURNS = 3;
 /** After a loss, HP is raised to at least this fraction of max, and lust is capped. */
 export const PH_BATTLE_LOSS_HP_FRAC = 0.25;
 export const PH_BATTLE_LOSS_LUST_CAP = 75;
+
+/** Chance (0–100) that sleep-until-dawn at camp opens imp_gangabanga_explosions. */
+export const PH_CAMP_IMP_GANG_SLEEP_PCT = 20;

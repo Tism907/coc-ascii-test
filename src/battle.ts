@@ -9,7 +9,16 @@
  * wandering into you. Feral imps use the shared CoCX FeralImps rip stats —
  * no ASCII-only strafe grapple.
  */
-import { setImpContactHandler, impAt, impBumpLust, isEventPending, isGrappled, pushLog, stepImpAway } from "./game";
+import {
+  setEncounterSceneHandler,
+  setImpContactHandler,
+  impAt,
+  impBumpLust,
+  isEventPending,
+  isGrappled,
+  pushLog,
+  stepImpAway,
+} from "./game";
 import { getAppearance } from "./appearance";
 import {
   PH_BATTLE_ATTACK_HIT_PCT,
@@ -344,3 +353,5 @@ function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust"): void
 
 // The regular imp walking into the player starts a battle (replaces the old bump scene).
 setImpContactHandler((state, imp) => startBattle(state, imp));
+// Explore / Search / sleep invasion → open ripped encounter scenes (then `[do combat]`).
+setEncounterSceneHandler((state, rng, sceneId) => openScene(state, rng, sceneId));

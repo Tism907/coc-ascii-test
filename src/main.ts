@@ -17,6 +17,7 @@ import {
   feralImps,
   isGrappled,
   keyToDir,
+  maybeCampSleepInvasion,
   searchHere,
   takeMapExitByDir,
   tickGrapple,
@@ -207,7 +208,11 @@ function handleCampAction(action: CampAction): void {
   if (action === "sleep") {
     if (sleepUntilDawn(state)) {
       closeActionPickers();
-      setStatus("Slept until dawn.");
+      if (maybeCampSleepInvasion(state, rng)) {
+        setStatus("Something invades your sleep!");
+      } else {
+        setStatus("Slept until dawn.");
+      }
     }
     paint();
     return;

@@ -32,9 +32,18 @@ export const DISTRICTS: Record<DistrictId, DistrictDef> = {
     id: "camp",
     name: "Camp",
     locationTags: "camp",
+    // Walk chance stays 0 (see encounterChanceAt); Search / sleep use this pool.
     encounterChance: 0,
     dangerBonus: 0,
-    encounters: [],
+    encounters: [
+      {
+        id: "imp_gang",
+        weight: 100,
+        monster: "ImpGang",
+        minLevel: 0,
+        scene: "imp_gangabanga_explosions",
+      },
+    ],
   },
   forest_outer: {
     id: "forest_outer",
@@ -43,9 +52,11 @@ export const DISTRICTS: Record<DistrictId, DistrictDef> = {
     encounterChance: 7,
     dangerBonus: 0,
     encounters: [
-      { id: "imp", weight: 50, monster: "imp", minLevel: 0 },
-      { id: "feral", weight: 30, monster: "feral", minLevel: 0 },
+      { id: "imp", weight: 45, monster: "imp", minLevel: 0 },
+      { id: "feral", weight: 25, monster: "feral", minLevel: 0 },
       { id: "goblin", weight: 10, monster: "Goblin", minLevel: 0 },
+      { id: "imp_lord", weight: 10, monster: "ImpLord", minLevel: 0, scene: "imp_lord_encounter" },
+      { id: "imp_pack", weight: 10, monster: "ImpPack", minLevel: 0, scene: "imp_pack_encounter" },
     ],
   },
   lake: {
@@ -55,9 +66,11 @@ export const DISTRICTS: Record<DistrictId, DistrictDef> = {
     encounterChance: 6,
     dangerBonus: 0,
     encounters: [
-      { id: "imp", weight: 55, monster: "imp", minLevel: 0 },
-      { id: "feral", weight: 25, monster: "feral", minLevel: 0 },
+      { id: "imp", weight: 45, monster: "imp", minLevel: 0 },
+      { id: "feral", weight: 20, monster: "feral", minLevel: 0 },
       { id: "goblin", weight: 15, monster: "Goblin", minLevel: 1 },
+      { id: "imp_lord", weight: 12, monster: "ImpLord", minLevel: 0, scene: "imp_lord_encounter" },
+      { id: "imp_pack", weight: 8, monster: "ImpPack", minLevel: 0, scene: "imp_pack_encounter" },
     ],
   },
   desert_outer: {
@@ -67,9 +80,12 @@ export const DISTRICTS: Record<DistrictId, DistrictDef> = {
     encounterChance: 8,
     dangerBonus: 1,
     encounters: [
-      { id: "imp", weight: 40, monster: "imp", minLevel: 0 },
-      { id: "feral", weight: 35, monster: "feral", minLevel: 0 },
-      { id: "goblin", weight: 20, monster: "Goblin", minLevel: 1 },
+      { id: "imp", weight: 30, monster: "imp", minLevel: 0 },
+      { id: "feral", weight: 25, monster: "feral", minLevel: 0 },
+      { id: "goblin", weight: 15, monster: "Goblin", minLevel: 1 },
+      { id: "imp_warlord", weight: 15, monster: "ImpWarlord", minLevel: 0, scene: "imp_warlord_encounter" },
+      { id: "imp_pack", weight: 10, monster: "ImpPack", minLevel: 0, scene: "imp_pack_encounter" },
+      { id: "imp_lord", weight: 5, monster: "ImpLord", minLevel: 0, scene: "imp_lord_encounter" },
     ],
   },
   wilds: {
@@ -79,10 +95,14 @@ export const DISTRICTS: Record<DistrictId, DistrictDef> = {
     encounterChance: 9,
     dangerBonus: 2,
     encounters: [
-      { id: "imp", weight: 30, monster: "imp", minLevel: 0 },
-      { id: "feral", weight: 30, monster: "feral", minLevel: 0 },
-      { id: "goblin", weight: 25, monster: "Goblin", minLevel: 0 },
-      { id: "imp_deep", weight: 15, monster: "feral", minLevel: 2 },
+      { id: "imp", weight: 20, monster: "imp", minLevel: 0 },
+      { id: "feral", weight: 20, monster: "feral", minLevel: 0 },
+      { id: "goblin", weight: 15, monster: "Goblin", minLevel: 0 },
+      { id: "imp_deep", weight: 10, monster: "feral", minLevel: 2 },
+      { id: "imp_warlord", weight: 12, monster: "ImpWarlord", minLevel: 0, scene: "imp_warlord_encounter" },
+      { id: "imp_overlord", weight: 10, monster: "ImpOverlord", minLevel: 0, scene: "imp_overlord_encounter" },
+      { id: "imp_pack", weight: 8, monster: "ImpPack", minLevel: 0, scene: "imp_pack_encounter" },
+      { id: "imp_lord", weight: 5, monster: "ImpLord", minLevel: 0, scene: "imp_lord_encounter" },
     ],
   },
 };

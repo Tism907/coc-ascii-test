@@ -36,6 +36,8 @@ export interface MapEncounter {
   weight: number;
   monster: string;
   minLevel: number;
+  /** When set, exploration opens this scene (narration → `[do combat]`) instead of raw fight. */
+  scene?: string;
 }
 
 export interface MapDef {

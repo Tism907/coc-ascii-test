@@ -1,15 +1,17 @@
 import { inBounds, isSolidTile, parseCamp } from "./camp-map";
 import { defaultBody } from "./scenes/body";
-import { getOverworld } from "./overworld-gen";
+import { DISTRICTS, getOverworld } from "./overworld-gen";
 import {
   availableExits,
   encounterChanceAt,
   exitAt,
+  isAtCamp,
   pickEncounter,
   recallToCamp,
   seedWorldFlags,
   syncDistrict,
   travelTo,
+  type MapEncounter,
   type MapExit,
 } from "./world";
 import { tickPregnancy } from "./pregnancy";
@@ -40,6 +42,7 @@ import {
   PH_FERAL_WANDER_MS,
   PH_FERAL_WIN_COR,
   PH_FERAL_WIN_LUST_RESET,
+  PH_CAMP_IMP_GANG_SLEEP_PCT,
   PH_EXIT_TRAVEL_MINUTES,
   PH_IMP_BUMP_COOLDOWN_STEPS,
   PH_START_DAY,
@@ -430,9 +433,30 @@ export function takeMapExitByDir(state: GameState, dir: string): boolean {
   return hit ? takeMapExit(state, hit) : false;
 }
 
+/** Opens ripped encounter scenes from explore/Search (registered from battle.ts). */
+let encounterSceneHandler: ((state: GameState, rng: Rng, sceneId: string) => boolean) | null = null;
+export function setEncounterSceneHandler(
+  fn: ((state: GameState, rng: Rng, sceneId: string) => boolean) | null,
+): void {
+  encounterSceneHandler = fn;
+}
+
+function campSearchPool(): MapEncounter[] {
+  return DISTRICTS.camp.encounters;
+}
+
+/** Start a map encounter: scene narration when present, else raw combat. */
+export function beginMapEncounter(state: GameState, rng: Rng, enc: MapEncounter): boolean {
+  if (enc.scene && encounterSceneHandler) {
+    pushLog(state, { text: `An encounter! (${enc.scene})`, kind: "system" });
+    return encounterSceneHandler(state, rng, enc.scene);
+  }
+  return startEncounterBattle(state, enc.monster);
+}
+
 /**
- * Off-camp walk encounter. Rolls district chance, spawns an ephemeral foe,
- * starts combat via the battle contact handler. Returns true if a fight began.
+ * Off-camp walk encounter. Rolls district chance, then scene or combat.
+ * Returns true if a fight or encounter scene began.
  */
 function maybeExploreEncounter(state: GameState, rng: Rng, force = false): boolean {
   if (state.battle || isGrappled(state) || isEventPending(state) || state.scene) return false;
@@ -441,23 +465,43 @@ function maybeExploreEncounter(state: GameState, rng: Rng, force = false): boole
   if (!force && rng.int(100) >= chance) return false;
   const enc = pickEncounter(state, rng.int(1000) / 1000);
   if (!enc) return false;
-  return startEncounterBattle(state, enc.monster);
+  return beginMapEncounter(state, rng, enc);
 }
 
-/** Actions → Search: force one encounter roll here (camp/strip refuse). */
+/** Actions → Search: force one encounter roll (camp uses ImpGang pool; strip refuses). */
 export function searchHere(state: GameState, rng: Rng): boolean {
   if (state.battle || isGrappled(state) || isEventPending(state) || state.scene) return false;
   const chance = encounterChanceAt(state);
-  if (chance <= 0) {
-    pushLog(state, { text: "Nothing stalks the campground right now.", kind: "system" });
+  const campOk = isAtCamp(state) && campSearchPool().length > 0;
+  if (chance <= 0 && !campOk) {
+    pushLog(state, { text: "Nothing stalks this ground right now.", kind: "system" });
     return false;
   }
   advanceClock(state, 5);
-  if (!maybeExploreEncounter(state, rng, true)) {
+  const enc = pickEncounter(state, rng.int(1000) / 1000);
+  if (!enc) {
+    pushLog(state, { text: "You search the area, but nothing answers.", kind: "system" });
+    return false;
+  }
+  if (!beginMapEncounter(state, rng, enc)) {
     pushLog(state, { text: "You search the area, but nothing answers.", kind: "system" });
     return false;
   }
   return true;
+}
+
+/**
+ * After sleep-until-dawn at camp: chance to open ImpGang night invasion scene.
+ * Call from the UI after a successful sleep.
+ */
+export function maybeCampSleepInvasion(state: GameState, rng: Rng): boolean {
+  if (!isAtCamp(state) || state.battle || isGrappled(state) || isEventPending(state) || state.scene) {
+    return false;
+  }
+  if (rng.int(100) >= PH_CAMP_IMP_GANG_SLEEP_PCT) return false;
+  const enc = campSearchPool().find((e) => e.scene === "imp_gangabanga_explosions") ?? campSearchPool()[0];
+  if (!enc) return false;
+  return beginMapEncounter(state, rng, enc);
 }
 
 function freeAdjacentTile(state: GameState): Vec | null {

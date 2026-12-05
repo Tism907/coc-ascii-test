@@ -36,18 +36,10 @@
     }
   ],
   "encounters": [
-    {
-      "id": "imp",
-      "weight": 50,
-      "monster": "imp",
-      "minLevel": 0
-    },
-    {
-      "id": "feral",
-      "weight": 30,
-      "monster": "feral",
-      "minLevel": 0
-    }
+    { "id": "imp", "weight": 45, "monster": "imp", "minLevel": 0 },
+    { "id": "feral", "weight": 25, "monster": "feral", "minLevel": 0 },
+    { "id": "imp_lord", "weight": 15, "monster": "ImpLord", "minLevel": 0, "scene": "imp_lord_encounter" },
+    { "id": "imp_pack", "weight": 15, "monster": "ImpPack", "minLevel": 0, "scene": "imp_pack_encounter" }
   ],
   "discoveredFlag": "discovered.forest_outer",
   "locationTags": "forest"

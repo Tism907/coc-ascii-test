@@ -63,7 +63,7 @@ export function actionButtonsMarkup(
   return `
     <div class="action-grid">
       ${btn("leave", "Leave", canLeave, "Map exits (portal → strip) or Leave picker")}
-      ${btn("search", "Search", canSearch, "Search this area for a fight (walk encounters also fire)")}
+      ${btn("search", "Search", canSearch, "Search for a fight (camp: Imp Gang; districts: lords/packs too)")}
       ${btn("rest", "Rest", canRest, "Rest for a chosen number of hours (camp only)")}
       ${btn("sleep", "Sleep", canRest, "Sleep until dawn (camp only)")}
       ${btn("wait", "Wait", canRest, "Pass time with no recovery (camp only)")}
@@ -657,12 +657,8 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   const exits = !inB && !inScene ? availableExits(state) : [];
   const canLeave = (exits.length > 0 || currentMapId(state) === "overworld") && !grappled;
   const canRest = !inB && !inScene && !grappled && isAtCamp(state);
-  const canSearch =
-    !inB &&
-    !inScene &&
-    !grappled &&
-    !isAtCamp(state) &&
-    currentMapId(state) !== "strip";
+  // Camp Search rolls the ImpGang pool; strip has no encounters.
+  const canSearch = !inB && !inScene && !grappled && currentMapId(state) !== "strip";
   const canRecall =
     !inB && !inScene && !grappled && currentMapId(state) === "overworld" && !isAtCamp(state);
   const mode = inB

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import "../src/battle"; // register contact → battle
-import { createGame, searchHere, tryMove } from "../src/game";
+import "../src/battle"; // register contact → battle + encounter scenes
+import {
+  beginMapEncounter,
+  createGame,
+  maybeCampSleepInvasion,
+  searchHere,
+  tryMove,
+} from "../src/game";
+import { DISTRICTS } from "../src/overworld-gen";
 import {
   districtAt,
   encounterChanceAt,
@@ -12,6 +19,7 @@ import {
   syncDistrict,
 } from "../src/world";
 import { SeededRng } from "../src/rng";
+import { library } from "../src/scenes/library";
 
 describe("overworld scale spike", () => {
   it("builds a contiguous 128×64 world with camp nest", () => {
@@ -95,5 +103,54 @@ describe("overworld scale spike", () => {
     const enc = pickEncounter(state, 0.99);
     expect(enc).toBeTruthy();
     expect(encounterChanceAt(state)).toBeGreaterThanOrEqual(9);
+  });
+
+  it("district tables include ImpLord / Warlord / Overlord / Pack / Gang scene encounters", () => {
+    const scenes = new Set(
+      Object.values(DISTRICTS).flatMap((d) => d.encounters.map((e) => e.scene).filter(Boolean)),
+    );
+    for (const id of [
+      "imp_lord_encounter",
+      "imp_warlord_encounter",
+      "imp_overlord_encounter",
+      "imp_pack_encounter",
+      "imp_gangabanga_explosions",
+    ]) {
+      expect(scenes.has(id)).toBe(true);
+      expect(library.scenes.has(id)).toBe(true);
+    }
+  });
+
+  it("forest Search can open imp_lord_encounter then ImpLord battle", () => {
+    const { state, rng } = createGame({ openingLog: false, rng: new SeededRng(1) });
+    state.player = { x: 64, y: 10 };
+    syncDistrict(state);
+    expect(districtAt(state.player.x, state.player.y)).toBe("forest_outer");
+    const lord = DISTRICTS.forest_outer.encounters.find((e) => e.id === "imp_lord")!;
+    expect(beginMapEncounter(state, rng, lord)).toBe(true);
+    // Encounter scene runs [do combat ImpLord] and drops into battle.
+    expect(state.battle).not.toBeNull();
+    expect(state.battle!.enemyKind).toBe("ImpLord");
+    expect(state.scene).toBeNull();
+  });
+
+  it("camp Search opens ImpGang night-raid scene path", () => {
+    const { state, rng } = createGame({ openingLog: false, rng: new SeededRng(3) });
+    expect(isAtCamp(state)).toBe(true);
+    expect(searchHere(state, rng)).toBe(true);
+    // Gangabanga either starts ImpGang combat or shows the lust-loss choice menu.
+    expect(state.battle != null || state.scene?.id === "imp_gangabanga_explosions").toBe(true);
+  });
+
+  it("forced sleep invasion opens ImpGang scene", () => {
+    const { state } = createGame({ openingLog: false });
+    const always = {
+      next: () => 0,
+      int: () => 0,
+      intInclusive: (min: number) => min,
+      pick: <T,>(items: T[]) => items[0]!,
+    };
+    expect(maybeCampSleepInvasion(state, always)).toBe(true);
+    expect(state.battle != null || state.scene != null).toBe(true);
   });
 });
