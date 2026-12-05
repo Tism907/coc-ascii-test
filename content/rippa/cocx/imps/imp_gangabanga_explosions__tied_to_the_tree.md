@@ -7,7 +7,7 @@ effects: []
 choices: []
 next: null
 source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/ImpScene.as:958"
-todo: 2
+todo: 0
 ---
 [if (status.ImpGangBang)][if ((player.cor < 50))]You can't tell if this is the same [monster name] as last time or not. You're not racist, but all imps look alike to you. The [monster name] surges forward, grabbing at your legs and arms and running their hands over your body. You struggle, but there are just too many to fight. The result is the same as last time...
 
@@ -44,6 +44,4 @@ Another imp-cock spasms in your throat as its owner rams deep into you. He flood
 You pass out as another tidal wave of corrupted jism spews into your hole, another load of imp-cum pours down your throat, to meet somewhere in the middle...
 
 You wake up later, still trembling with small orgasms. Cum burbles in your mouth as you breathe, and your [hair] is soaked with jism. You haven't moved since you passed out. Your arms are still tied to the log, [if ((biggestTitSize() > 0))]your bruised and throbbing tits pressed against the rough wood, [/if]and your body rests in a cooling pool of cum. You couldn't move even if your [legs] felt stronger. Your hideously bloated belly weighs you down, quivering with every orgasmic twitch that passes through you. The skin of your distended belly is drum-tight and shiny. As you slip back into unconsciousness, one last thought flits across your mind. [if ((player.cor < 50))]How long can you last in this corrupted land, when your body can be so horribly twisted by the sick pleasures of its denizens?[else]Why bother with your silly quest, when you've only scratched the surface of the pleasures this land offers you?
-[/if][do fx sexReward("cum")][do stat lib += 2][do stat cor += 3][if (!(isGoblinoid()))][do fx knockUp("PREGNANCY_IMP", ("INCUBATION_IMP" - 14))][/if][if (hasVagina())][if (todo("player.cuntChange(monster.cockArea(2), true)"))]
-[/if][else][if (todo("player.buttChange(monster.cockArea(2), true)"))]
-[/if][/if][if (combat.active)][do goto @camp][else][do goto @camp][/if]
+[/if][do fx sexReward("cum")][do stat lib += 2][do stat cor += 3][if (!(isGoblinoid()))][do fx knockUp("PREGNANCY_IMP", ("INCUBATION_IMP" - 14))][/if][if (hasVagina())][do fx cuntChange(monster_cockArea(2), true)][else][do fx buttChange(monster_cockArea(2), true)][/if][if (combat.active)][do goto @camp][else][do goto @camp][/if]

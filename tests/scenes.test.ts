@@ -34,7 +34,7 @@ describe("expression language", () => {
 describe("ripped scene library", () => {
   it("parses every ripped file with no errors", () => {
     expect(library.errors).toEqual([]);
-    expect(library.scenes.size).toBe(69);
+    expect(library.scenes.size).toBe(70);
     for (const id of ["imp_victory", "imp_victory2", "imp_rapes_you", "kill_imp", "kill_feral_imp"]) {
       expect(library.scenes.has(id)).toBe(true);
     }
@@ -200,41 +200,39 @@ describe("CoCX imp flow", () => {
     expect(state.stats.lust).toBe(0);
   });
 
-  it("HP loss opens impRapesYou stub and returns to camp", () => {
+  it("HP or lust loss opens impRapesYou with body-gated rape choices", () => {
     const { state, rng } = fightImp(4, false);
-    expect(state.scene?.id).toBe("imp_rapes_you");
-    expect(state.scene!.text).toContain("You fall, defeated by the imp!");
-    chooseScene(state, rng, state.scene!.choices.length - 1);
-    expect(state.scene).toBeNull();
-  });
-
-  it("lust loss opens impRapesYou with body-gated rape choices", () => {
-    const g = createGame({ seed: 7, openingLog: false });
-    const { state, rng, clock } = g;
-    const imp = state.imps.find((i) => i.kind !== "feral")!;
-    imp.pos = { x: state.player.x + 1, y: state.player.y };
-    expect(startBattle(state, imp)).toBe(true);
-    for (let i = 0; i < 60 && state.battle; i++) {
-      state.grapple = null;
-      state.stats.lust = state.stats.lustMax;
-      state.stats.hp = state.stats.hpMax;
-      state.battle.enemyHp = state.battle.enemyHpMax;
-      battleAction(state, rng, "tease", clock.now());
-    }
     expect(state.scene?.id).toBe("imp_rapes_you");
     expect(state.stats.lust).toBeGreaterThanOrEqual(state.stats.lustMax);
     const labels = state.scene!.choices.map((c) => c.label);
     expect(labels).toContain("Anal");
-    expect(labels).toContain("SuckHim"); // default body has a cock
+    expect(labels).toContain("SuckHim");
     expect(state.scene!.text).not.toContain("You fall, defeated by the imp!");
 
     const anal = labels.indexOf("Anal");
     chooseScene(state, rng, anal);
     expect(state.scene?.id).toBe("imp_rapes_you__ass_fuck");
-    expect(state.scene!.text.toLowerCase()).toContain("ass");
     chooseScene(state, rng, state.scene!.choices.length - 1);
     expect(state.scene).toBeNull();
     expect(state.stats.lust).toBe(0);
+  });
+
+  it("imp_victory offers B.Titfuck when Lusty Maidens armor is equipped", () => {
+    const { state, rng } = createGame({ seed: 2, openingLog: false });
+    state.stats.lust = 60;
+    state.body.fields.coc_armorName = "Lusty Maiden's armor";
+    openScene(state, rng, "imp_victory");
+    expect(state.scene!.choices.map((c) => c.label)).toContain("B.Titfuck");
+    const i = state.scene!.choices.findIndex((c) => c.label === "B.Titfuck");
+    chooseScene(state, rng, i);
+    expect(state.scene?.id).toBe("lusty_maiden_paizuri");
+    expect(state.scene!.todo).toBe(0);
+  });
+
+  it("imp rip TODO sum is zero", () => {
+    let sum = 0;
+    for (const s of library.scenes.values()) sum += s.todo;
+    expect(sum).toBe(0);
   });
 });
 

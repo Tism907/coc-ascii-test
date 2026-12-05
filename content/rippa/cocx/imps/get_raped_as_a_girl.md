@@ -7,7 +7,7 @@ effects: []
 choices: []
 next: null
 source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/ImpScene.as:2086"
-todo: 1
+todo: 0
 ---
 You collapse from exhaustion, your [vagina] beginning to soak your [armor].  You groan loudly, desperately trying to continue the fight, or flee, but the exhaustion is too much.  You close your eyes for a moment, but hearing a loud thud near your face causes you to painfully open your eyes.  You see a large bestial hoof near your face, while the other hoof is used to roll you onto your back.
 

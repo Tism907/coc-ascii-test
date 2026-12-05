@@ -57,6 +57,8 @@ export interface MonsterRuntime {
   level: number;
   cockLength: number;
   cockThickness: number;
+  /** All parsed cocks from the rip (ImpGang has three). */
+  cocks: { length: number; thickness: number }[];
   analCapacity: number;
   long: string;
   /** Battle stats derived from monsters.json (proto CoC-ish formulas). */
@@ -108,6 +110,14 @@ const KIND_TO_CLS: Record<string, string> = {
   feral: "FeralImps",
   implord: "ImpLord",
   imp_lord: "ImpLord",
+  impoverlord: "ImpOverlord",
+  imp_overlord: "ImpOverlord",
+  impwarlord: "ImpWarlord",
+  imp_warlord: "ImpWarlord",
+  imppack: "ImpPack",
+  imp_pack: "ImpPack",
+  impgang: "ImpGang",
+  imp_gang: "ImpGang",
   thief: "Thief",
   goblin: "Goblin",
   goblinassassin: "GoblinAssassin",
@@ -189,6 +199,7 @@ const MONSTER_FALLBACK: MonsterRuntime = {
   level: 1,
   cockLength: 11.5,
   cockThickness: 2.5,
+  cocks: [{ length: 11.5, thickness: 2.5 }],
   analCapacity: 40,
   long: "An imp is short, only a few feet tall.",
   cls: "Imp",
@@ -242,6 +253,7 @@ export function monsterRuntime(kindOrCls: string): MonsterRuntime {
         level: 1,
         cockLength: 12,
         cockThickness: 2.5,
+        cocks: [{ length: 12, thickness: 2.5 }],
         analCapacity: 40,
         long: MONSTER_FALLBACK.long,
         cls: "FeralImps",
@@ -252,15 +264,19 @@ export function monsterRuntime(kindOrCls: string): MonsterRuntime {
     }
     return { ...MONSTER_FALLBACK };
   }
-  // Prefer a fully-numeric cock entry (feral has several; Imp rip is often truncated).
+  // Prefer fully-numeric cock entries (feral/ImpGang have several; Imp rip is often truncated).
+  const parsedCocks = raw.cocks
+    .filter((c) => /^\s*\d+(\.\d+)?\s*,\s*\d+(\.\d+)?/.test(c))
+    .map(parseCock);
   const cockEntry =
     raw.cocks.find((c) => /^\s*\d+(\.\d+)?\s*,\s*\d+(\.\d+)?/.test(c)) ?? raw.cocks[0];
-  const cock = parseCock(cockEntry);
+  const cock = parsedCocks[0] ?? parseCock(cockEntry);
   // Imp.as uses rand(2)+11 for length in CoCX; rip truncates — keep known defaults for Imp.
   if (cls === "Imp" && (!cockEntry || /rand/i.test(cockEntry))) {
     cock.length = 11.5;
     cock.thickness = 2.5;
   }
+  const cocks = parsedCocks.length ? parsedCocks : [cock];
   const st = raw.str_tou_spe_inte ?? [];
   const str = numOr(st[0], 10);
   const tou = numOr(st[1], 10);
@@ -281,6 +297,7 @@ export function monsterRuntime(kindOrCls: string): MonsterRuntime {
     level,
     cockLength: cock.length,
     cockThickness: cock.thickness,
+    cocks,
     analCapacity: 40, // PLACEHOLDER until ass.analLooseness is modeled
     long: raw.long || MONSTER_FALLBACK.long,
     cls,

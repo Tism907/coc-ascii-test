@@ -470,7 +470,8 @@ function freeAdjacentTile(state: GameState): Vec | null {
   return null;
 }
 
-function startEncounterBattle(state: GameState, monster: string): boolean {
+/** Spawn an ephemeral foe and start combat (explore encounters + scene `[do combat X]`). */
+export function startEncounterBattle(state: GameState, monster: string, quiet = false): boolean {
   const pos = freeAdjacentTile(state) ?? { ...state.player };
   const foe: ImpActor = {
     id: `encounter-${monster}-${state.day}-${state.minuteOfDay}-${state.imps.length}`,
@@ -482,10 +483,12 @@ function startEncounterBattle(state: GameState, monster: string): boolean {
     stationary: true,
   };
   state.imps.push(foe);
-  pushLog(state, {
-    text: `Something stirs nearby (${monster})!`,
-    kind: "system",
-  });
+  if (!quiet) {
+    pushLog(state, {
+      text: `Something stirs nearby (${monster})!`,
+      kind: "system",
+    });
+  }
   if (impContactHandler?.(state, foe)) return true;
   // Handler missing (tests without battle module): leave the foe on the map.
   return false;

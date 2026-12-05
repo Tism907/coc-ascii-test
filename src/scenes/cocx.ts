@@ -27,6 +27,7 @@ export const COCX_MONSTERS: Record<string, MonsterRuntime> = {
 export function snapshotMonster(state: GameState, kind: string, hp: number, lust: number): void {
   const m = monsterRuntime(kind);
   state.flags["monster.kind"] = kind;
+  state.flags["monster.cls"] = m.cls;
   state.flags["monster.name"] = m.name;
   state.flags["monster.hp"] = hp;
   state.flags["monster.lust"] = lust;
@@ -175,10 +176,18 @@ export function cocxHelper(state: GameState, name: string, args: Value[]): Value
     case "monster_cockArea":
     case "monster_biggestCockArea": {
       const m = monsterData(state);
-      return m.cockLength * m.cockThickness;
+      const i = Math.max(0, Math.floor(num(args[0])));
+      const c = m.cocks[i] ?? m.cocks[0] ?? { length: m.cockLength, thickness: m.cockThickness };
+      if (name === "monster_biggestCockArea") {
+        return m.cocks.reduce((best, cock) => Math.max(best, cock.length * cock.thickness), c.length * c.thickness);
+      }
+      return c.length * c.thickness;
     }
-    case "monster_cockLength":
-      return monsterData(state).cockLength;
+    case "monster_cockLength": {
+      const m = monsterData(state);
+      const i = Math.max(0, Math.floor(num(args[0])));
+      return (m.cocks[i] ?? m.cocks[0])?.length ?? m.cockLength;
+    }
     case "monster_analCapacity":
       return monsterData(state).analCapacity;
     case "monster_vaginalCapacity":
@@ -187,6 +196,25 @@ export function cocxHelper(state: GameState, name: string, args: Value[]): Value
       return true;
     case "monster_hasVagina":
       return false;
+    case "monsterIs":
+    case "monster_is":
+      return monsterData(state).cls === String(args[0]);
+    case "skinDesc":
+      return String(b.skin?.desc || f.coc_skinDesc || "skin");
+    case "sleepInCabin":
+      // Proto: cabin present when camp flag set (CoCX camp.sleepInCabin()).
+      return Boolean(state.flags["camp.cabin"] || f.coc_sleepInCabin);
+    case "maxDemonBonesStored": {
+      // CoCX CampMakeWinions.maxDemonBonesStored — base 100 + perk bumps.
+      let n = 100;
+      if (state.flags["perk.BoneSoul"]) n += 100;
+      if (state.flags["perk.Equilibrium"]) n = Math.floor((n + 10) * 1.1);
+      return n;
+    }
+    case "wearingLustyMaidensArmor": {
+      const armor = String(f.coc_armorName ?? state.flags["equip.armor"] ?? "").toLowerCase();
+      return /lusty\s*maiden|lmarmor|succubus/.test(armor);
+    }
   }
   return undefined;
 }
@@ -197,6 +225,11 @@ export function cocxGet(state: GameState, path: string[]): Value {
   if (path.length === 1 && head === "hasarmor") return !state.body.fields.coc_naked;
   if (head === "perk" || head === "status") return Boolean(state.flags[`${head}.${rest.join(".")}`]);
   if (head === "item") return Number(state.flags[`item.${rest.join(".")}`] ?? 0) > 0;
+  if (head === "sceneHunter") {
+    // CoCX SceneHunter toggles; default other=true so alternate win menus appear.
+    if (rest[0] === "other") return state.flags["sceneHunter.other"] !== false;
+    return Boolean(state.flags[`sceneHunter.${rest.join(".")}`]);
+  }
   if (head === "monster") {
     if (rest[0] === "status") return Boolean(state.flags[`monster.status.${rest[1]}`]);
     if (state.battle && rest[0] === "hp") return state.battle.enemyHp;
@@ -204,6 +237,7 @@ export function cocxGet(state: GameState, path: string[]): Value {
     const v = state.flags[`monster.${rest.join(".")}`];
     if (v !== undefined) return v;
     if (rest[0] === "name") return monsterData(state).name;
+    if (rest[0] === "cls" || rest[0] === "class") return monsterData(state).cls;
     return 0;
   }
   if (head === "time") {
@@ -230,6 +264,7 @@ export function cocxGet(state: GameState, path: string[]): Value {
     if (k === "armorName") return String(f.coc_armorName ?? "clothes");
     if (k === "bodyColor") return String(f.coc_bodyColor ?? "light");
     if (k === "name") return String(f.coc_name ?? "Champion");
+    if (k === "skinDesc") return String(state.body.skin?.desc || f.coc_skinDesc || "skin");
     // Any other CoC player property (tailType, lowerBody, armorDef, tongue.type ...): read
     // body field coc_<path> when the proto has one; otherwise unknown (reported as unresolved).
     const fk = `coc_${rest.join(".")}`;

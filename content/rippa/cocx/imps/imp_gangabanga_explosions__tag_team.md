@@ -7,7 +7,7 @@ effects: []
 choices: []
 next: null
 source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/ImpScene.as:1227"
-todo: 2
+todo: 0
 ---
 [if (status.ImpGangBang)][if ((player.cor < 50))]You can't tell if this is the same [monster name] as last time or not - all imps look alike to you.  The [monster name] surges forward, grabbing at your [legs] and arms and running their hands over your body. You struggle, but there are just too many to fight. The result is the same as last time...
 
@@ -43,6 +43,4 @@ You wake up later, still trembling with small orgasms. Cum burbles in your mouth
 
 [else]Why bother with your silly quest, when you've only scratched the surface of the pleasures this land offers you?
 
-[/if][do fx sexReward("cum")][do stat lib += 2][do stat cor += 3][if (!(isGoblinoid()))][do fx knockUp("PREGNANCY_IMP", ("INCUBATION_IMP" - 14))][/if][if (hasVagina())][if (todo("player.cuntChange(monster.cockArea(2), true)"))]
-[/if][else][if (todo("player.buttChange(monster.cockArea(2), true)"))]
-[/if][/if][if (combat.active)][do goto @camp][else][do goto @camp][/if]
+[/if][do fx sexReward("cum")][do stat lib += 2][do stat cor += 3][if (!(isGoblinoid()))][do fx knockUp("PREGNANCY_IMP", ("INCUBATION_IMP" - 14))][/if][if (hasVagina())][do fx cuntChange(monster_cockArea(2), true)][else][do fx buttChange(monster_cockArea(2), true)][/if][if (combat.active)][do goto @camp][else][do goto @camp][/if]

@@ -15,6 +15,9 @@ import type { GameState, Stats } from "../types";
 import { bodyHelper, PLACEHOLDER_TAGS, type GenitalSlot } from "./body";
 import { evaluate, test, type ExprEnv, type Value } from "./expr";
 import type { Effect, Scene } from "./scene";
+import { startEncounterBattle } from "../game";
+import { snapshotMonster } from "./cocx";
+import { monsterRuntime } from "./cocx_data";
 import { library as defaultLibrary, type SceneLibrary } from "./library";
 import { COCX_FX, cocxGet, cocxHelper } from "./cocx";
 import { HELPERS } from "./cocx_data";
@@ -68,6 +71,8 @@ interface Ctx {
   env: ExprEnv;
   portrait: string | null;
   gotoNext: string | null;
+  /** When set, openScene starts this monster class instead of showing the view. */
+  startCombat: string | null;
 }
 
 /**
@@ -189,6 +194,8 @@ function runEffects(ctx: Ctx, effects: Effect[]): void {
     const rest = sp < 0 ? "" : e.slice(sp + 1).trim();
     switch (verb) {
       case "goto":
+        // Soft-resolve camp codex / external stubs so they don't block the scene.
+        if (rest.startsWith("@ext:")) break;
         ctx.gotoNext = rest;
         break;
       case "portrait":
@@ -206,10 +213,18 @@ function runEffects(ctx: Ctx, effects: Effect[]): void {
         clampStats(ctx.state.stats);
         break;
       }
-      case "combat":
-        // CoCX startCombat(new X()). The proto starts fights from the map; noted for now.
-        ctx.env.unresolved.add(`combat ${rest}`);
+      case "combat": {
+        // CoCX startCombat(new X()) / startCombat(monster).
+        const raw = rest.trim();
+        const cls =
+          !raw || raw === "monster"
+            ? String(ctx.state.flags["monster.cls"] ?? ctx.state.flags["monster.kind"] ?? "Imp")
+            : raw;
+        const m = monsterRuntime(cls);
+        snapshotMonster(ctx.state, cls, m.hpMax, m.lustStart);
+        ctx.startCombat = cls;
         break;
+      }
       case "stat":
       case "field":
       case "flag": {
@@ -549,10 +564,12 @@ export function renderSceneText(body: string, ctx: Ctx): string {
 
 // ----------------------------------------------------------------- public
 
+export type SceneRun = SceneView & { startCombat?: string | null };
+
 /** Build the view for one scene, or null if its gates fail. Mutates state (effects). */
-export function runScene(state: GameState, rng: Rng, scene: Scene): SceneView | null {
+export function runScene(state: GameState, rng: Rng, scene: Scene): SceneRun | null {
   const env = makeEnv(state, rng);
-  const ctx: Ctx = { state, rng, scene, env, portrait: scene.image, gotoNext: null };
+  const ctx: Ctx = { state, rng, scene, env, portrait: scene.image, gotoNext: null, startCombat: null };
   if (!scene.gates.every((g) => test(g, env))) return null;
   const text = renderSceneText(scene.body, ctx);
   runEffects(ctx, scene.effects);
@@ -568,6 +585,7 @@ export function runScene(state: GameState, rng: Rng, scene: Scene): SceneView | 
     unresolved: [...env.unresolved],
     todo: scene.todo,
     source: scene.source,
+    startCombat: ctx.startCombat,
   };
 }
 
@@ -589,6 +607,11 @@ export function openScene(state: GameState, rng: Rng, id: string, lib: SceneLibr
   }
   const view = runScene(state, rng, scene);
   if (!view) return false;
+  if (view.startCombat) {
+    // CoCX startCombat: drop the narration panel and enter battle.
+    state.scene = null;
+    return startEncounterBattle(state, view.startCombat, true);
+  }
   state.scene = view;
   return true;
 }

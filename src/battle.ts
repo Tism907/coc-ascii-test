@@ -320,19 +320,17 @@ function leave(state: GameState, rng: Rng, enemy: ImpActor, stunTurns: number): 
 }
 
 /**
- * Open the CoCX loss scene before post-combat lust recovery.
- * Lust-loss menus (e.g. imp_rapes_you) gate on lust >= maxOverLust(); capping
- * first made every loss look like the HP "You fall, defeated" stub.
+ * Open the CoCX loss scene with lust at max so body-gated outcome menus fire.
+ * (Prefer playable menus over CoCX's HP "You fall, defeated" stub.)
  */
-function endBattleLoss(state: GameState, rng: Rng, reason: "hp" | "lust"): void {
+function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust"): void {
   const b = state.battle;
   if (!b) return;
   const enemy = state.imps.find((i) => i.id === b.enemyId);
   const s = state.stats;
   s.hp = Math.max(s.hp, Math.ceil(s.hpMax * PH_BATTLE_LOSS_HP_FRAC));
-  // Keep lust at/above max for lust losses so outcome choice `if`s can fire.
-  // HP losses still clamp (CoCX shows the short unconscious stub).
-  if (reason === "hp") s.lust = Math.min(s.lust, PH_BATTLE_LOSS_LUST_CAP);
+  // Outcome menus (imp_rapes_you, …) gate on lust >= maxOverLust().
+  s.lust = Math.max(s.lust, s.lustMax);
   playSound("battle_lose");
   logB(state, "=== BATTLE LOST ===", "system");
   snapshotMonster(state, b.enemyKind, b.enemyHp, b.enemyLust);
@@ -340,11 +338,8 @@ function endBattleLoss(state: GameState, rng: Rng, reason: "hp" | "lust"): void 
   state.battle = null;
   if (enemy) leave(state, rng, enemy, PH_BATTLE_FLEE_STUN_TURNS);
   openScene(state, rng, lossScene);
-  // After the scene opens: if lust-loss played sexReward, lust is already 0.
-  // Otherwise (e.g. skipped to camp) clamp so overworld doesn't stay at max.
-  if (reason === "lust" && !state.scene) {
-    s.lust = Math.min(s.lust, PH_BATTLE_LOSS_LUST_CAP);
-  }
+  // sexReward zeros lust; if the scene closed immediately, clamp for overworld.
+  if (!state.scene) s.lust = Math.min(s.lust, PH_BATTLE_LOSS_LUST_CAP);
 }
 
 // The regular imp walking into the player starts a battle (replaces the old bump scene).

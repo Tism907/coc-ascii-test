@@ -7,7 +7,7 @@ effects: []
 choices: []
 next: null
 source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/ImpScene.as:2035"
-todo: 1
+todo: 0
 ---
 Unable to control your lust you fall to the ground, remove your [armor] and begin masturbating furiously.  The powerful imp saunters over to you smirking evilly as he towers over your fallen form. You look up at him nervously.  He grabs your chin with one of his clawed hands, while the other digs through his satchel.  He pulls out a vial filled with glowing green liquid, and pops the cork stopper off with his thumb. Before you can react, the demon forces open your mouth and pours the liquid in.  Instinct reacts faster than logic, and you swallow the substance as it's poured down your throat.
 
