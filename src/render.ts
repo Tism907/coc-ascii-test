@@ -20,6 +20,7 @@ import {
   isAtCamp,
 } from "./world";
 import { PC_KIND_ID, appearanceVersion, getAppearance, usableBattleImage, usableSprite, type AppearanceEntry } from "./appearance";
+import { SPRITE_1X, SPRITE_2X, integerScaleForPanel } from "./sprite-pipeline";
 import { BATTLE_ACTIONS, type BattleAction } from "./battle";
 import { getVolume, isMuted, setVolume, toggleMuted } from "./sounds";
 import type { GameState, LogKind } from "./types";
@@ -174,9 +175,11 @@ export function mountApp(root: HTMLElement): RenderHandles {
           <div class="panel-body">
             <div class="location-name">Camp</div>
             <div class="location-art" data-still>
-              <div class="still-stack">
-                <img data-still-bg alt="" hidden />
-                <img data-still-char alt="" hidden />
+              <div class="still-stack" data-still-stack-panel>
+                <img data-still-sprite alt="" hidden />
+              </div>
+              <div class="still-master-preview" data-still-master-preview hidden>
+                <img data-still-master alt="" />
               </div>
               <div class="still-actions">
                 <button type="button" class="btn" data-still-make>Make both</button>
@@ -197,14 +200,16 @@ export function mountApp(root: HTMLElement): RenderHandles {
                 <label>Endpoint <input data-still-set="endpoint" style="width: 100%;" /></label>
                 <label>Stack
                   <select data-still-stack>
-                    <option value="anima">Anima</option>
+                    <option value="novapixel">NovaPixel IL v3</option>
+                    <option value="anima">Anima (aziib 0.85)</option>
                     <option value="pony">Pony</option>
                   </select>
                 </label>
-                <label>Pony checkpoint <select data-still-ckpt style="width: 100%;"></select></label>
+                <label>Checkpoint <select data-still-ckpt style="width: 100%;"></select></label>
                 <button type="button" class="btn" data-still-ckpt-load>Load model list</button>
                 <label>Size <input data-still-set="width" size="5" /> × <input data-still-set="height" size="5" /></label>
                 <label>Steps <input data-still-set="steps" size="3" /> CFG <input data-still-set="cfg" size="3" /></label>
+                <label><input type="checkbox" data-still-use-rembg /> Legacy RemBG (old assets only)</label>
                 <button type="button" class="btn" data-still-copy>Copy prompts</button>
                 <button type="button" class="btn" data-still-refresh>Rebuild prompts</button>
               </details>
@@ -628,9 +633,37 @@ export function render(
     fitMapToWrap(handles.map);
   }
   syncBattleActions(handles.root, state);
+  renderLocationSprite(handles.root, state);
   renderLog(handles.log, state);
   renderCorruptionGauge(handles.root, state);
   renderStatsBar(handles.root, state, nowMs);
+}
+
+/** Location panel: show 72×128 / 144×256 sprite at integer scale (pixelated). */
+function renderLocationSprite(root: HTMLElement, state: GameState): void {
+  const img = root.querySelector<HTMLImageElement>("[data-still-sprite]");
+  const panel = root.querySelector<HTMLElement>("[data-still-stack-panel]");
+  if (!img || !panel) return;
+  const battle = state.battle;
+  const entry = battle
+    ? getAppearance(battle.enemyId, battle.enemyKind)
+    : getAppearance("pc", PC_KIND_ID);
+  const panelH = panel.clientHeight || 256;
+  const prefer2x = panelH >= 256 && usableBattleImage(entry, true);
+  const path = usableBattleImage(entry, Boolean(prefer2x));
+  if (!path) {
+    img.hidden = true;
+    img.removeAttribute("src");
+    return;
+  }
+  const native = prefer2x ? SPRITE_2X : SPRITE_1X;
+  const scale = integerScaleForPanel(native.h, panelH, native.w, panel.clientWidth || Infinity);
+  img.src = path;
+  img.width = native.w * scale;
+  img.height = native.h * scale;
+  img.style.width = `${native.w * scale}px`;
+  img.style.height = `${native.h * scale}px`;
+  img.hidden = false;
 }
 
 function legendText(state: GameState): string {
@@ -707,15 +740,36 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   `;
 }
 
+function battlePrefers2x(battleView: HTMLElement | null): boolean {
+  if (!battleView) return false;
+  return battleView.clientHeight >= 400;
+}
+
 function actorInner(
   entry: AppearanceEntry,
   slot: "map" | "battle" = "map",
-): { html: string; isSprite: boolean } {
-  const path = slot === "battle" ? usableBattleImage(entry) : usableSprite(entry);
-  if (path) {
-    return { html: `<img class="sprite" src="${escapeHtml(path)}" alt="" draggable="false">`, isSprite: true };
+  prefer2x = false,
+): { html: string; isSprite: boolean; is2x: boolean } {
+  if (slot === "battle") {
+    const path2x = prefer2x ? usableBattleImage(entry, true) : null;
+    const path1x = usableBattleImage(entry, false);
+    const path = path2x ?? path1x;
+    if (path) {
+      const is2x = Boolean(path2x && path === path2x);
+      const cls = is2x ? "sprite sprite--2x" : "sprite";
+      return {
+        html: `<img class="${cls}" src="${escapeHtml(path)}" alt="" width="${is2x ? 144 : 72}" height="${is2x ? 256 : 128}" draggable="false">`,
+        isSprite: true,
+        is2x,
+      };
+    }
+    return { html: escapeHtml(entry.glyph), isSprite: false, is2x: false };
   }
-  return { html: escapeHtml(entry.glyph), isSprite: false };
+  const path = usableSprite(entry);
+  if (path) {
+    return { html: `<img class="sprite" src="${escapeHtml(path)}" alt="" draggable="false">`, isSprite: true, is2x: false };
+  }
+  return { html: escapeHtml(entry.glyph), isSprite: false, is2x: false };
 }
 
 /** True when any currently visible actor has a loaded 16x16 map sprite. */
@@ -737,8 +791,9 @@ function battleSide(
   name: string,
   entry: AppearanceEntry,
   bars: [number, number, number, number, number, number],
+  prefer2x = false,
 ): string {
-  const fig = actorInner(entry, "battle");
+  const fig = actorInner(entry, "battle", prefer2x);
   const [hp, hpMax, lust, lustMax, fat, fatMax] = bars;
   return `
     <div class="battle-side ${cls}">
@@ -758,12 +813,13 @@ function renderBattleView(el: HTMLElement, state: GameState, nowMs: number): voi
   const s = state.stats;
   const pc = getAppearance("pc", PC_KIND_ID);
   const foe = getAppearance(b.enemyId, b.enemyKind);
+  const prefer2x = battlePrefers2x(el);
   const hud = formatStruggleHud(state, nowMs);
   const html = `
     <div class="battle-row">
-      ${battleSide("pc", pc.name || "You", pc, [s.hp, s.hpMax, s.lust, s.lustMax, s.fatigue, s.fatigueMax])}
+      ${battleSide("pc", pc.name || "You", pc, [s.hp, s.hpMax, s.lust, s.lustMax, s.fatigue, s.fatigueMax], prefer2x)}
       <div class="battle-vs"><div>VS</div><div class="battle-turn">Turn ${b.turn}</div></div>
-      ${battleSide("foe", b.enemyName, foe, [b.enemyHp, b.enemyHpMax, b.enemyLust, b.enemyLustMax, b.enemyFatigue, b.enemyFatigueMax])}
+      ${battleSide("foe", b.enemyName, foe, [b.enemyHp, b.enemyHpMax, b.enemyLust, b.enemyLustMax, b.enemyFatigue, b.enemyFatigueMax], prefer2x)}
     </div>
     ${hud ? `<div class="struggle-hud battle-hud">${escapeHtml(hud)}</div>` : ""}
   `;

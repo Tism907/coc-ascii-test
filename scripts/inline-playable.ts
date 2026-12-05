@@ -68,3 +68,15 @@ for (const srcDir of [path.join(root, "public", "sprites"), path.join(root, "spr
     fs.copyFileSync(src, path.join(playSprites, name));
   }
 }
+
+// Per-character palettes (~20 colors) for the sprite post chain / tooling.
+const playPalettes = path.join(outDir, "palettes");
+fs.mkdirSync(playPalettes, { recursive: true });
+const paletteSrc = path.join(root, "public", "palettes");
+if (fs.existsSync(paletteSrc)) {
+  for (const name of fs.readdirSync(paletteSrc)) {
+    const src = path.join(paletteSrc, name);
+    if (!fs.statSync(src).isFile()) continue;
+    fs.copyFileSync(src, path.join(playPalettes, name));
+  }
+}

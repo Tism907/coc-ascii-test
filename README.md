@@ -189,7 +189,7 @@ One registry (`src/appearance.ts`, data in `appearance.json`) drives how **every
 Authoring sizes (locked):
 
 - **Map sprites:** 16×16 icons. Draw these as separate silhouette tiles, not downscaled full-body renders. When any in-use appearance entry has a sprite that has loaded, the map switches to square cells (`.map--sprites`: cell width = row height = 1.05em). The fitter snaps the cell to a multiple of 16 px when that still fits, so 16×16 art stays crisp; if the box is too tight for a 16 px cell, it keeps the unsnapped size and stays pixelated. With no loaded map sprites, the glyph map keeps its current 1ch look.
-- **Battle portraits:** authored at 128 px tall, proportional width (source art is tall full bodies around 768×1344; do not crush those to 16 or 64). The battle view shows a portrait at **256 px tall (2×)** when the battle area is tall enough (~400 px), otherwise at **128 (1×)**. Scaling is pixelated, `object-fit: contain`, no distortion.
+- **Battle / location character sprites:** authored at **72×128 (1×)** and **144×256 (2×)** from a **720×1280** master (chroma-key → nearest-neighbor → palette snap). The battle view loads those files directly (pixelated, no resample). Map icons stay **16×16**. Do not browser-shrink the 720×1280 master into the UI.
 
 ### Format
 
@@ -333,12 +333,12 @@ library glob (or lazy-load it) and point the map/encounters at its ids.
   hips, butt, lower body, tail, genitals, clothes, weapon. Bands follow CoCX Appearance.as / 
   `content/cocx_data/appearance_bands.json`. Values come from body fields `coc_<name>` (seeded in
   `defaultBody()`), the same ones scenes read as `player.<name>`.
-- **Dual-layer stills** (Location panel, `src/still.ts`): location background + character overlay
-  (RemBG transparency). Default stack is **Anima** (UNET/CLIP/VAE + aziib pixel LoRA); Pony remains
-  selectable. Buttons: Make both / Location / Character. Adult tags in character positive; age tags
-  in negatives; location negatives exclude people.
+- **Dual-layer stills** (Location panel, `src/still.ts`): location background + character overlay.
+  Default stack is **NovaPixel IL v3** (720×1280, euler_ancestral/normal, 28 steps, CFG 6.5,
+  Illustrious booru tags). Character layers use green/magenta chroma key + offline post
+  (`tools/process_character_sprite.py`); RemBG is legacy-only (`useRembg`). Anima + aziib 0.85
+  remains behind `stack: "anima"`; Pony via `stack: "pony"`. Buttons: Make both / Location / Character.
   - Start ComfyUI with `--enable-cors-header "*"` (the playable is a file:// page).
-  - Needs ComfyUI_essentials RemBG nodes (`RemBGSession+`, `ImageRemoveBackground+`).
   - Endpoint, stack, size, steps and CFG are saved in the browser (localStorage).
   - Place tags: `LOCATION_TAGS` in still.ts — add a row per area as areas get wired.
 - **Wirable packets** in `content/cocx_data/`: flags, monsters, perks, status effects, helpers,

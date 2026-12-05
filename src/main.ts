@@ -42,6 +42,7 @@ import {
   type ChargenHistory,
 } from "./chargen";
 import {
+  getAppearance,
   installAppearanceApi,
   loadAppearanceFromText,
   preloadSprite,
@@ -296,7 +297,7 @@ async function reloadLook(): Promise<void> {
   paint();
 }
 
-/** Location panel: dual-layer Anima stills (location bg + RemBG character). */
+/** Location panel: NovaPixel dual stills; masters preview 1:1 (no browser shrink). */
 function bindStillControls(): void {
   const q = <T extends Element>(sel: string) => document.querySelector<T>(sel);
   const posLoc = q<HTMLTextAreaElement>("[data-still-prompt-loc]");
@@ -304,14 +305,21 @@ function bindStillControls(): void {
   const neg = q<HTMLTextAreaElement>("[data-still-negative]");
   const negLoc = q<HTMLTextAreaElement>("[data-still-negative-loc]");
   const status = q<HTMLElement>("[data-still-status]");
-  const imgBg = q<HTMLImageElement>("[data-still-bg]");
-  const imgChar = q<HTMLImageElement>("[data-still-char]");
-  if (!posLoc || !posChar || !neg || !negLoc || !status || !imgBg || !imgChar) return;
+  const masterWrap = q<HTMLElement>("[data-still-master-preview]");
+  const imgMaster = q<HTMLImageElement>("[data-still-master]");
+  if (!posLoc || !posChar || !neg || !negLoc || !status || !masterWrap || !imgMaster) return;
   let settings = loadStillSettings();
   const place = () => locationArtKey(state);
+  const charOpts = () => {
+    const battle = state.battle;
+    const entry = battle
+      ? getAppearance(battle.enemyId, battle.enemyKind)
+      : getAppearance("pc", "pc");
+    return { bg: entry.bg, greenCoded: entry.bg === "magenta" };
+  };
   const rebuild = () => {
     const loc = locationPrompt(place(), settings);
-    const ch = characterPrompt(state, settings);
+    const ch = characterPrompt(state, settings, charOpts());
     posLoc.value = loc.positive;
     negLoc.value = loc.negative;
     posChar.value = ch.positive;
@@ -333,8 +341,37 @@ function bindStillControls(): void {
     stackSel.value = settings.stack;
     stackSel.addEventListener("change", () => {
       settings = { ...settings, stack: stackSel.value as StillStack };
+      if (settings.stack === "anima") {
+        settings = {
+          ...settings,
+          steps: 30,
+          cfg: 4.5,
+          prefix: settings.prefix,
+        };
+      } else if (settings.stack === "novapixel") {
+        settings = {
+          ...settings,
+          checkpoint: settings.checkpoint || DEFAULT_STILL.checkpoint,
+          steps: 28,
+          cfg: 6.5,
+        };
+      }
       saveStillSettings(settings);
+      for (const input of document.querySelectorAll<HTMLInputElement>("[data-still-set]")) {
+        const k = input.dataset.stillSet as keyof StillSettings;
+        if (k === "steps" || k === "cfg" || k === "width" || k === "height") {
+          input.value = String(settings[k]);
+        }
+      }
       if (!posLoc.dataset.edited && !posChar.dataset.edited) rebuild();
+    });
+  }
+  const rembgBox = q<HTMLInputElement>("[data-still-use-rembg]");
+  if (rembgBox) {
+    rembgBox.checked = settings.useRembg;
+    rembgBox.addEventListener("change", () => {
+      settings = { ...settings, useRembg: rembgBox.checked };
+      saveStillSettings(settings);
     });
   }
   neg.addEventListener("change", () => {
@@ -386,9 +423,10 @@ function bindStillControls(): void {
     );
     status.textContent = "prompts copied";
   });
-  const show = (img: HTMLImageElement, url: string) => {
-    img.src = url;
-    img.hidden = false;
+  /** Masters go in the 1:1 scroll preview — never into the pixel sprite stack. */
+  const showMaster = (url: string) => {
+    imgMaster.src = url;
+    masterWrap.hidden = false;
   };
   const runLayer = async (layer: "location" | "character") => {
     if (layer === "location" && !posLoc.dataset.edited) {
@@ -397,7 +435,7 @@ function bindStillControls(): void {
       negLoc.value = loc.negative;
     }
     if (layer === "character" && !posChar.dataset.edited) {
-      const ch = characterPrompt(state, settings);
+      const ch = characterPrompt(state, settings, charOpts());
       posChar.value = ch.positive;
       neg.value = ch.negative;
     }
@@ -406,7 +444,10 @@ function bindStillControls(): void {
         ? { positive: posLoc.value, negative: negLoc.value }
         : { positive: posChar.value, negative: neg.value };
     const url = await renderStill(prompt, settings, (s) => (status.textContent = s), layer);
-    show(layer === "location" ? imgBg : imgChar, url);
+    showMaster(url);
+    if (layer === "character" && !settings.useRembg) {
+      status.textContent = "master ready — run tools/process_character_sprite.py (chroma → 72×128 / 144×256)";
+    }
   };
   const bindMake = (sel: string, layers: ("location" | "character")[]) => {
     q(sel)?.addEventListener("click", (ev) => {
@@ -416,7 +457,7 @@ function bindStillControls(): void {
         try {
           await loadModels(true);
           for (const layer of layers) await runLayer(layer);
-          status.textContent = "";
+          if (!status.textContent?.includes("process_character")) status.textContent = "";
         } catch (e: unknown) {
           status.textContent = e instanceof Error ? e.message : String(e);
         }

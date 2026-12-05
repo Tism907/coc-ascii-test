@@ -329,31 +329,55 @@ html, body {
   font-size: 11px;
 }
 
+/* Location panel: height is a multiple of 128 (256 or 384). Character
+   sprites are 72×128 / 144×256 shown at integer scale, pixelated. Never
+   browser-shrink a 720×1280 master into this slot. */
 .still-stack {
   position: relative;
   width: 100%;
-  min-height: 160px;
+  height: 256px;
+  min-height: 256px;
+  max-height: 256px;
   background: #1a1a22;
   border: 1px solid var(--log-system);
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.still-stack img {
+@media (min-height: 900px) {
+  .still-stack {
+    height: 384px;
+    min-height: 384px;
+    max-height: 384px;
+  }
+}
+
+.still-stack img[data-still-sprite] {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
-  max-height: 280px;
-  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  object-fit: none;
+  flex-shrink: 0;
 }
 
-.still-stack img[data-still-char] {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
+/* Authoring: masters stay 1:1 with scroll — never max-height shrink. */
+.still-master-preview {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--log-system);
+  background: #121218;
+  margin-top: 4px;
+}
+.still-master-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  image-rendering: auto;
 }
 
 .still-actions {
@@ -602,29 +626,42 @@ button.action-btn:disabled {
   user-select: none;
 }
 
-/* Portraits are authored 128px tall (proportional width). Show at 128 (1x),
-   or 256 (2x) when the battle view is tall enough for two 256-tall figures
-   plus name and bars (~400px). Glyphs keep the clamp above. */
+/* Battle sprites are authored files at 72×128 (1×) / 144×256 (2×).
+   Load the matching file and display at native size — pixelated, no resample. */
 .battle-fig:has(.sprite) {
+  width: 72px;
   height: 128px;
   min-height: 128px;
 }
 
 .battle-fig .sprite {
+  width: 72px;
   height: 128px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+  object-fit: fill;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
   flex-shrink: 0;
+}
+
+.battle-fig:has(.sprite--2x) {
+  width: 144px;
+  height: 256px;
+  min-height: 256px;
+}
+
+.battle-fig .sprite--2x {
+  width: 144px;
+  height: 256px;
 }
 
 @container battle (min-height: 400px) {
   .battle-fig:has(.sprite) {
+    width: 144px;
     height: 256px;
     min-height: 256px;
   }
   .battle-fig .sprite {
+    width: 144px;
     height: 256px;
   }
 }

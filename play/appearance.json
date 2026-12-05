@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "_help": "Edit, save, then press R in the game (or click Reload look). From a double-clicked file:// page use the Load JSON button instead. Ids: pc, imp, feral (whole kind) or imp-0, feral-1, feral-2 (single actor; wins over the kind). sprite is a path relative to the HTML, e.g. sprites/imp.png. Empty sprite = glyph.",
+  "_help": "Edit, save, then press R in the game (or click Reload look). From a double-clicked file:// page use the Load JSON button instead. Ids: pc, imp, feral (whole kind) or imp-0, feral-1, feral-2 (single actor; wins over the kind). sprite = 16x16 map icon. portrait = 72x128, portrait2x = 144x256. bg = green|magenta chroma key for still gen (magenta when the figure is green-coded). palette = palettes/<id>.json.",
   "entries": [
-    { "id": "pc",    "glyph": "@", "color": "#F2F2F2", "sprite": "sprites/pc.png", "name": "You" },
-    { "id": "imp",   "glyph": "i", "color": "#E0402A", "sprite": "sprites/imp.png", "name": "Imp" },
-    { "id": "feral", "glyph": "f", "color": "#C40808", "sprite": "", "name": "Feral imp" }
+    { "id": "pc",    "glyph": "@", "color": "#F2F2F2", "sprite": "", "portrait": "", "portrait2x": "", "bg": "green", "palette": "pc", "name": "You" },
+    { "id": "imp",   "glyph": "i", "color": "#E0402A", "sprite": "", "portrait": "sprites/imp-72x128.png", "portrait2x": "sprites/imp-144x256.png", "bg": "green", "palette": "imp", "name": "Imp" },
+    { "id": "feral", "glyph": "f", "color": "#C40808", "sprite": "", "portrait": "", "portrait2x": "", "bg": "green", "palette": "feral", "name": "Feral imp" },
+    { "id": "goblin", "glyph": "g", "color": "#3D8B37", "sprite": "", "portrait": "", "portrait2x": "", "bg": "magenta", "palette": "goblin", "name": "Goblin" }
   ]
 }

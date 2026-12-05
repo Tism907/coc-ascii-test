@@ -59,13 +59,15 @@ describe("dual-layer still prompts", () => {
     expect(loc.negative).toContain("1girl");
     expect(ch.positive).toContain("1girl");
     expect(ch.positive).toContain("adult");
+    expect(ch.positive).toContain("25 years old");
     expect(ch.positive).toContain("large breasts");
-    expect(ch.positive).toContain("white background");
+    expect(ch.positive).toContain("(green background:1.3)");
+    expect(ch.positive).not.toContain("white background");
     expect(ch.positive).not.toContain("campfire");
     expect(ch.negative).toContain("child");
   });
 
-  it("builds Anima location graph without RemBG and character graph with RemBG", () => {
+  it("builds NovaPixel graphs without RemBG by default", () => {
     const { state } = createGame();
     const loc = locationPrompt("camp", DEFAULT_STILL);
     const ch = characterPrompt(state, DEFAULT_STILL);
@@ -76,17 +78,25 @@ describe("dual-layer still prompts", () => {
     const charWf = comfyWorkflow(ch, DEFAULT_STILL, 1, "character") as Record<string, { class_type: string }>;
     const locTypes = Object.values(locWf).map((n) => n.class_type);
     const charTypes = Object.values(charWf).map((n) => n.class_type);
-    expect(locTypes).toContain("UNETLoader");
+    expect(locTypes).toContain("CheckpointLoaderSimple");
     expect(locTypes).toContain("KSampler");
     expect(locTypes).not.toContain("ImageRemoveBackground+");
-    expect(locTypes).not.toContain("CheckpointLoaderSimple");
+    expect(locTypes).not.toContain("UNETLoader");
+    expect(charTypes).not.toContain("ImageRemoveBackground+");
+    expect(charTypes).not.toContain("RemBGSession+");
+  });
+
+  it("builds Anima alternate graph when stack=anima", () => {
+    const anima = { ...DEFAULT_STILL, stack: "anima" as const };
+    const loc = locationPrompt("camp", anima);
+    const locWf = comfyWorkflow(loc, anima, 1, "location") as Record<
+      string,
+      { class_type: string; inputs?: Record<string, unknown> }
+    >;
+    expect(Object.values(locWf).map((n) => n.class_type)).toContain("UNETLoader");
     expect(locWf["2"]?.class_type).toBe("CLIPLoader");
     expect(locWf["2"]?.inputs?.type).toBe(ANIMA_CLIP_TYPE);
     expect(locWf["6"]?.inputs?.clip).toEqual(["10", 1]);
-    expect(locWf["7"]?.inputs?.clip).toEqual(["10", 1]);
-    expect(charTypes).toContain("ImageRemoveBackground+");
-    expect(charTypes).toContain("RemBGSession+");
-    expect(charTypes).toContain("JoinImageWithAlpha");
   });
 
   it("reroutes Pony+Anima-UNET checkpoint to the Anima graph (avoids CLIP None)", () => {
@@ -116,10 +126,12 @@ describe("checkpoint pick", () => {
     "Anima\\unholyDesireMixDarkSerenity_v20Anima2b.safetensors",
     "Drawing practice and TRACE\\autismmixSDXL_autismmixPony.safetensors",
     "Pony 2026\\ponyDiffusionV6XL_v6StartWithThisOne.safetensors",
+    "NovaPixelILV3.safetensors",
   ];
-  it("skips UNET-only Anima dumps and prefers a Pony base model", () => {
-    expect(pickCheckpoint(list[0], list)).toBe(list[2]);
-    expect(pickCheckpoint("ponyDiffusionV6XL.safetensors", list)).toBe(list[2]);
+  it("skips UNET-only Anima dumps and prefers NovaPixel then Pony", () => {
+    expect(pickCheckpoint(list[0], list)).toBe(list[3]);
+    expect(pickCheckpoint("NovaPixelILV3.safetensors", list)).toBe(list[3]);
+    expect(pickCheckpoint(list[2], list)).toBe(list[2]);
   });
 });
 

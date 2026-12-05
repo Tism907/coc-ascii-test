@@ -1,35 +1,44 @@
 /**
  * Dual-layer scene stills for the Location panel.
  *
- * Layer 1: location background (scenery only).
- * Layer 2: character on transparent background (Anima txt2img + RemBG).
+ * Default stack: NovaPixel IL v3 (Illustrious checkpoint) at 720×1280.
+ * Character layers use a chroma-key background (green, or magenta when the
+ * character is green-coded) and an offline post chain — not runtime RemBG.
+ * RemBG remains available only for old assets (`useRembg: true`).
  *
- * Default stack is Anima (UNET + CLIP + VAE + LoRA). Pony CheckpointLoaderSimple
- * remains available via settings.stack = "pony".
+ * Alternate stack: Anima + aziib pixel LoRA @ 0.85 (`stack: "anima"`).
+ * Pony CheckpointLoaderSimple remains via `stack: "pony"`.
  *
  * ComfyUI must allow the page's origin:
  *   python main.py --enable-cors-header "*"
- * RemBG needs ComfyUI_essentials (`RemBGSession+`, `ImageRemoveBackground+`).
  *
  * Settings live in localStorage under "stillSettings".
  */
 import type { GameState } from "./types";
 import { field, genderWord } from "./scenes/descriptors";
+import {
+  MASTER_SIZE,
+  chromaBackgroundTags,
+  resolveChromaBg,
+  type ChromaBg,
+} from "./sprite-pipeline";
 
-export type StillStack = "anima" | "pony";
+export type StillStack = "novapixel" | "anima" | "pony";
 export type StillLayer = "location" | "character";
 
 export interface StillSettings {
   endpoint: string;
   stack: StillStack;
-  /** Pony checkpoint (stack=pony). */
+  /** Illustrious / Pony checkpoint (stack=novapixel|pony). */
   checkpoint: string;
-  /** Anima UNET / CLIP / VAE / LoRA names. */
+  /** Anima UNET / CLIP / VAE / LoRA names (stack=anima alternate). */
   animaUnet: string;
   animaClip: string;
   animaVae: string;
   animaLora: string;
   animaLoraStrength: number;
+  /** Legacy RemBG for old assets only. Default off for new chroma-key pipeline. */
+  useRembg: boolean;
   rembgNode: string;
   rembgSessionNode: string;
   rembgModel: string;
@@ -39,34 +48,51 @@ export interface StillSettings {
   cfg: number;
   sampler: string;
   scheduler: string;
+  /** Illustrious / NovaPixel booru prefix (not Anima). */
   prefix: string;
+  /** Anima-only style prefix used when stack=anima. */
+  animaPrefix: string;
   style: string;
   negative: string;
   locationNegative: string;
+  /** Default chroma key for character prompts. */
+  chromaBg: ChromaBg;
 }
 
 /** Comfy CLIPLoader `type` for Anima's Qwen text encoder (not stable_diffusion). */
 export const ANIMA_CLIP_TYPE = "qwen_image";
 
+/** Default still model: NovaPixel IL v3. */
+export const NOVAPIXEL_CHECKPOINT = "NovaPixelILV3.safetensors";
+
+/** Illustrious-style booru prefix (NovaPixel). Not the Anima/aziib prefix. */
+export const NOVAPIXEL_PREFIX =
+  "masterpiece, best quality, amazing quality, pixel art, crisp pixels, limited palette, flat colors";
+
+export const ANIMA_PREFIX =
+  "masterpiece, best quality, aziib pixel style, pixel art, crisp pixel clusters, limited palette";
+
 export const DEFAULT_STILL: StillSettings = {
   endpoint: "http://127.0.0.1:8188",
-  stack: "anima",
-  checkpoint: "Pony 2026\\ponyDiffusionV6XL_v6StartWithThisOne.safetensors",
+  stack: "novapixel",
+  checkpoint: NOVAPIXEL_CHECKPOINT,
   animaUnet: "unholyDesireMixDarkSerenity_v20Anima2b.safetensors",
   animaClip: "qwen_3_06b_base.safetensors",
   animaVae: "qwen_image_vae.safetensors",
   animaLora: "Anima\\Style\\aziib pixel style anima.safetensors",
   animaLoraStrength: 0.85,
+  useRembg: false,
   rembgNode: "ImageRemoveBackground+",
   rembgSessionNode: "RemBGSession+",
   rembgModel: "isnet-anime: anime illustrations",
-  width: 768,
-  height: 1344,
-  steps: 30,
-  cfg: 4.5,
+  width: MASTER_SIZE.w,
+  height: MASTER_SIZE.h,
+  steps: 28,
+  cfg: 6.5,
   sampler: "euler_ancestral",
   scheduler: "normal",
-  prefix: "masterpiece, best quality, aziib pixel style, pixel art, crisp pixel clusters, limited palette",
+  prefix: NOVAPIXEL_PREFIX,
+  animaPrefix: ANIMA_PREFIX,
   style: "pixel art, flat colors, clean lineart",
   negative:
     "worst quality, low quality, child, loli, shota, teen, young, underage, petite child, " +
@@ -74,6 +100,7 @@ export const DEFAULT_STILL: StillSettings = {
   locationNegative:
     "worst quality, low quality, 1girl, 1boy, person, people, human, character, face, portrait, " +
     "child, loli, shota, teen, young, underage, watermark, text, signature",
+  chromaBg: "green",
 };
 
 const KEY = "stillSettings";
@@ -90,6 +117,11 @@ export function saveStillSettings(s: StillSettings): void {
   } catch {
     /* storage unavailable: settings last for this page only */
   }
+}
+
+/** Active positive prefix for the current stack. */
+export function stillPrefix(settings: StillSettings = DEFAULT_STILL): string {
+  return settings.stack === "anima" ? settings.animaPrefix : settings.prefix;
 }
 
 /** Booru-style tags for each place. Add a row when an area is wired in. */
@@ -115,7 +147,7 @@ function bandTag(v: number, bands: [number, string][], last: string): string {
   return last;
 }
 
-/** Tags describing the player (adult tags always included). */
+/** Tags describing the player (numeric adult age tags always included). */
 export function playerTags(state: GameState): string[] {
   const b = state.body;
   const num = (k: string) => Number(field(b, k)) || 0;
@@ -124,7 +156,14 @@ export function playerTags(state: GameState): string[] {
   const fem = num("femininity");
   const tags: string[] = [];
   const girl = g === "female" || g === "herm" || (g === "genderless" && fem >= 50);
-  tags.push(girl ? "1girl" : "1boy", g === "herm" ? "futanari" : "", "solo", "adult", girl ? "mature female" : "mature male");
+  tags.push(
+    girl ? "1girl" : "1boy",
+    g === "herm" ? "futanari" : "",
+    "solo",
+    "adult",
+    "25 years old",
+    girl ? "mature female" : "mature male",
+  );
   if (g === "male" && fem >= 70) tags.push("otoko no ko, feminine");
   if (g === "female" && fem < 30) tags.push("tomboy");
   tags.push(str("race") === "human" ? "human" : `${str("race")} girl`.replace(" girl", g === "male" ? " boy" : " girl"));
@@ -161,19 +200,35 @@ export interface StillPrompt {
   negative: string;
 }
 
-/** Scenery-only prompt for the location background layer. */
+export interface CharacterPromptOpts {
+  /** Per-character chroma bg override (`appearance.bg`). */
+  bg?: ChromaBg | string | null;
+  /** True when the figure itself is green-coded → force magenta key. */
+  greenCoded?: boolean;
+}
+
+/** Scenery-only prompt for the location background layer. Canvas from settings. */
 export function locationPrompt(location: string, settings: StillSettings = loadStillSettings()): StillPrompt {
   const place = LOCATION_TAGS[location.toLowerCase()] ?? location;
-  const parts = [settings.prefix, "no humans, empty scene, environment, scenery, wide shot", place, settings.style];
+  const parts = [stillPrefix(settings), "no humans, empty scene, environment, scenery, wide shot", place, settings.style];
   return { positive: parts.filter(Boolean).join(", "), negative: settings.locationNegative };
 }
 
-/** Character-only prompt (white/simple bg) for the RemBG overlay layer. */
-export function characterPrompt(state: GameState, settings: StillSettings = loadStillSettings()): StillPrompt {
-  const parts = [settings.prefix, ...playerTags(state)];
+/** Character-only prompt with chroma-key bg for the offline post chain. */
+export function characterPrompt(
+  state: GameState,
+  settings: StillSettings = loadStillSettings(),
+  opts: CharacterPromptOpts = {},
+): StillPrompt {
+  const parts = [stillPrefix(settings), ...playerTags(state)];
   const other = state.battle?.enemyName ?? (state.scene ? String(state.flags["monster.name"] ?? state.scene.npc ?? "") : "");
   if (other) parts.push(`with ${other}`, state.battle ? "fighting stance, battle" : "");
-  parts.push("full body", "standing", "(white background:1.3)", "simple background", settings.style);
+  const bg = resolveChromaBg({
+    bg: opts.bg,
+    greenCoded: opts.greenCoded,
+    fallback: settings.chromaBg,
+  });
+  parts.push("full body", "standing", ...chromaBackgroundTags(bg), settings.style);
   return { positive: parts.filter(Boolean).join(", "), negative: settings.negative };
 }
 
@@ -193,26 +248,24 @@ function baseName(path: string): string {
 
 /**
  * True when a CheckpointLoaderSimple pick is actually an Anima / Qwen diffusion
- * UNET (no embedded CLIP). Loading these via the Pony graph yields CLIP=None
- * on CLIPTextEncode (the failure on prompt 75fbee8d…).
+ * UNET (no embedded CLIP). Loading these via the Pony/NovaPixel graph yields CLIP=None.
  */
 export function isUnetOnlyCheckpoint(ckpt: string, st: StillSettings = DEFAULT_STILL): boolean {
   const b = baseName(ckpt).toLowerCase();
   const animaUnet = baseName(st.animaUnet).toLowerCase();
   if (b === animaUnet) return true;
-  // Common Anima diffusion dumps that show up under models/checkpoints/Anima/.
   if (/anima2b|unholydesiremixdarkserenity/i.test(b)) return true;
   if (/^anima[\\/]/i.test(ckpt) && /anima2b|unholydesire/i.test(b)) return true;
   return false;
 }
 
-/** Stack actually used for the graph (Pony + UNET-only ckpt → Anima). */
+/** Stack actually used for the graph (Pony/NovaPixel + UNET-only ckpt → Anima). */
 export function resolveStillStack(st: StillSettings): StillStack {
-  if (st.stack === "pony" && isUnetOnlyCheckpoint(st.checkpoint, st)) return "anima";
+  if ((st.stack === "pony" || st.stack === "novapixel") && isUnetOnlyCheckpoint(st.checkpoint, st)) return "anima";
   return st.stack;
 }
 
-function ponyGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: boolean): Record<string, unknown> {
+function checkpointGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: boolean, prefix: string): Record<string, unknown> {
   const g: Record<string, unknown> = {
     "4": { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: st.checkpoint } },
     "5": { class_type: "EmptyLatentImage", inputs: { width: st.width, height: st.height, batch_size: 1 } },
@@ -228,7 +281,7 @@ function ponyGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: boole
     "8": { class_type: "VAEDecode", inputs: { samples: ["3", 0], vae: ["4", 2] } },
   };
   if (rembg) attachRembg(g, "8", st);
-  else g["9"] = { class_type: "SaveImage", inputs: { filename_prefix: "coc_still_loc", images: ["8", 0] } };
+  else g["9"] = { class_type: "SaveImage", inputs: { filename_prefix: prefix, images: ["8", 0] } };
   return g;
 }
 
@@ -262,7 +315,7 @@ function animaGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: bool
   return g;
 }
 
-/** RemBG session → remove bg → invert mask → JoinImageWithAlpha → SaveImage. */
+/** RemBG session → remove bg → invert mask → JoinImageWithAlpha → SaveImage (legacy only). */
 function attachRembg(g: Record<string, unknown>, imageNode: string, st: StillSettings): void {
   g["20"] = {
     class_type: st.rembgSessionNode,
@@ -278,16 +331,18 @@ function attachRembg(g: Record<string, unknown>, imageNode: string, st: StillSet
   g["9"] = { class_type: "SaveImage", inputs: { filename_prefix: "coc_still_char", images: ["23", 0] } };
 }
 
-/** Build the Comfy API graph for a layer. Character layer always includes RemBG. */
+/** Build the Comfy API graph for a layer. RemBG only when useRembg (old assets). */
 export function comfyWorkflow(
   p: StillPrompt,
   st: StillSettings,
   seed: number,
   layer: StillLayer = "location",
 ): Record<string, unknown> {
-  const rembg = layer === "character";
+  const rembg = layer === "character" && st.useRembg;
   const stack = resolveStillStack(st);
-  return stack === "pony" ? ponyGraph(p, st, seed, rembg) : animaGraph(p, st, seed, rembg);
+  if (stack === "anima") return animaGraph(p, st, seed, rembg);
+  const prefix = layer === "character" ? "coc_still_char" : "coc_still_loc";
+  return checkpointGraph(p, st, seed, rembg, prefix);
 }
 
 /** Image checkpoints ComfyUI has (audio / 3D / UNET-only Anima dumps filtered out). */
@@ -300,7 +355,7 @@ export async function listCheckpoints(endpoint: string): Promise<string[]> {
   return all.filter((n) => !/^audio[\\/]|hunyuan/i.test(n) && !isUnetOnlyCheckpoint(n));
 }
 
-/** Keep the saved checkpoint if ComfyUI has it, else prefer a Pony model, else the first one. */
+/** Keep the saved checkpoint if ComfyUI has it, else prefer NovaPixel, else Pony, else first. */
 export function pickCheckpoint(saved: string, available: string[]): string {
   const usable = available.filter((a) => !isUnetOnlyCheckpoint(a));
   const pool = usable.length ? usable : available;
@@ -308,6 +363,7 @@ export function pickCheckpoint(saved: string, available: string[]): string {
   const base = (x: string) => x.split(/[\\/]/).pop()!.toLowerCase();
   return (
     pool.find((a) => base(a) === base(saved) && !isUnetOnlyCheckpoint(a)) ??
+    pool.find((a) => /novapixelilv3|novapixel/i.test(a)) ??
     pool.find((a) => /ponydiffusion/i.test(a)) ??
     pool.find((a) => /pony/i.test(a)) ??
     pool[0] ??
@@ -316,7 +372,7 @@ export function pickCheckpoint(saved: string, available: string[]): string {
 }
 
 function rembgHint(st: StillSettings): string {
-  return `RemBG failed — install ComfyUI_essentials (nodes ${st.rembgSessionNode} / ${st.rembgNode}) and the rembg Python package.`;
+  return `RemBG failed — install ComfyUI_essentials (nodes ${st.rembgSessionNode} / ${st.rembgNode}) and the rembg Python package. New assets use chroma-key post (tools/process_character_sprite.py); set useRembg only for old RemBG assets.`;
 }
 
 /** Queue the prompt, wait for it, return the image URL. Throws with a readable message. */
@@ -329,7 +385,7 @@ export async function renderStill(
   const base = st.endpoint.replace(/\/+$/, "");
   const seed = Math.floor(Math.random() * 2 ** 32);
   const stack = resolveStillStack(st);
-  if (st.stack === "pony" && stack === "anima") {
+  if ((st.stack === "pony" || st.stack === "novapixel") && stack === "anima") {
     onStatus("checkpoint is Anima UNET-only — using Anima stack (CLIP+VAE)…");
   }
   const workflow = comfyWorkflow(p, st, seed, layer);
@@ -353,12 +409,12 @@ export async function renderStill(
     } catch {
       /* not JSON */
     }
-    if (layer === "character" && /rembg|ImageRemoveBackground|RemBGSession/i.test(msg)) {
+    if (layer === "character" && st.useRembg && /rembg|ImageRemoveBackground|RemBGSession/i.test(msg)) {
       throw new Error(rembgHint(st));
     }
     if (/clip input is invalid|does not contain a valid clip/i.test(msg)) {
       throw new Error(
-        `ComfyUI CLIP is missing. Pony needs a full SDXL checkpoint (not an Anima UNET). Or set Stack to Anima. (${msg.slice(0, 180)})`,
+        `ComfyUI CLIP is missing. NovaPixel/Pony need a full checkpoint (not an Anima UNET). Or set Stack to Anima. (${msg.slice(0, 180)})`,
       );
     }
     throw new Error(`ComfyUI refused the job (${res.status}): ${msg}`);
@@ -377,12 +433,12 @@ export async function renderStill(
     const job = h[prompt_id];
     if (job?.status?.status_str === "error") {
       const blob = JSON.stringify(job.status.messages ?? []).slice(0, 400);
-      if (layer === "character" && /rembg|ImageRemoveBackground|RemBGSession/i.test(blob)) {
+      if (layer === "character" && st.useRembg && /rembg|ImageRemoveBackground|RemBGSession/i.test(blob)) {
         throw new Error(rembgHint(st));
       }
       if (/clip input is invalid|does not contain a valid clip/i.test(blob)) {
         throw new Error(
-          "ComfyUI CLIP is None. Use Stack=Anima for Anima models, or pick a full Pony SDXL checkpoint (not Anima\\…UNET).",
+          "ComfyUI CLIP is None. Use Stack=Anima for Anima models, or pick NovaPixelILV3 / a full Pony SDXL checkpoint (not Anima\\…UNET).",
         );
       }
       throw new Error(`ComfyUI job failed: ${blob || "unknown error"}`);

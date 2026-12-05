@@ -1,0 +1,160 @@
+import { describe, expect, it } from "vitest";
+import {
+  MASTER_SIZE,
+  SPRITE_1X,
+  SPRITE_2X,
+  MAP_ICON_SIZE,
+  chromaBackgroundTags,
+  chromaKeyToAlpha,
+  integerScaleForPanel,
+  nearestNeighborScale,
+  nearestPaletteColor,
+  processCharacterLayer,
+  resolveChromaBg,
+  snapToPalette,
+  type RgbaBuffer,
+} from "../src/sprite-pipeline";
+import {
+  characterPrompt,
+  comfyWorkflow,
+  DEFAULT_STILL,
+  locationPrompt,
+  NOVAPIXEL_CHECKPOINT,
+  pickCheckpoint,
+  resolveStillStack,
+  stillPrefix,
+} from "../src/still";
+import { createGame } from "../src/game";
+
+function solid(w: number, h: number, rgba: [number, number, number, number]): RgbaBuffer {
+  const data = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = rgba[0];
+    data[i + 1] = rgba[1];
+    data[i + 2] = rgba[2];
+    data[i + 3] = rgba[3];
+  }
+  return { width: w, height: h, data };
+}
+
+describe("sprite pipeline lock", () => {
+  it("locks master and sprite sizes", () => {
+    expect(MASTER_SIZE).toEqual({ w: 720, h: 1280 });
+    expect(SPRITE_1X).toEqual({ w: 72, h: 128 });
+    expect(SPRITE_2X).toEqual({ w: 144, h: 256 });
+    expect(MAP_ICON_SIZE).toEqual({ w: 16, h: 16 });
+    expect(DEFAULT_STILL.width).toBe(720);
+    expect(DEFAULT_STILL.height).toBe(1280);
+  });
+
+  it("defaults to NovaPixel IL v3 with Illustrious sampler settings", () => {
+    expect(DEFAULT_STILL.stack).toBe("novapixel");
+    expect(DEFAULT_STILL.checkpoint).toBe(NOVAPIXEL_CHECKPOINT);
+    expect(DEFAULT_STILL.steps).toBe(28);
+    expect(DEFAULT_STILL.cfg).toBe(6.5);
+    expect(DEFAULT_STILL.sampler).toBe("euler_ancestral");
+    expect(DEFAULT_STILL.scheduler).toBe("normal");
+    expect(DEFAULT_STILL.useRembg).toBe(false);
+    expect(DEFAULT_STILL.animaLoraStrength).toBe(0.85);
+    expect(stillPrefix(DEFAULT_STILL)).not.toMatch(/aziib/);
+    expect(stillPrefix({ ...DEFAULT_STILL, stack: "anima" })).toMatch(/aziib/);
+  });
+
+  it("uses green chroma tags by default and magenta for green-coded", () => {
+    expect(resolveChromaBg({})).toBe("green");
+    expect(resolveChromaBg({ greenCoded: true })).toBe("magenta");
+    expect(resolveChromaBg({ bg: "magenta" })).toBe("magenta");
+    expect(chromaBackgroundTags("green").join(" ")).toContain("(green background:1.3)");
+    expect(chromaBackgroundTags("magenta").join(" ")).toContain("(magenta background:1.3)");
+  });
+
+  it("characterPrompt uses chroma bg and numeric adult age; locationPrompt unchanged aside from canvas/prefix", () => {
+    const { state } = createGame();
+    const ch = characterPrompt(state, DEFAULT_STILL);
+    expect(ch.positive).toContain("(green background:1.3)");
+    expect(ch.positive).toContain("simple background");
+    expect(ch.positive).not.toContain("white background");
+    expect(ch.positive).toContain("25 years old");
+    expect(ch.positive).toContain("adult");
+    const mag = characterPrompt(state, DEFAULT_STILL, { greenCoded: true });
+    expect(mag.positive).toContain("(magenta background:1.3)");
+    const loc = locationPrompt("Camp", DEFAULT_STILL);
+    expect(loc.positive).toContain("campfire");
+    expect(loc.positive).not.toContain("background:1.3");
+  });
+
+  it("NovaPixel character graph has no RemBG; legacy useRembg still attaches it", () => {
+    const { state } = createGame();
+    const ch = characterPrompt(state, DEFAULT_STILL);
+    const wf = comfyWorkflow(ch, DEFAULT_STILL, 1, "character") as Record<string, { class_type: string }>;
+    const types = Object.values(wf).map((n) => n.class_type);
+    expect(types).toContain("CheckpointLoaderSimple");
+    expect(types).not.toContain("RemBGSession+");
+    expect(types).not.toContain("ImageRemoveBackground+");
+
+    const legacy = { ...DEFAULT_STILL, useRembg: true };
+    const wf2 = comfyWorkflow(ch, legacy, 1, "character") as Record<string, { class_type: string }>;
+    expect(Object.values(wf2).map((n) => n.class_type)).toContain("RemBGSession+");
+  });
+
+  it("keeps Anima alternate behind stack=anima", () => {
+    const anima = { ...DEFAULT_STILL, stack: "anima" as const };
+    expect(resolveStillStack(anima)).toBe("anima");
+    const loc = locationPrompt("camp", anima);
+    const wf = comfyWorkflow(loc, anima, 1, "location") as Record<string, { class_type: string }>;
+    expect(Object.values(wf).map((n) => n.class_type)).toContain("UNETLoader");
+  });
+
+  it("prefers NovaPixel when picking checkpoints", () => {
+    const list = [
+      "Anima\\unholyDesireMixDarkSerenity_v20Anima2b.safetensors",
+      "Pony 2026\\ponyDiffusionV6XL_v6StartWithThisOne.safetensors",
+      "NovaPixelILV3.safetensors",
+    ];
+    expect(pickCheckpoint("missing.safetensors", list)).toBe("NovaPixelILV3.safetensors");
+  });
+
+  it("chroma keys, NN-scales, snaps palette, reapplies alpha", () => {
+    const buf = solid(4, 4, [0, 255, 0, 255]);
+    // Red opaque pixel in the middle
+    const i = (1 * 4 + 1) * 4;
+    buf.data[i] = 200;
+    buf.data[i + 1] = 10;
+    buf.data[i + 2] = 10;
+    buf.data[i + 3] = 255;
+
+    chromaKeyToAlpha(buf, "green", 8);
+    expect(buf.data[3]).toBe(0);
+    expect(buf.data[i + 3]).toBe(255);
+
+    const scaled = nearestNeighborScale(buf, 2, 2);
+    expect(scaled.width).toBe(2);
+    expect(scaled.height).toBe(2);
+
+    const palette: [number, number, number][] = [
+      [255, 0, 0],
+      [0, 0, 0],
+    ];
+    expect(nearestPaletteColor([200, 10, 10], palette)).toEqual([255, 0, 0]);
+    snapToPalette(scaled, palette);
+
+    const master = solid(720, 1280, [0, 255, 0, 255]);
+    const mid = (640 * 720 + 360) * 4;
+    master.data[mid] = 180;
+    master.data[mid + 1] = 20;
+    master.data[mid + 2] = 20;
+    master.data[mid + 3] = 255;
+    const out = processCharacterLayer(master, "green", palette);
+    expect(out.sprite1x.width).toBe(72);
+    expect(out.sprite1x.height).toBe(128);
+    expect(out.sprite2x.width).toBe(144);
+    expect(out.sprite2x.height).toBe(256);
+  });
+
+  it("integer-scales sprites into 256/384 panels", () => {
+    expect(integerScaleForPanel(128, 256)).toBe(2);
+    expect(integerScaleForPanel(128, 384)).toBe(3);
+    expect(integerScaleForPanel(256, 256)).toBe(1);
+    expect(integerScaleForPanel(128, 256, 72, 100)).toBe(1);
+  });
+});
