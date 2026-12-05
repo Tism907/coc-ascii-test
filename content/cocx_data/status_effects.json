@@ -1,0 +1,2717 @@
+{
+ "TranscendentalGeneticMemory": {
+  "name": "Transcendental Genetic Memory"
+ },
+ "UnlockedFur": {
+  "name": "Unlocked Fur"
+ },
+ "UnlockedScales": {
+  "name": "Unlocked Scales"
+ },
+ "UnlockedChitin": {
+  "name": "Unlocked Chitin"
+ },
+ "UnlockedDragonScales": {
+  "name": "Unlocked Dragon Scales"
+ },
+ "Unlocked": {
+  "name": "Unlocked "
+ },
+ "UnlockedTattoed": {
+  "name": "Unlocked Tattoos"
+ },
+ "UnlockedBattleTattoed": {
+  "name": "Unlocked Battle Tattoos"
+ },
+ "UnlockedLightningTattoed": {
+  "name": "Unlocked Lightning Tattoos"
+ },
+ "UnlockedScarTattoed": {
+  "name": "Unlocked Scar Tattoos"
+ },
+ "UnlockedFishGills": {
+  "name": "Unlocked Fish Gills"
+ },
+ "UnlockedHumanLowerBody": {
+  "name": "Unlocked Human Lower Body"
+ },
+ "UnlockedHumanSkin": {
+  "name": "Unlocked Human Skin"
+ },
+ "UnlockedHumanArms": {
+  "name": "Unlocked Human Arms"
+ },
+ "UnlockedHumanFace": {
+  "name": "Unlocked Human Face"
+ },
+ "UnlockedHumanTongue": {
+  "name": "Unlocked Human Tongue"
+ },
+ "UnlockedHumanEyes": {
+  "name": "Unlocked Human Eyes"
+ },
+ "UnlockedHumanEars": {
+  "name": "Unlocked Human Ears"
+ },
+ "UnlockedHumanHair": {
+  "name": "Unlocked Human Hair"
+ },
+ "UnlockedHumanNoSkinPattern": {
+  "name": "Unlocked Human No Skin Pattern"
+ },
+ "UnlockedHumanNoGills": {
+  "name": "Unlocked Human No Gills"
+ },
+ "UnlockedHumanNoAntennae": {
+  "name": "Unlocked Human No Antennae"
+ },
+ "UnlockedHumanNoHorns": {
+  "name": "Unlocked Human No Horns"
+ },
+ "UnlockedHumanNoWings": {
+  "name": "Unlocked Human No Wings"
+ },
+ "UnlockedHumanNoTail": {
+  "name": "Unlocked Human No Tail"
+ },
+ "UnlockedHumanNoRearBody": {
+  "name": "Unlocked Human No Rear Body"
+ },
+ "UnlockedFoxLowerBody": {
+  "name": "Unlocked Fox Lower Body"
+ },
+ "UnlockedFoxArms": {
+  "name": "Unlocked Fox Arms"
+ },
+ "UnlockedFoxEars": {
+  "name": "Unlocked Fox Ears"
+ },
+ "UnlockedFoxTail": {
+  "name": "Unlocked Fox Tail"
+ },
+ "UnlockedFoxFace": {
+  "name": "Unlocked Fox Face"
+ },
+ "UnlockedFoxEyes": {
+  "name": "Unlocked Fox Eyes"
+ },
+ "UnlockedFoxTail2nd": {
+  "name": "Unlocked Fox Tail 2nd"
+ },
+ "UnlockedFoxTail3rd": {
+  "name": "Unlocked Fox Tail 3rd"
+ },
+ "UnlockedFoxTail4th": {
+  "name": "Unlocked Fox Tail 4th"
+ },
+ "UnlockedFoxTail5th": {
+  "name": "Unlocked Fox Tail 5th"
+ },
+ "UnlockedFoxTail6th": {
+  "name": "Unlocked Fox Tail 6th"
+ },
+ "UnlockedKitsuneArms": {
+  "name": "Unlocked Kitsune Arms"
+ },
+ "UnlockedDemonTail": {
+  "name": "Unlocked Demon Tail"
+ },
+ "UnlockedDemonHorns": {
+  "name": "Unlocked Demon Horns"
+ },
+ "UnlockedDemonTonuge": {
+  "name": "Unlocked Demon Tongue"
+ },
+ "UnlockedDemonHighHeels": {
+  "name": "Unlocked Demon High Heels"
+ },
+ "UnlockedDemonClawedLegs": {
+  "name": "Unlocked Demon Clawed Legs"
+ },
+ "UnlockedDemonTinyBatWings": {
+  "name": "Unlocked Tiny Bat Wings"
+ },
+ "UnlockedDemonLargeBatWings": {
+  "name": "Unlocked Large Bat Wings"
+ },
+ "UnlockedDemonLargeBatWings2": {
+  "name": "Unlocked Large Bat Wings (2nd pair)"
+ },
+ "UnlockedLizardLegs": {
+  "name": "Unlocked Lizard Legs"
+ },
+ "UnlockedLizardArms": {
+  "name": "Unlocked Lizard Arms"
+ },
+ "UnlockedLizardTail": {
+  "name": "Unlocked Lizard Tail"
+ },
+ "UnlockedLizardEyes": {
+  "name": "Unlocked Lizard Eyes"
+ },
+ "UnlockedLizardEars": {
+  "name": "Unlocked Lizard Ears"
+ },
+ "UnlockedLizardFace": {
+  "name": "Unlocked Lizard Face"
+ },
+ "UnlockedBeeAntennae": {
+  "name": "Unlocked Bee Antennae"
+ },
+ "UnlockedBeeArms": {
+  "name": "Unlocked Bee Arms"
+ },
+ "UnlockedBeeLegs": {
+  "name": "Unlocked Bee Legs"
+ },
+ "UnlockedBeeTail": {
+  "name": "Unlocked Bee Tail"
+ },
+ "UnlockedBeeWingsSmall": {
+  "name": "Unlocked Bee Wings Small"
+ },
+ "UnlockedBeeWingsLarge": {
+  "name": "Unlocked Bee Wings Large"
+ },
+ "UnlockedHarpyLegs": {
+  "name": "Unlocked Harpy Legs"
+ },
+ "UnlockedHarpyTail": {
+  "name": "Unlocked Harpy Tail"
+ },
+ "UnlockedHarpyArms": {
+  "name": "Unlocked Harpy Arms"
+ },
+ "UnlockedHarpyHair": {
+  "name": "Unlocked Feather Hair"
+ },
+ "UnlockedHarpyWings": {
+  "name": "Unlocked Harpy Wings"
+ },
+ "UnlockedElfinEars": {
+  "name": "Unlocked Elfin Ears"
+ },
+ "UnlockedSpiderFourEyes": {
+  "name": "Unlocked Spider Six Eyes"
+ },
+ "UnlockedSpiderFangs": {
+  "name": "Unlocked Spider Fangs"
+ },
+ "UnlockedSpiderArms": {
+  "name": "Unlocked Spider Arms"
+ },
+ "UnlockedSpiderLegs": {
+  "name": "Unlocked Spider Legs"
+ },
+ "UnlockedSpiderTail": {
+  "name": "Unlocked Spider Tail"
+ },
+ "UnlockedDriderLegs": {
+  "name": "Unlocked Drider Legs"
+ },
+ "UnlockedSharkTeeth": {
+  "name": "Unlocked Shark Teeth"
+ },
+ "UnlockedSharkTail": {
+  "name": "Unlocked Shark Tail"
+ },
+ "UnlockedSharkLegs": {
+  "name": "Unlocked Shark Legs"
+ },
+ "UnlockedSharkArms": {
+  "name": "Unlocked Shark Arms"
+ },
+ "UnlockedSharkFin": {
+  "name": "Unlocked Shark Fin"
+ },
+ "UnlockedDraconicX2": {
+  "name": "Unlocked Draconic Horns"
+ },
+ "UnlockedDraconicX4": {
+  "name": "Unlocked Draconic Horns (2nd pair)"
+ },
+ "UnlockedFoxTail7th": {
+  "name": "Unlocked Fox Tail 7th"
+ },
+ "UnlockedFoxTail8th": {
+  "name": "Unlocked Fox Tail 8th"
+ },
+ "UnlockedFoxTail9th": {
+  "name": "Unlocked Fox Tail 9th"
+ },
+ "UnlockedSalamanderTail": {
+  "name": "Unlocked Salamander Tail"
+ },
+ "UnlockedSalamanderLegs": {
+  "name": "Unlocked Salamander Legs"
+ },
+ "UnlockedSalamanderArms": {
+  "name": "Unlocked Salamander Arms"
+ },
+ "UnlockedSalamanderFace": {
+  "name": "Unlocked Salamander Face"
+ },
+ "UnlockedPhoenixArms": {
+  "name": "Unlocked Phoenix Arms"
+ },
+ "UnlockedPhoenixWings": {
+  "name": "Unlocked Phoenix Wings"
+ },
+ "UnlockedOrcaLegs": {
+  "name": "Unlocked Orca Legs"
+ },
+ "UnlockedOrcaArms": {
+  "name": "Unlocked Orca Arms"
+ },
+ "UnlockedOrcaTail": {
+  "name": "Unlocked Orca Tail"
+ },
+ "UnlockedOrcaEars": {
+  "name": "Unlocked Orca Ears"
+ },
+ "UnlockedOrcaFace": {
+  "name": "Unlocked Orca Face"
+ },
+ "UnlockedOrcaBlowhole": {
+  "name": "Unlocked Orca Blowhole"
+ },
+ "UnlockedSnakeTongue": {
+  "name": "Unlocked Snake Tongue"
+ },
+ "UnlockedSnakeFangs": {
+  "name": "Unlocked Snake Fangs"
+ },
+ "UnlockedSnakeLowerBody": {
+  "name": "Unlocked Snake Lower Body"
+ },
+ "UnlockedSnakeEyes": {
+  "name": "Unlocked Snake Eyes"
+ },
+ "UnlockedSnakeEars": {
+  "name": "Unlocked Snake Ears"
+ },
+ "UnlockedGorgonHair": {
+  "name": "Unlocked Gorgon Hair"
+ },
+ "UnlockedGorgonEyes": {
+  "name": "Unlocked Gorgon Eyes"
+ },
+ "UnlockedDraconicEars": {
+  "name": "Unlocked Draconic Ears"
+ },
+ "UnlockedDraconicWingsSmall": {
+  "name": "Unlocked Draconic Wings Small"
+ },
+ "UnlockedDraconicWingsLarge": {
+  "name": "Unlocked Draconic Wings Large"
+ },
+ "UnlockedDraconicWingsHuge": {
+  "name": "Unlocked Draconic Wings Huge"
+ },
+ "UnlockedDraconicEyes": {
+  "name": "Unlocked Draconic Eyes"
+ },
+ "UnlockedDraconicTongue": {
+  "name": "Unlocked Draconic Tongue"
+ },
+ "UnlockedDraconicFace": {
+  "name": "Unlocked Draconic Face"
+ },
+ "UnlockedDraconicFangs": {
+  "name": "Unlocked Draconic Fangs"
+ },
+ "UnlockedDraconicLegs": {
+  "name": "Unlocked Draconic Legs"
+ },
+ "UnlockedDraconicArms": {
+  "name": "Unlocked Draconic Arms"
+ },
+ "UnlockedDraconicTail": {
+  "name": "Unlocked Draconic Tail"
+ },
+ "UnlockedHoofedLegs": {
+  "name": "Unlocked Hoofed Legs"
+ },
+ "UnlockedCowTail": {
+  "name": "Unlocked Cow Tail"
+ },
+ "UnlockedCowEars": {
+  "name": "Unlocked Cow Ears"
+ },
+ "UnlockedCowMinotaurFace": {
+  "name": "Unlocked Cow/Minotaur Face"
+ },
+ "UnlockedCowMinotaurHorns": {
+  "name": "Unlocked Cow/Minotaur Horns"
+ },
+ "UnlockedClovenHoofedLegs": {
+  "name": "Unlocked Cloven Hoofed Legs"
+ },
+ "UnlockedGoatTail": {
+  "name": "Unlocked Goat Tail"
+ },
+ "UnlockedGoatHorns": {
+  "name": "Unlocked Goat Horns"
+ },
+ "UnlockedGoatEars": {
+  "name": "Unlocked Goat Ears"
+ },
+ "UnlockedDevilArms": {
+  "name": "Unlocked Devil Arms"
+ },
+ "UnlockedDevilFangs": {
+  "name": "Unlocked Devil Fangs"
+ },
+ "UnlockedDevilEyes": {
+  "name": "Unlocked Devil Eyes"
+ },
+ "UnlockedMantisAntennae": {
+  "name": "Unlocked Mantis Antennae"
+ },
+ "UnlockedMantisLegs": {
+  "name": "Unlocked Mantis Legs"
+ },
+ "UnlockedMantisArms": {
+  "name": "Unlocked Mantis Arms"
+ },
+ "UnlockedMantisTail": {
+  "name": "Unlocked Mantis Tail"
+ },
+ "UnlockedMantisWingsSmall": {
+  "name": "Unlocked Mantis Wings Small"
+ },
+ "UnlockedMantisWingsLarge": {
+  "name": "Unlocked Mantis Wings Large"
+ },
+ "UnlockedElfLegs": {
+  "name": "Unlocked Elf Legs"
+ },
+ "UnlockedElfArms": {
+  "name": "Unlocked Elf Arms"
+ },
+ "UnlockedElfEars": {
+  "name": "Unlocked Elf Ears"
+ },
+ "UnlockedElfEyes": {
+  "name": "Unlocked Elf Eyes"
+ },
+ "UnlockedElfHair": {
+  "name": "Unlocked Silky Hair"
+ },
+ "UnlockedElfTongue": {
+  "name": "Unlocked Elf Tongue"
+ },
+ "UnlockedOniLegs": {
+  "name": "Unlocked Oni Legs"
+ },
+ "UnlockedOniArms": {
+  "name": "Unlocked Oni Arms"
+ },
+ "UnlockedOniEyes": {
+  "name": "Unlocked Oni Eyes"
+ },
+ "UnlockedOniEars": {
+  "name": "Unlocked Oni Ears"
+ },
+ "UnlockedOniFace": {
+  "name": "Unlocked Oni Face"
+ },
+ "UnlockedOniSingleHorn": {
+  "name": "Unlocked Oni Single Horn"
+ },
+ "UnlockedOniTwinHorns": {
+  "name": "Unlocked Oni Twin Horns"
+ },
+ "UnlockedRaijuLegs": {
+  "name": "Unlocked Raiju Legs"
+ },
+ "UnlockedRaijuArms": {
+  "name": "Unlocked Raiju Arms"
+ },
+ "UnlockedRaijuTail": {
+  "name": "Unlocked Raiju Tail"
+ },
+ "UnlockedRaijuMane": {
+  "name": "Unlocked Raiju Mane"
+ },
+ "UnlockedRaijuFace": {
+  "name": "Unlocked Weasel Face"
+ },
+ "UnlockedRaijuEars": {
+  "name": "Unlocked Raiju Ears"
+ },
+ "UnlockedRaijuEyes": {
+  "name": "Unlocked Raiju Eyes"
+ },
+ "UnlockedRaijuHair": {
+  "name": "Unlocked Storm Hair"
+ },
+ "UnlockedRaijuArms2": {
+  "name": "Unlocked Raiju Arms 2"
+ },
+ "UnlockedRaijuThunderousAura": {
+  "name": "Unlocked Raiju Thunderous Aura"
+ },
+ "UnlockedBatEars": {
+  "name": "Unlocked Bat Ears"
+ },
+ "UnlockedBatWings": {
+  "name": "Unlocked Bat Wings"
+ },
+ "UnlockedBatCollar": {
+  "name": "Unlocked Bat Collar"
+ },
+ "UnlockedVampireEars": {
+  "name": "Unlocked Vampire Ears"
+ },
+ "UnlockedVampireWings": {
+  "name": "Unlocked Vampire Wings"
+ },
+ "UnlockedVampireFace": {
+  "name": "Unlocked Vampire Face"
+ },
+ "UnlockedVampireEyes": {
+  "name": "Unlocked Vampire Eyes"
+ },
+ "UnlockedPigEars": {
+  "name": "Unlocked Pig Ears"
+ },
+ "UnlockedPigTail": {
+  "name": "Unlocked Pig Tail"
+ },
+ "UnlockedPigArms": {
+  "name": "Unlocked Pig Arms"
+ },
+ "UnlockedPigFace": {
+  "name": "Unlocked Pig Face"
+ },
+ "UnlockedBoarFace": {
+  "name": "Unlocked Boar Face"
+ },
+ "UnlockedBoarArms": {
+  "name": "Unlocked Boar Arms"
+ },
+ "UnlockedOrcLegs": {
+  "name": "Unlocked Orc Legs"
+ },
+ "UnlockedOrcArms": {
+  "name": "Unlocked Orc Arms"
+ },
+ "UnlockedOrcFangs": {
+  "name": "Unlocked Orc Fangs"
+ },
+ "UnlockedOrcEyes": {
+  "name": "Unlocked Orc Eyes"
+ },
+ "UnlockedHorseFace": {
+  "name": "Unlocked Horse Face"
+ },
+ "UnlockedHorseEars": {
+  "name": "Unlocked Horse Ears"
+ },
+ "UnlockedHorseTail": {
+  "name": "Unlocked Horse Tail"
+ },
+ "UnlockedUnicornHorn": {
+  "name": "Unlocked Unicorn Horns"
+ },
+ "UnlockedAlicornWings": {
+  "name": "Unlocked Alicorn Wings"
+ },
+ "UnlockedBicornHorns": {
+  "name": "Unlocked Bicorn Horns"
+ },
+ "UnlockedNightmareWings": {
+  "name": "Unlocked Nightmare Wings"
+ },
+ "UnlockedRedPandaEars": {
+  "name": "Unlocked Red Panda Ears"
+ },
+ "UnlockedRedPandaFace": {
+  "name": "Unlocked Red Panda Face"
+ },
+ "UnlockedRedPandaArms": {
+  "name": "Unlocked Red Panda Arms"
+ },
+ "UnlockedRedPandaLegs": {
+  "name": "Unlocked Red Panda Legs"
+ },
+ "UnlockedRedPandaTail": {
+  "name": "Unlocked Red Panda Tail"
+ },
+ "UnlockedCatEars": {
+  "name": "Unlocked Cat Ears"
+ },
+ "UnlockedCatTail": {
+  "name": "Unlocked Cat Tail"
+ },
+ "UnlockedCatLegs": {
+  "name": "Unlocked Cat Legs"
+ },
+ "UnlockedCatArms": {
+  "name": "Unlocked Cat Arms"
+ },
+ "UnlockedCatFace": {
+  "name": "Unlocked Cat Face"
+ },
+ "UnlockedCatFangs": {
+  "name": "Unlocked Cat Fangs"
+ },
+ "UnlockedCatTongue": {
+  "name": "Unlocked Cat Tongue"
+ },
+ "UnlockedCatEyes": {
+  "name": "Unlocked Cat Eyes"
+ },
+ "UnlockedCheshireFace": {
+  "name": "Unlocked Cheshire Face"
+ },
+ "UnlockedCheshireSmile": {
+  "name": "Unlocked Cheshire Smile"
+ },
+ "UnlockedLionEars": {
+  "name": "Unlocked Lion Ears"
+ },
+ "UnlockedDisplacerEars": {
+  "name": "Unlocked Displacer Ears"
+ },
+ "UnlockedDisplacerEyes": {
+  "name": "Unlocked Displacer Eyes"
+ },
+ "UnlockedDisplacerArms": {
+  "name": "Unlocked Displacer Arms"
+ },
+ "UnlockedDisplacerBTentacles": {
+  "name": "Unlocked Displacer Back Tentacles"
+ },
+ "UnlockedHellcatBurningTail": {
+  "name": "Unlocked Hellcat Burning Tail"
+ },
+ "UnlockedHellcatInfernalEyes": {
+  "name": "Unlocked Hellcat Infernal Eyes"
+ },
+ "UnlockedHellcatBurningHair": {
+  "name": "Unlocked Hellcat Burning Hair"
+ },
+ "UnlockedNekomataForkedTail1": {
+  "name": "Unlocked Nekomata 1/3 Forked Tail"
+ },
+ "UnlockedNekomataForkedTail2": {
+  "name": "Unlocked Nekomata 2/3 Forked Tail"
+ },
+ "UnlockedCatTail2nd": {
+  "name": "Unlocked Cat Tail 2nd"
+ },
+ "UnlockedLionMane": {
+  "name": "Unlocked Lion Mane"
+ },
+ "UnlockedLionLegs": {
+  "name": "Unlocked Lion Legs"
+ },
+ "UnlockedLionArms": {
+  "name": "Unlocked Lion Arms"
+ },
+ "UnlockedScorpionTail": {
+  "name": "Unlocked Scorpion Tail"
+ },
+ "UnlockedManticoreTail": {
+  "name": "Unlocked Manticore Tail"
+ },
+ "UnlockedManticoreWingsSmall": {
+  "name": "Unlocked Manticore Wings Small"
+ },
+ "UnlockedManticoreWingsLarge": {
+  "name": "Unlocked Manticore Wings Large"
+ },
+ "UnlockedManticoreFace": {
+  "name": "Unlocked Manticore Face"
+ },
+ "UnlockedManticoreEyes": {
+  "name": "Unlocked Manticore Eyes"
+ },
+ "UnlockedSphinxWings": {
+  "name": "Unlocked Sphinx Wings"
+ },
+ "UnlockedSphinxArms": {
+  "name": "Unlocked Sphinx Arms"
+ },
+ "UnlockedGoo": {
+  "name": "Unlocked Goo/Siren "
+ },
+ "AdvancingCamp": {
+  "name": "AdvancingCamp"
+ },
+ "AdventureGuildQuests1": {
+  "name": "Adventure Guild Quests 1"
+ },
+ "AdventureGuildQuests2": {
+  "name": "Adventure Guild Quests 2"
+ },
+ "AdventureGuildQuests3": {
+  "name": "Adventure Guild Quests 3"
+ },
+ "AdventureGuildQuests4": {
+  "name": "Adventure Guild Quests 4"
+ },
+ "AdventureGuildQuestsCounter1": {
+  "name": "Adventure Guild Quests Counter 1"
+ },
+ "AdventureGuildQuestsCounter2": {
+  "name": "Adventure Guild Quests Counter 2"
+ },
+ "AdventureGuildQuestsCounter3": {
+  "name": "Adventure Guild Quests Counter 3"
+ },
+ "AdventureGuildQuestsCounter4": {
+  "name": "Adventure Guild Quests Counter 4"
+ },
+ "AetherTwins1": {
+  "name": "Aether Twins 1"
+ },
+ "Airweed": {
+  "name": "Airweed"
+ },
+ "AlchemicalThunderBuff": {
+  "name": "Alchemical Thunder Buff"
+ },
+ "AllNaturalOnaholeUsed": {
+  "name": "all-natural onahole used"
+ },
+ "AlrauneFlower": {
+  "name": "Alraune Flower"
+ },
+ "AlterBindScroll1": {
+  "name": "Alter Bind Scroll 1"
+ },
+ "AlterBindScroll2": {
+  "name": "Alter Bind Scroll 2"
+ },
+ "AlterBindScroll3": {
+  "name": "Alter Bind Scroll 3"
+ },
+ "AlterBindScroll4": {
+  "name": "Alter Bind Scroll 4"
+ },
+ "AlterBindScroll5": {
+  "name": "Alter Bind Scroll 5"
+ },
+ "AlvinaTraining": {
+  "name": "Alvina Training"
+ },
+ "AlvinaTraining2": {
+  "name": "Alvina Training 2"
+ },
+ "AndysSmoke": {
+  "name": "Andy's Smoke"
+ },
+ "AteEgg": {
+  "name": "ateEgg"
+ },
+ "AnemoneArousal": {
+  "name": "Anemone Arousal"
+ },
+ "ArcaneCircle": {
+  "name": "Arcane Circle"
+ },
+ "ArigeanInfected": {
+  "name": "Arigean Infected"
+ },
+ "BimboChampagne": {
+  "name": "Bimbo Champagne"
+ },
+ "Birthed": {
+  "name": "Birthed"
+ },
+ "BirthedImps": {
+  "name": "Birthed Imps"
+ },
+ "BlackCatBeer": {
+  "name": "Black Cat Beer"
+ },
+ "BlackNipples": {
+  "name": "Black Nipples"
+ },
+ "BlessedItemAtTheLake": {
+  "name": "Blessed Item At The Lake"
+ },
+ "BlessingOfDivineFera": {
+  "name": "Blessing of Divine Agency - Fera"
+ },
+ "BlessingOfDivineMarae": {
+  "name": "Blessing of Divine Agency - Marae"
+ },
+ "BloodCultivator": {
+  "name": "Blood Cultivator"
+ },
+ "BloodMage": {
+  "name": "Blood Mage"
+ },
+ "BlowjobOn": {
+  "name": "BlowjobOn"
+ },
+ "BonusACapacity": {
+  "name": "Bonus aCapacity"
+ },
+ "BonusEffectsNecroSet": {
+  "name": "Bonus Effects: Necro Set"
+ },
+ "BonusVCapacity": {
+  "name": "Bonus vCapacity"
+ },
+ "BottledMilk": {
+  "name": "Bottled Milk"
+ },
+ "BreastsMilked": {
+  "name": "Breasts Milked"
+ },
+ "BBowBroken": {
+  "name": "BBowBroken"
+ },
+ "BShieldBroken": {
+  "name": "BShieldBroken"
+ },
+ "BStaffBroken": {
+  "name": "BStaffBroken"
+ },
+ "BSwordBroken": {
+  "name": "BSwordBroken"
+ },
+ "BWhipBroken": {
+  "name": "BWhipBroken"
+ },
+ "BFlyWhiskBroken": {
+  "name": "BFlyWhiskBroken"
+ },
+ "BurpChanged": {
+  "name": "Burp Changed"
+ },
+ "ButtStretched": {
+  "name": "ButtStretched"
+ },
+ "BuyedHowlingBansheMech": {
+  "name": "Buyed Howling Banshe Mech"
+ },
+ "CancerCrabStance": {
+  "name": "Player arms are folder in a crab fashion"
+ },
+ "CanGetLunarGift": {
+  "name": "Can Get Lunar Gift"
+ },
+ "CanMeetNightmare": {
+  "name": "Can Meet Nightmare"
+ },
+ "CampAnemoneTrigger": {
+  "name": "Camp Anemone Trigger"
+ },
+ "CampMarble": {
+  "name": "Camp Marble"
+ },
+ "CampRathazul": {
+  "name": "Camp Rathazul"
+ },
+ "CampLunaMishaps1": {
+  "name": "Camp Luna Mishaps 1"
+ },
+ "CampLunaMishaps2": {
+  "name": "Camp Luna Mishaps 2"
+ },
+ "CampLunaMishaps3": {
+  "name": "Camp Luna Mishaps 3"
+ },
+ "CampSparingDinah": {
+  "name": "Camp Sparing Dinah"
+ },
+ "CampSparingNpcsTimers1": {
+  "name": "Camp Sparing Npc's Timers 1"
+ },
+ "CampSparingNpcsTimers2": {
+  "name": "Camp Sparing Npc's Timers 2"
+ },
+ "CampSparingNpcsTimers3": {
+  "name": "Camp Sparing Npc's Timers 3"
+ },
+ "CampSparingNpcsTimers4": {
+  "name": "Camp Sparing Npc's Timers 4"
+ },
+ "CampSparingNpcsTimers5": {
+  "name": "Camp Sparing Npc's Timers 5"
+ },
+ "CampSparingNpcsTimers6": {
+  "name": "Camp Sparing Npc's Timers 6"
+ },
+ "ClaraCombatRounds": {
+  "name": "Clara Combat Rounds"
+ },
+ "ClaraFoughtInCamp": {
+  "name": "Clara Fought In Camp"
+ },
+ "CockPumped": {
+  "name": "Cock Pumped"
+ },
+ "CombatFollowerAlvina": {
+  "name": "Combat Follower: Alvina"
+ },
+ "CombatFollowerAmily": {
+  "name": "Combat Follower: Amily"
+ },
+ "CombatFollowerAurora": {
+  "name": "Combat Follower: Aurora"
+ },
+ "CombatFollowerAyane": {
+  "name": "Combat Follower: Ayane"
+ },
+ "CombatFollowerEtna": {
+  "name": "Combat Follower: Etna"
+ },
+ "CombatFollowerExcellia": {
+  "name": "Combat Follower: Excellia"
+ },
+ "CombatFollowerDiana": {
+  "name": "Combat Follower: Diana"
+ },
+ "CombatFollowerDiva": {
+  "name": "Combat Follower: Diva"
+ },
+ "CombatFollowerGVampServ": {
+  "name": "Combat Follower: Ghoulish Vampire Servant"
+ },
+ "CombatFollowerKiha": {
+  "name": "Combat Follower: Kiha"
+ },
+ "CombatFollowerMidoka": {
+  "name": "Combat Follower: Midoka"
+ },
+ "CombatFollowerMitzi": {
+  "name": "Combat Follower: Mitzi"
+ },
+ "CombatFollowerNadia": {
+  "name": "Combat Follower: Nadia"
+ },
+ "CombatFollowerNeisa": {
+  "name": "Combat Follower: Neisa"
+ },
+ "CombatFollowerSiegweird": {
+  "name": "Combat Follower: Siegweird"
+ },
+ "CombatFollowerTyrantia": {
+  "name": "Combat Follower: Tyrantia"
+ },
+ "CombatFollowerZenji": {
+  "name": "Combat Follower: Zenji"
+ },
+ "CombatWounds": {
+  "name": "Combat wounds"
+ },
+ "Contraceptives": {
+  "name": "Contraceptives"
+ },
+ "CuntStretched": {
+  "name": "CuntStretched"
+ },
+ "DarkRitual": {
+  "name": "Dark Ritual"
+ },
+ "DaoOfDarkness": {
+  "name": "Dao of Darkness"
+ },
+ "DaoOfFire": {
+  "name": "Dao of Fire"
+ },
+ "DaoOfIce": {
+  "name": "Dao of Ice"
+ },
+ "DaoOfLightning": {
+  "name": "Dao of Lighting"
+ },
+ "DaoOfPoison": {
+  "name": "Dao of Poison"
+ },
+ "DaoOfWind": {
+  "name": "Dao of Wind"
+ },
+ "DaoOfBlood": {
+  "name": "Dao of Blood"
+ },
+ "DaoOfWater": {
+  "name": "Dao of Water"
+ },
+ "DaoOfEarth": {
+  "name": "Dao of Earth"
+ },
+ "DaoOfAcid": {
+  "name": "Dao of Acid"
+ },
+ "DeathPrinceGA": {
+  "name": "Death Prince Golden Armor"
+ },
+ "DeathPrinceO": {
+  "name": "Death Prince Outfit"
+ },
+ "DeathPrinceR": {
+  "name": "Death Prince Regalia"
+ },
+ "DefenseCanopy": {
+  "name": "Defense: Canopy"
+ },
+ "DeluxeOnaholeUsed": {
+  "name": "deluxe onahole used"
+ },
+ "DemonEnergyThirstFeed": {
+  "name": "demon fed from orgasm"
+ },
+ "DevilPurificationScar": {
+  "name": "Devil Purification Scar"
+ },
+ "DinahGift": {
+  "name": "Dinah Gift"
+ },
+ "DominantAlpha": {
+  "name": "Dominant Alpha"
+ },
+ "DragonBreathBoost": {
+  "name": "Dragon Breath Boost"
+ },
+ "DragonBreathCooldown": {
+  "name": "Dragon Breath Cooldown"
+ },
+ "DragonDarknessBreathCooldown": {
+  "name": "Dragon Darkness Breath Cooldown"
+ },
+ "DragonFaerieBreathCooldown": {
+  "name": "Dragon Faerie Breath Cooldown"
+ },
+ "DragonFireBreathCooldown": {
+  "name": "Dragon Fire Breath Cooldown"
+ },
+ "DragonIceBreathCooldown": {
+  "name": "Dragon Ice Breath Cooldown"
+ },
+ "DragonLightningBreathCooldown": {
+  "name": "Dragon Lightning Breath Cooldown"
+ },
+ "DragonPoisonBreathCooldown": {
+  "name": "Dragon Poison Breath Cooldown"
+ },
+ "DragonRoyalBreathCooldown": {
+  "name": "Dragon Royal Breath Cooldown"
+ },
+ "DragonWaterBreathCooldown": {
+  "name": "Dragon Water Breath Cooldown"
+ },
+ "DrunkenPower": {
+  "name": "Drunken Power"
+ },
+ "Dysfunction": {
+  "name": "dysfunction"
+ },
+ "EasterBunnyCame": {
+  "name": "Easter Bunny Cummed Eggs Out"
+ },
+ "Edryn": {
+  "name": "Edryn"
+ },
+ "Eggchest": {
+  "name": "eggchest"
+ },
+ "Eggs": {
+  "name": "eggs"
+ },
+ "ElementalEnergyConduits": {
+  "name": "Elemental Energy Conduits"
+ },
+ "ElementalPearlGolems": {
+  "name": "Elemental Pearl Golems"
+ },
+ "EmberFuckCooldown": {
+  "name": "ember fuck cooldown"
+ },
+ "EmberNapping": {
+  "name": "Ember Napping"
+ },
+ "EverRapedJojo": {
+  "name": "Ever Raped Jojo"
+ },
+ "ExcelliaChildbirth": {
+  "name": "Excellia Childbirth"
+ },
+ "ExcelliaJojo": {
+  "name": "Excellia & Jojo"
+ },
+ "Exgartuan": {
+  "name": "Exgartuan"
+ },
+ "FaerieFemFuck": {
+  "name": "Faerie Fem Fuck"
+ },
+ "FaerieFucked": {
+  "name": "Faerie Fucked"
+ },
+ "Familiar": {
+  "name": "Familiar"
+ },
+ "FappedGenderless": {
+  "name": "fapped genderless"
+ },
+ "FastingPill": {
+  "name": "Fasting Pill"
+ },
+ "Feeder": {
+  "name": "Feeder"
+ },
+ "Fertilized": {
+  "name": "Fertilized"
+ },
+ "FetishOn": {
+  "name": "fetishON"
+ },
+ "FieryBand": {
+  "name": "Fiery Band"
+ },
+ "FletchingTable": {
+  "name": "Fletching Table"
+ },
+ "FortressOfIntellect": {
+  "name": "Fortress of Intellect"
+ },
+ "FoundFactory": {
+  "name": "Found Factory"
+ },
+ "FuckedMarble": {
+  "name": "FuckedMarble"
+ },
+ "Fullness": {
+  "name": "Fullness"
+ },
+ "GazerEyeStalksPlayer": {
+  "name": "Gazer Eye Stalks Player"
+ },
+ "GlowingAsshole": {
+  "name": "Glowing Asshole"
+ },
+ "GlowingNipples": {
+  "name": "Glowing Nipples"
+ },
+ "GolemScavenge": {
+  "name": "Golem Scavenge"
+ },
+ "GolemUpgrades1": {
+  "name": "Golem Upgrades 1"
+ },
+ "GolemUpgrades2": {
+  "name": "Golem Upgrades 2"
+ },
+ "GolemUpgrades3": {
+  "name": "Golem Upgrades 3"
+ },
+ "Goojob": {
+  "name": "GOOJOB"
+ },
+ "GooStuffed": {
+  "name": "gooStuffed"
+ },
+ "GolemancerShop": {
+  "name": "Golemancer Shop"
+ },
+ "Groundpound": {
+  "name": "Groundpound"
+ },
+ "HairdresserMeeting": {
+  "name": "hairdresser meeting"
+ },
+ "HinezumiCoat": {
+  "name": "Hinezumi Coat"
+ },
+ "HydraRegenerationDisabled": {
+  "name": "Hydra Regeneration Disabled"
+ },
+ "HydraTailsPlayer": {
+  "name": "Hydra Tails Player"
+ },
+ "IcePrisonSpell": {
+  "name": "Ice Prison Spell"
+ },
+ "ImmolationSpell": {
+  "name": "Immolation Spell"
+ },
+ "ImpGangBang": {
+  "name": "Imp GangBang"
+ },
+ "Infested": {
+  "name": "infested"
+ },
+ "IsKirin": {
+  "name": "Is Kirin"
+ },
+ "IsRaiju": {
+  "name": "Is Raiju"
+ },
+ "IsThunderbird": {
+  "name": "Is Thunderbird"
+ },
+ "IzumisPipeSmoke": {
+  "name": "Izumis Pipe Smoke"
+ },
+ "Jizzpants": {
+  "name": "Jizzpants"
+ },
+ "JojoMeditationCount": {
+  "name": "Jojo Meditation Count"
+ },
+ "JojoNightWatch": {
+  "name": "JojoNightWatch"
+ },
+ "JojoTFOffer": {
+  "name": "JojoTFOffer"
+ },
+ "KaibaDailyLimit": {
+  "name": "KaibaDailyLimit"
+ },
+ "Kelt": {
+  "name": "Kelt"
+ },
+ "KeltBJ": {
+  "name": "KeltBJ"
+ },
+ "KeltBadEndWarning": {
+  "name": "Kelt Bad End Warning"
+ },
+ "KeltOff": {
+  "name": "KeltOff"
+ },
+ "Kindra": {
+  "name": "Kindra"
+ },
+ "KitsuneEnergyThirstFeed": {
+  "name": "kitsune fed from orgasm"
+ },
+ "KnowsAcidRain": {
+  "name": "Knows Acid Rain"
+ },
+ "KnowsAcidSpray": {
+  "name": "Knows Acid Spray"
+ },
+ "KnowsAegis": {
+  "name": "Knows Aegis"
+ },
+ "KnowsArcticGale": {
+  "name": "Knows Arctic Gale"
+ },
+ "KnowsArouse": {
+  "name": "Knows Arouse"
+ },
+ "KnowsBalanceOfLife": {
+  "name": "Knows Balance of Life"
+ },
+ "KnowsBarrage": {
+  "name": "Knows Barrage"
+ },
+ "KnowsBlind": {
+  "name": "Knows Blind"
+ },
+ "KnowsBlink": {
+  "name": "Knows Blink"
+ },
+ "KnowsBlizzard": {
+  "name": "Knows Blizzard"
+ },
+ "KnowsBloodChains": {
+  "name": "Knows Blood Chains"
+ },
+ "KnowsBloodExplosion": {
+  "name": "Knows Blood Explosion"
+ },
+ "KnowsBloodField": {
+  "name": "Knows Blood Field"
+ },
+ "KnowsBloodMissiles": {
+  "name": "Knows Blood Missiles"
+ },
+ "KnowsBloodDewdrops": {
+  "name": "Knows Blood Dewdrops"
+ },
+ "KnowsBloodDewdropsSF": {
+  "name": "Knows Blood Dewdrops (infused with Soulforce)"
+ },
+ "KnowsBloodRequiem": {
+  "name": "Knows Blood Requiem"
+ },
+ "KnowsBloodRequiemSF": {
+  "name": "Knows Blood Requiem (infused with Soulforce)"
+ },
+ "KnowsBloodShield": {
+  "name": "Knows Blood Shield"
+ },
+ "KnowsBloodShower": {
+  "name": "Knows Blood Shower"
+ },
+ "KnowsBloodSwipe": {
+  "name": "Knows Blood Swipe"
+ },
+ "KnowsBloodSwipeSF": {
+  "name": "Knows Blood Swipe (infused with Soulforce)"
+ },
+ "KnowsBloodWave": {
+  "name": "Knows Blood Wave"
+ },
+ "KnowsBoneshatter": {
+  "name": "Knows Boneshatter"
+ },
+ "KnowsBoneArmor": {
+  "name": "Knows Bone armor"
+ },
+ "KnowsBoneSpirit": {
+  "name": "Knows Bone spirit"
+ },
+ "KnowsBriarthorn": {
+  "name": "Knows Briarthorn"
+ },
+ "KnowsChainLighting": {
+  "name": "Knows Chain Lighting"
+ },
+ "KnowsCharge": {
+  "name": "Knows Charge"
+ },
+ "KnowsChargeA": {
+  "name": "Knows Charge Armor"
+ },
+ "KnowsChargeR": {
+  "name": "Knows Charge Range"
+ },
+ "KnowsClearMind": {
+  "name": "Knows Clear Mind"
+ },
+ "KnowsCleave": {
+  "name": "Knows Cleave"
+ },
+ "KnowsComet": {
+  "name": "Knows Comet"
+ },
+ "KnowsConsumingDarkness": {
+  "name": "Knows Consuming darkness"
+ },
+ "KnowsCorpseExplosion": {
+  "name": "Knows Corpse Explosion"
+ },
+ "KnowsCorrosiveWave": {
+  "name": "Knows Corrosive Wave"
+ },
+ "KnowsCure": {
+  "name": "Knows Cure"
+ },
+ "KnowsCurseOfDesire": {
+  "name": "Knows Curse of Desire"
+ },
+ "KnowsCurseOfWeeping": {
+  "name": "Knows Curse of Weeping"
+ },
+ "KnowsDeathBlossom": {
+  "name": "Knows Death Blossom"
+ },
+ "KnowsDarknessShard": {
+  "name": "Knows Darkness Shard"
+ },
+ "KnowsDivineShield": {
+  "name": "Knows Divine shield"
+ },
+ "KnowsDracoSweep": {
+  "name": "Knows Draco Sweep"
+ },
+ "KnowsDuskWave": {
+  "name": "Knows Dusk Wave"
+ },
+ "KnowsEarthStance": {
+  "name": "Knows Earth Stance"
+ },
+ "KnowsEnergyDrain": {
+  "name": "Knows Energy Drain"
+ },
+ "KnowsEntangle": {
+  "name": "Knows Entangle"
+ },
+ "KnowsExorcise": {
+  "name": "Knows Exorcise"
+ },
+ "KnowsFirePunch": {
+  "name": "Knows Fire Punch"
+ },
+ "KnowsFireStorm": {
+  "name": "Knows Fire Storm"
+ },
+ "KnowsFlamesOfLove": {
+  "name": "Knows Flames of Love"
+ },
+ "KnowsGrandioseHailOfBlades": {
+  "name": "Knows Grandiose Hail of Blades"
+ },
+ "KnowsGrandioseHailOfMoonBlades": {
+  "name": "Knows Grandiose Hail of Moon Blades"
+ },
+ "KnowsGreenCovenant": {
+  "name": "Knows Green Covenant"
+ },
+ "KnowsHailOfBlades": {
+  "name": "Knows Hail of Blades"
+ },
+ "KnowsHeartSeeker": {
+  "name": "Knows Heart Seeker"
+ },
+ "KnowsHeartSeekerSF": {
+  "name": "Knows Heart Seeker (infused with Soulforce)"
+ },
+ "KnowsHeal": {
+  "name": "Knows Heal"
+ },
+ "KnowsCreateElementAdvanced": {
+  "name": "Knows Create Element (Advanced)"
+ },
+ "KnowsCreateElementBasic": {
+  "name": "Knows Create Element (Basic)"
+ },
+ "KnowsHeavensDevourer": {
+  "name": "Knows Heaven's Devourer"
+ },
+ "KnowsHurricaneDance": {
+  "name": "Knows Hurricane Dance"
+ },
+ "KnowsHydroAcid": {
+  "name": "Knows Hydro Acid"
+ },
+ "KnowsIceFist": {
+  "name": "Knows Ice Fist"
+ },
+ "KnowsIceRain": {
+  "name": "Knows Ice Rain"
+ },
+ "KnowsIceSpike": {
+  "name": "Knows Ice Spike"
+ },
+ "KnowsIciclesOfLove": {
+  "name": "Knows Icicles of Love"
+ },
+ "KnowsLifestealEnchantment": {
+  "name": "Knows Lifesteal Enchantment"
+ },
+ "KnowsLifetap": {
+  "name": "Knows Lifetap"
+ },
+ "KnowsLifeSiphon": {
+  "name": "Knows Life siphon"
+ },
+ "KnowsLightningBolt": {
+  "name": "Knows Lightning Bolt"
+ },
+ "KnowsManyBirds": {
+  "name": "Knows Many Birds"
+ },
+ "KnowsManaShield": {
+  "name": "Knows Mana Shield"
+ },
+ "KnowsMentalShield": {
+  "name": "Knows Mental Shield"
+ },
+ "KnowsMeteorShower": {
+  "name": "Knows Meteor Shower"
+ },
+ "KnowsMight": {
+  "name": "Knows Might"
+ },
+ "KnowsNecroticRot": {
+  "name": "Knows Necrotic Rot"
+ },
+ "KnowsNightOfBrotherhood": {
+  "name": "Knows Night of Brotherhood"
+ },
+ "KnowsNonupleThrust": {
+  "name": "Knows Nonuple Thrust"
+ },
+ "KnowsNosferatu": {
+  "name": "Knows Nosferatu"
+ },
+ "KnowsOverlimit": {
+  "name": "Knows Overlimit"
+ },
+ "KnowsTyrantState": {
+  "name": "Knows Tyrant State"
+ },
+ "KnowsPlantGrowth": {
+  "name": "Knows Plant Growth"
+ },
+ "KnowsPolarMidnight": {
+  "name": "Knows Polar Midnight"
+ },
+ "KnowsPunishingKick": {
+  "name": "Knows Punishing Kick"
+ },
+ "KnowsPyreBurst": {
+  "name": "Knows Pyre Burst"
+ },
+ "KnowsRegenerate": {
+  "name": "Knows Regenerate"
+ },
+ "KnowsRestore": {
+  "name": "Knows Restore"
+ },
+ "KnowsScarletSpiritCharge": {
+  "name": "Knows Scarlet Spirit Charge"
+ },
+ "KnowsSextupleThrust": {
+  "name": "Knows Sextuple Thrust"
+ },
+ "KnowsShatterstone": {
+  "name": "Knows Shatterstone"
+ },
+ "KnowsSidewinder": {
+  "name": "Knows Sidewinder"
+ },
+ "KnowsSoulBlast": {
+  "name": "Knows Soul Blast"
+ },
+ "KnowsStalagmite": {
+  "name": "Knows Stalagmite"
+ },
+ "KnowsStormOfSisterhood": {
+  "name": "Knows Storm of Sisterhood"
+ },
+ "KnowsTearsOfDenial": {
+  "name": "Knows Tears of Denial"
+ },
+ "KnowsThunderstorm": {
+  "name": "Knows Thunderstorm"
+ },
+ "KnowsTripleThrust": {
+  "name": "Knows Triple Thrust"
+ },
+ "KnowsVioletPupilTransformation": {
+  "name": "Knows Violet Pupil Transformation"
+ },
+ "KnowsWaterBall": {
+  "name": "Knows Water Ball"
+ },
+ "KnowsWaterSphere": {
+  "name": "Knows Water Sphere"
+ },
+ "KnowsWaveOfEcstasy": {
+  "name": "Knows Wave of Ecstasy"
+ },
+ "KnowsWereBeast": {
+  "name": "Knows Were-Beast"
+ },
+ "KnowsWhitefire": {
+  "name": "Knows Whitefire"
+ },
+ "KnowsWindBlast": {
+  "name": "Knows Wind Blast"
+ },
+ "KnowsWindBullet": {
+  "name": "Knows Wind Bullet"
+ },
+ "KnowsYinYangBlast": {
+  "name": "Knows Yin Yang Blast"
+ },
+ "KonstantinArmorPolishing": {
+  "name": "Konstantin Armor Polishing"
+ },
+ "KonstantinWeaponSharpening": {
+  "name": "Konstantin Weapon Sharpening"
+ },
+ "LactationEndurance": {
+  "name": "Lactation Endurance"
+ },
+ "LactationReduction": {
+  "name": "Lactation Reduction"
+ },
+ "Liliraune": {
+  "name": "Liliraune"
+ },
+ "LethiceRedemed": {
+  "name": "Lethice Redemed"
+ },
+ "LootEgg": {
+  "name": "lootEgg"
+ },
+ "LostVillagerSpecial": {
+  "name": "lostVillagerSpecial"
+ },
+ "LumiWorkshop": {
+  "name": "Lumi Workshop"
+ },
+ "LunaWasCaugh": {
+  "name": "Caugh the bitch red handed"
+ },
+ "LunaWasWarned": {
+  "name": "Luna was warned to stop behing a bitch"
+ },
+ "LunaMoonAttack": {
+  "name": "Luna has attacked player on a full moon"
+ },
+ "Luststick": {
+  "name": "Luststick"
+ },
+ "LustStickApplied": {
+  "name": "Lust Stick Applied"
+ },
+ "LustyTongue": {
+  "name": "LustyTongue"
+ },
+ "MalonVisitedPostAddiction": {
+  "name": "Malon Visited Post Addiction"
+ },
+ "Marble": {
+  "name": "Marble"
+ },
+ "MarbleHasItem": {
+  "name": "MarbleHasItem"
+ },
+ "MarbleItemCooldown": {
+  "name": "MarbleItemCooldown"
+ },
+ "MarbleRapeAttempted": {
+  "name": "Marble Rape Attempted"
+ },
+ "MarblesMilk": {
+  "name": "Marbles Milk"
+ },
+ "MarbleSpecials": {
+  "name": "MarbleSpecials"
+ },
+ "MarbleWithdrawl": {
+  "name": "MarbleWithdrawl"
+ },
+ "MeanToNaga": {
+  "name": "MeanToNaga"
+ },
+ "Meditated": {
+  "name": "Meditated"
+ },
+ "MeetWanderer": {
+  "name": "meet wanderer"
+ },
+ "MergedPerksCount": {
+  "name": "MergedPerksCount"
+ },
+ "MetRathazul": {
+  "name": "metRathazul"
+ },
+ "MetWorms": {
+  "name": "metWorms"
+ },
+ "MetWhitney": {
+  "name": "Met Whitney"
+ },
+ "MetYukiOnna": {
+  "name": "metYukiOnna"
+ },
+ "Milked": {
+  "name": "Milked"
+ },
+ "MinoPlusCowgirl": {
+  "name": "Mino + Cowgirl"
+ },
+ "MitziDaughtersBarrels": {
+  "name": "Mitzi Daughters Barrels"
+ },
+ "MitziIzmaDaughters": {
+  "name": "Mitzi & Izma Daughters"
+ },
+ "MitziPregnant": {
+  "name": "Mitzi Pregnant"
+ },
+ "Naga": {
+  "name": "Naga"
+ },
+ "NakedOn": {
+  "name": "NakedOn"
+ },
+ "NegativeLevel": {
+  "name": "Negative Level"
+ },
+ "NoJojo": {
+  "name": "noJojo"
+ },
+ "NoMoreMarble": {
+  "name": "No More Marble"
+ },
+ "Oswald": {
+  "name": "Oswald"
+ },
+ "Overheat": {
+  "name": "Overheat"
+ },
+ "PCClone": {
+  "name": "PC Clone"
+ },
+ "PCClone1st": {
+  "name": "PC Clone 1st"
+ },
+ "PCClone2nd": {
+  "name": "PC Clone 2nd"
+ },
+ "PCClone3rd": {
+  "name": "PC Clone 3rd"
+ },
+ "PCClone4th": {
+  "name": "PC Clone 4th"
+ },
+ "PCDaughtersWorkshop": {
+  "name": "PC Daughters Workshop"
+ },
+ "PCDaughtersWorkshopSpareParts": {
+  "name": "PC Daughters Workshop Spare parts"
+ },
+ "PlainOnaholeUsed": {
+  "name": "plain onahole used"
+ },
+ "PhoukaWhiskeyAffect": {
+  "name": "PhoukaWhiskeyAffect"
+ },
+ "PocketWatch": {
+  "name": "PocketWatch"
+ },
+ "PostAkbalSubmission": {
+  "name": "Post Akbal Submission"
+ },
+ "PostAnemoneBeatdown": {
+  "name": "Post Anemone Beatdown"
+ },
+ "PostfluidIntakeRegeneration": {
+  "name": "Postfluid Intake Regeneration"
+ },
+ "PureCampJojo": {
+  "name": "PureCampJojo"
+ },
+ "RaijuLightningStatus": {
+  "name": "Raiju lightning status"
+ },
+ "RathazulAprilFool": {
+  "name": "RathazulAprilFool"
+ },
+ "RathazulArmor": {
+  "name": "RathazulArmor"
+ },
+ "RepeatSuccubi": {
+  "name": "repeatSuccubi"
+ },
+ "ResourceNode1": {
+  "name": "Resource Node 1"
+ },
+ "RiverDungeonA": {
+  "name": "River Dungeon A"
+ },
+ "RiverDungeonFloorRewards": {
+  "name": "River Dungeon Floor Rewards"
+ },
+ "SaiyanNumber1a": {
+  "name": "Saiyan Number 1a"
+ },
+ "SaiyanNumber1b": {
+  "name": "Saiyan Number 1b"
+ },
+ "SaiyanNumber1c": {
+  "name": "Saiyan Number 1c"
+ },
+ "SaiyanNumber1d": {
+  "name": "Saiyan Number 1d"
+ },
+ "SaiyanNumber2a": {
+  "name": "Saiyan Number 2a"
+ },
+ "SaiyanNumber2b": {
+  "name": "Saiyan Number 2b"
+ },
+ "SaiyanNumber2c": {
+  "name": "Saiyan Number 2c"
+ },
+ "SaiyanNumber2d": {
+  "name": "Saiyan Number 2d"
+ },
+ "SaiyanNumber3a": {
+  "name": "Saiyan Number 3a"
+ },
+ "SaiyanNumber3b": {
+  "name": "Saiyan Number 3b"
+ },
+ "SaiyanNumber3c": {
+  "name": "Saiyan Number 3c"
+ },
+ "SaiyanNumber3d": {
+  "name": "Saiyan Number 3d"
+ },
+ "SaiyanNumber4a": {
+  "name": "Saiyan Number 4a"
+ },
+ "SaiyanNumber4b": {
+  "name": "Saiyan Number 4b"
+ },
+ "SaiyanNumber4c": {
+  "name": "Saiyan Number 4c"
+ },
+ "SaiyanNumber4d": {
+  "name": "Saiyan Number 4d"
+ },
+ "SaiyanNumber5a": {
+  "name": "Saiyan Number 5a"
+ },
+ "SaiyanNumber5b": {
+  "name": "Saiyan Number 5b"
+ },
+ "SaiyanNumber5c": {
+  "name": "Saiyan Number 5c"
+ },
+ "SaiyanNumber5d": {
+  "name": "Saiyan Number 5d"
+ },
+ "SaiyanNumber6a": {
+  "name": "Saiyan Number 6a"
+ },
+ "SaiyanNumber6b": {
+  "name": "Saiyan Number 6b"
+ },
+ "SaiyanNumber6c": {
+  "name": "Saiyan Number 6c"
+ },
+ "SaiyanNumber6d": {
+  "name": "Saiyan Number 6d"
+ },
+ "SaiyanNumber7a": {
+  "name": "Saiyan Number 7a"
+ },
+ "SaiyanNumber7b": {
+  "name": "Saiyan Number 7b"
+ },
+ "SaiyanNumber7c": {
+  "name": "Saiyan Number 7c"
+ },
+ "SaiyanNumber7d": {
+  "name": "Saiyan Number 7d"
+ },
+ "SaiyanNumber8a": {
+  "name": "Saiyan Number 8a"
+ },
+ "SaiyanNumber8b": {
+  "name": "Saiyan Number 8b"
+ },
+ "SaiyanNumber8c": {
+  "name": "Saiyan Number 8c"
+ },
+ "SaiyanNumber8d": {
+  "name": "Saiyan Number 8d"
+ },
+ "SaiyanNumber9a": {
+  "name": "Saiyan Number 9a"
+ },
+ "SaiyanNumber9b": {
+  "name": "Saiyan Number 9b"
+ },
+ "SaiyanNumber9c": {
+  "name": "Saiyan Number 9c"
+ },
+ "SaiyanNumber9d": {
+  "name": "Saiyan Number 9d"
+ },
+ "SharkGirl": {
+  "name": "Shark-Girl"
+ },
+ "ShieldingSpell": {
+  "name": "Shielding Spell"
+ },
+ "ShiraOfTheEastFoodBuff1": {
+  "name": "Shira of the east food buff part 1"
+ },
+ "SiegweirdImp": {
+  "name": "Siegweird Imp"
+ },
+ "SiegweirdSoup": {
+  "name": "Siegweird Soup"
+ },
+ "SiegweirdSoup1": {
+  "name": "Siegweird Soup 1"
+ },
+ "SiegweirdSoup2": {
+  "name": "Siegweird Soup 2"
+ },
+ "SiegweirdSoup3": {
+  "name": "Siegweird Soup 3"
+ },
+ "SiegweirdSoup4": {
+  "name": "Siegweird Soup 4"
+ },
+ "SiegweirdSoup5": {
+  "name": "Siegweird Soup 5"
+ },
+ "SiegweirdTraining": {
+  "name": "Siegweird Training"
+ },
+ "SiegweirdTraining2": {
+  "name": "Siegweird Training 2"
+ },
+ "SimplifiedNonPCTurn": {
+  "name": "Simplified NonPC Turn"
+ },
+ "SlimeCraving": {
+  "name": "Slime Craving"
+ },
+ "SlimeCravingFeed": {
+  "name": "Slime Craving Feed"
+ },
+ "SlimeCravingOutput": {
+  "name": "Slime Craving Output"
+ },
+ "SoulArenaGaunlets1": {
+  "name": "Soul Arena Gaunlets 1"
+ },
+ "SoulDrill1": {
+  "name": "Soul Drill 1"
+ },
+ "SoulGemCrafting": {
+  "name": "SoulGemCrafting"
+ },
+ "SAS": {
+  "name": "SAS"
+ },
+ "SphinxAS": {
+  "name": "SphinxAS"
+ },
+ "SuccubiFirst": {
+  "name": "SuccubiFirst"
+ },
+ "SuccubiNight": {
+  "name": "succubiNight"
+ },
+ "SummonedElementals": {
+  "name": "Summoned Elementals"
+ },
+ "SummonedElementalsAir": {
+  "name": "Summoned Elementals Air"
+ },
+ "SummonedElementalsAirE": {
+  "name": "Summoned Elementals Air (Epic)"
+ },
+ "SummonedElementalsEarth": {
+  "name": "Summoned Elementals Earth"
+ },
+ "SummonedElementalsEarthE": {
+  "name": "Summoned Elementals Earth (Epic)"
+ },
+ "SummonedElementalsFire": {
+  "name": "Summoned Elementals Fire"
+ },
+ "SummonedElementalsFireE": {
+  "name": "Summoned Elementals Fire (Epic)"
+ },
+ "SummonedElementalsWater": {
+  "name": "Summoned Elementals Water"
+ },
+ "SummonedElementalsWaterE": {
+  "name": "Summoned Elementals Water (Epic)"
+ },
+ "SummonedElementalsIce": {
+  "name": "Summoned Elementals Ice"
+ },
+ "SummonedElementalsLightning": {
+  "name": "Summoned Elementals Lightning"
+ },
+ "SummonedElementalsDarkness": {
+  "name": "Summoned Elementals Darkness"
+ },
+ "SummonedElementalsWood": {
+  "name": "Summoned Elementals Wood"
+ },
+ "SummonedElementalsMetal": {
+  "name": "Summoned Elementals Metal"
+ },
+ "SummonedElementalsEther": {
+  "name": "Summoned Elementals Ether"
+ },
+ "SummonedElementalsPoison": {
+  "name": "Summoned Elementals Poison"
+ },
+ "SummonedElementalsPurity": {
+  "name": "Summoned Elementals Purity"
+ },
+ "SummonedElementalsCorruption": {
+  "name": "Summoned Elementals Corruption"
+ },
+ "TakenGroPlus": {
+  "name": "TakenGro+"
+ },
+ "TakenLactaid": {
+  "name": "TakenLactaid"
+ },
+ "Tamani": {
+  "name": "Tamani"
+ },
+ "TamaniFemaleEncounter": {
+  "name": "Tamani Female Encounter"
+ },
+ "TelAdre": {
+  "name": "Tel'Adre"
+ },
+ "TelAdreTripxi": {
+  "name": "Tel'Adre Tripxi"
+ },
+ "TelAdreTripxiGuns1": {
+  "name": "Tel'Adre Tripxi Guns 1"
+ },
+ "TelAdreTripxiGuns2": {
+  "name": "Tel'Adre Tripxi Guns 2"
+ },
+ "TelAdreTripxiGuns3": {
+  "name": "Tel'Adre Tripxi Guns 3"
+ },
+ "TelAdreTripxiGuns4": {
+  "name": "Tel'Adre Tripxi Guns 4"
+ },
+ "TelAdreTripxiGuns5": {
+  "name": "Tel'Adre Tripxi Guns 5"
+ },
+ "TelAdreTripxiGuns6": {
+  "name": "Tel'Adre Tripxi Guns 6"
+ },
+ "TempleOfTheDivineTracker": {
+  "name": "Temple of the Divine Tracker"
+ },
+ "TentacleBadEndCounter": {
+  "name": "TentacleBadEndCounter"
+ },
+ "TentacleJojo": {
+  "name": "Tentacle Jojo"
+ },
+ "TensionReleased": {
+  "name": "TensionReleased"
+ },
+ "TribulationCountdown": {
+  "name": "TribulationCountdown"
+ },
+ "TrollDefeatsCounter": {
+  "name": "Troll Defeats Counter"
+ },
+ "TFWarning": {
+  "name": "TF badend warning"
+ },
+ "TF2": {
+  "name": "TF2"
+ },
+ "TFDealer1": {
+  "name": "TF Dealer 1"
+ },
+ "TFDealer2": {
+  "name": "TF Dealer 2"
+ },
+ "ThePhalluspear1": {
+  "name": "The Phalluspear 1"
+ },
+ "TookBlessedBow": {
+  "name": "Took Blessed Bow"
+ },
+ "TookBlessedShield": {
+  "name": "Took Blessed Shield"
+ },
+ "TookBlessedStaff": {
+  "name": "Took Blessed Staff"
+ },
+ "TookBlessedSword": {
+  "name": "Took Blessed Sword"
+ },
+ "TookBlessedWhip": {
+  "name": "Took Blessed Whip"
+ },
+ "TookBlessedFlyWhisk": {
+  "name": "Took Blessed Fly Whisk"
+ },
+ "TookImpTome": {
+  "name": "Took Imp Tome"
+ },
+ "TrainingNPCsTimersReduction": {
+  "name": "TrainingNPCsTimersReduction"
+ },
+ "UshiOnnaVariant": {
+  "name": "Ushi Onna Variant"
+ },
+ "WereraceRegenerationDisabled": {
+  "name": "Wererace Regeneration Disabled"
+ },
+ "WildMalikore": {
+  "name": "Wild Malikore"
+ },
+ "WildManticore": {
+  "name": "Wild Manticore"
+ },
+ "YetiScarf": {
+  "name": "Yeti Scarf"
+ },
+ "YukiOnnaHairpin": {
+  "name": "Snowy Hairpin"
+ },
+ "YukiOnnaKimono": {
+  "name": "Yuki Onna Kimono"
+ },
+ "ZenjiTrainingsCounters1": {
+  "name": "Zenji Trainings Counters 1"
+ },
+ "ZenjiTrainingsCounters2": {
+  "name": "Zenji Trainings Counters 2"
+ },
+ "DungeonShutDown": {
+  "name": "DungeonShutDown"
+ },
+ "FactoryOmnibusDefeated": {
+  "name": "FactoryOmnibusDefeated"
+ },
+ "FactoryOverload": {
+  "name": "FactoryOverload"
+ },
+ "FactoryIncubusDefeated": {
+  "name": "FactoryIncubusDefeated"
+ },
+ "IncubusBribed": {
+  "name": "IncubusBribed"
+ },
+ "FactorySuccubusDefeated": {
+  "name": "FactorySuccubusDefeated"
+ },
+ "MaraeComplete": {
+  "name": "Marae Complete"
+ },
+ "MaraesLethicite": {
+  "name": "Marae's Lethicite"
+ },
+ "MaraesQuestStart": {
+  "name": "Marae's Quest Start"
+ },
+ "MetMarae": {
+  "name": "Met Marae"
+ },
+ "CalluOff": {
+  "name": "Callu Off"
+ },
+ "ChiChiOff": {
+  "name": "Chi Chi Off"
+ },
+ "DianaOff": {
+  "name": "Diana Off"
+ },
+ "DivaOff": {
+  "name": "Diva Off"
+ },
+ "ElectraOff": {
+  "name": "Electra Off"
+ },
+ "EtnaOff": {
+  "name": "Etna Off"
+ },
+ "HeliaOff": {
+  "name": "Helia Off"
+ },
+ "KonstantinOff": {
+  "name": "Konstantin Off"
+ },
+ "LunaOff": {
+  "name": "Luna Off"
+ },
+ "NadiaOff": {
+  "name": "Nadia Off"
+ },
+ "TedOff": {
+  "name": "Ted Off"
+ },
+ "VenusOff": {
+  "name": "Venus Off"
+ },
+ "ShouldraOff": {
+  "name": "Shouldra Off"
+ },
+ "SophieOff": {
+  "name": "Sophie Off"
+ },
+ "SpoodersOff": {
+  "name": "Spooders Off"
+ },
+ "ThereCouldBeOnlyOne": {
+  "name": "There Could Be Only One"
+ },
+ "UmasMassage": {
+  "name": "Uma's Massage"
+ },
+ "Uniball": {
+  "name": "Uniball"
+ },
+ "UsedNaturalSelfStim": {
+  "name": "used natural self-stim"
+ },
+ "used_self_dash_stim": {
+  "name": "used self-stim"
+ },
+ "Victoria": {
+  "name": "Victoria"
+ },
+ "VoluntaryDemonpack": {
+  "name": "Voluntary Demonpack"
+ },
+ "WormOffer": {
+  "name": "WormOffer"
+ },
+ "WormPlugged": {
+  "name": "worm plugged"
+ },
+ "WormsHalf": {
+  "name": "wormsHalf"
+ },
+ "WormsOff": {
+  "name": "wormsOff"
+ },
+ "WormsOn": {
+  "name": "wormsOn"
+ },
+ "WandererDemon": {
+  "name": "wanderer demon"
+ },
+ "WandererHuman": {
+  "name": "wanderer human"
+ },
+ "Yara": {
+  "name": "Yara"
+ },
+ "AbilityChanneled": {
+  "name": "Ability Channeled"
+ },
+ "AbilityCooldown1": {
+  "name": "Ability Cooldown 1"
+ },
+ "AbilityCooldown2": {
+  "name": "Ability Cooldown 2"
+ },
+ "AbilityCooldown3": {
+  "name": "Ability Cooldown 3"
+ },
+ "AbilityCooldown4": {
+  "name": "Ability Cooldown 4"
+ },
+ "AikoLustPrank": {
+  "name": "Aiko sex prank"
+ },
+ "AikoHyper": {
+  "name": "Aiko hyper attacks"
+ },
+ "AikoArcaneArcher": {
+  "name": "Aiko archer attacks"
+ },
+ "AlrauneRunDisabled": {
+  "name": "Alraune Run Disabled"
+ },
+ "Attacks": {
+  "name": "attacks"
+ },
+ "AuraOfMadness": {
+  "name": "Aura of madness"
+ },
+ "BimboBrawl": {
+  "name": "bimboBrawl"
+ },
+ "BowCooldown": {
+  "name": "Bow Cooldown"
+ },
+ "BowDisabled": {
+  "name": "Bow Disabled"
+ },
+ "CancerGrab": {
+  "name": "Cancer Pincer grapple"
+ },
+ "CallOutKiha": {
+  "name": "Call Out Kiha"
+ },
+ "Charged": {
+  "name": "Charged"
+ },
+ "Climbed": {
+  "name": "Climbed"
+ },
+ "Concentration": {
+  "name": "Concentration"
+ },
+ "ConfusionM": {
+  "name": "ConfusionM"
+ },
+ "Constricted": {
+  "name": "Constricted"
+ },
+ "ConstrictedScylla": {
+  "name": "Constricted Scylla"
+ },
+ "ConstrictedWhip": {
+  "name": "Constricted Whip"
+ },
+ "CoonWhip": {
+  "name": "Coon Whip"
+ },
+ "Counter": {
+  "name": "Counter"
+ },
+ "CreepingDoom": {
+  "name": "Creeping doom"
+ },
+ "CrinosShape": {
+  "name": "Crinos Shape"
+ },
+ "DefPDebuff": {
+  "name": "Def (Physical) Debuff"
+ },
+ "DevourMagic": {
+  "name": "DevourMagic"
+ },
+ "DomFight": {
+  "name": "domfight"
+ },
+ "DrankMinoCum": {
+  "name": "drank mino cum"
+ },
+ "DrankMinoCum2": {
+  "name": "drank mino cum2"
+ },
+ "Drunk": {
+  "name": "Drunk"
+ },
+ "Earthshield": {
+  "name": "Earthshield"
+ },
+ "ElementalResist": {
+  "name": "Elemental Resistance"
+ },
+ "EmbraceVampire": {
+  "name": "Embrace (Vampire)"
+ },
+ "EruptingRiposte": {
+  "name": "Erupting riposte"
+ },
+ "EvasiveTeleport": {
+  "name": "Evasive Teleport"
+ },
+ "Fear": {
+  "name": "Fear"
+ },
+ "FearCounter": {
+  "name": "FearCounter"
+ },
+ "FrenziedKiha": {
+  "name": "Frenzied Kiha"
+ },
+ "GenericRunDisabled": {
+  "name": "Generic Run Disabled"
+ },
+ "Gigafire": {
+  "name": "Gigafire"
+ },
+ "GooEngulf": {
+  "name": "Goo Engulf"
+ },
+ "GrabBear": {
+  "name": "Grab (Bear)"
+ },
+ "HolliBurning": {
+  "name": "Holli Burning"
+ },
+ "HumanForm": {
+  "name": "HumanForm"
+ },
+ "HypnosisNaga": {
+  "name": "Hypnosis Naga"
+ },
+ "HydraTails": {
+  "name": "Hydra Tails"
+ },
+ "Hypermode": {
+  "name": "Hypermode"
+ },
+ "IceArmor": {
+  "name": "Ice Armor"
+ },
+ "IgnisCastedNuke": {
+  "name": "Ignis Casted Nuke"
+ },
+ "IgnisCounter": {
+  "name": "Ignis Counter"
+ },
+ "Illusion": {
+  "name": "Illusion"
+ },
+ "ImpSkip": {
+  "name": "ImpSkip"
+ },
+ "ImpUber": {
+  "name": "ImpUber"
+ },
+ "JojoIsAssisting": {
+  "name": "Jojo Is Assisting"
+ },
+ "JojoPyre": {
+  "name": "Jojo Pyre"
+ },
+ "Keen": {
+  "name": "keen"
+ },
+ "KitsuneFight": {
+  "name": "Kitsune Fight"
+ },
+ "Level": {
+  "name": "level"
+ },
+ "LingeringSlime": {
+  "name": "Lingering Slime"
+ },
+ "LoliBatGolems": {
+  "name": "LoliBatGolems"
+ },
+ "LowtierMagicImmunity": {
+  "name": "Low-tier magic immunity"
+ },
+ "LustAura": {
+  "name": "Lust Aura"
+ },
+ "LustStick": {
+  "name": "LustStick"
+ },
+ "Milk": {
+  "name": "milk"
+ },
+ "MilkyUrta": {
+  "name": "Milky Urta"
+ },
+ "MinoMilk": {
+  "name": "Mino Milk"
+ },
+ "MinotaurEntangled": {
+  "name": "Minotaur Entangled"
+ },
+ "MissFirstRound": {
+  "name": "miss first round"
+ },
+ "MonsterRegen": {
+  "name": "Monster Regeneration"
+ },
+ "MonsterRegen2": {
+  "name": "Monster Regeneration2"
+ },
+ "MonsterVPT": {
+  "name": "Monster Violet Pupil Transformation"
+ },
+ "MysticWeb": {
+  "name": "MysticWeb"
+ },
+ "NoLoot": {
+  "name": "No Loot"
+ },
+ "PCTailTangle": {
+  "name": "PCTailTangle"
+ },
+ "PeachLootLoss": {
+  "name": "Peach Loot Loss"
+ },
+ "PhyllaFight": {
+  "name": "PhyllaFight"
+ },
+ "phyllafight": {
+  "name": "phyllafight"
+ },
+ "PhysicalResist": {
+  "name": "Physical Resistance"
+ },
+ "Platoon": {
+  "name": "platoon"
+ },
+ "Provoke": {
+  "name": "Provoke"
+ },
+ "QueenBind": {
+  "name": "QueenBind"
+ },
+ "OrcaPlay": {
+  "name": "Orca Playing"
+ },
+ "OrcaPlayRoundLeft": {
+  "name": "Orca Playing round left"
+ },
+ "OrcaCanJuggleStill": {
+  "name": "Orca has round left to play"
+ },
+ "OrcaHasSmashed": {
+  "name": "Orca has armor crushed the target"
+ },
+ "OrcaHasWackedFinish": {
+  "name": "Orca has stunned the target finish"
+ },
+ "OrcaHasWacked": {
+  "name": "Orca has stunned the target"
+ },
+ "Pounce": {
+  "name": "Pounce"
+ },
+ "RaijuUltReady": {
+  "name": "Raiju Ult Ready"
+ },
+ "RisingInferno": {
+  "name": "Rising inferno"
+ },
+ "RivereDungeonIB": {
+  "name": "River Dungeon Incense Burners"
+ },
+ "Round": {
+  "name": "Round"
+ },
+ "round": {
+  "name": "round"
+ },
+ "RunDisabled": {
+  "name": "Run Disabled"
+ },
+ "Shell": {
+  "name": "Shell"
+ },
+ "SirenSong": {
+  "name": "Siren Song"
+ },
+ "Spar": {
+  "name": "spar"
+ },
+ "Sparring": {
+  "name": "sparring"
+ },
+ "spiderfight": {
+  "name": "spiderfight"
+ },
+ "StunCooldown": {
+  "name": "Stun Cooldown"
+ },
+ "Straddle": {
+  "name": "Straddling your opponent"
+ },
+ "StraddleRoundLeft": {
+  "name": "Straddling your opponent Round left"
+ },
+ "Swallowed": {
+  "name": "Swallowed yuor opponent"
+ },
+ "TailSlamWhip": {
+  "name": "Tail Slam Whip"
+ },
+ "TelekineticGrab": {
+  "name": "TelekineticGrab"
+ },
+ "TentacleCoolDown": {
+  "name": "TentacleCoolDown"
+ },
+ "Trench": {
+  "name": "Trench"
+ },
+ "Timer": {
+  "name": "Timer"
+ },
+ "TimesBashed": {
+  "name": "TimesBashed"
+ },
+ "TimesCharmed": {
+  "name": "TimesCharmed"
+ },
+ "Uber": {
+  "name": "Uber"
+ },
+ "UrtaSecondWinded": {
+  "name": "Urta Second Winded"
+ },
+ "UrtaQuestAdjusted": {
+  "name": "Urta Quest Adjusted"
+ },
+ "UsedTitsmother": {
+  "name": "UsedTitsmother"
+ },
+ "Vala": {
+  "name": "vala"
+ },
+ "Vapula": {
+  "name": "Vapula"
+ },
+ "Venomancy": {
+  "name": "Venomancy"
+ },
+ "WendigoPsychosis": {
+  "name": "Wendigo psychosis"
+ },
+ "WhipReady": {
+  "name": "Whip Ready"
+ },
+ "YamataCanon": {
+  "name": "Yamata Foxfire Canon"
+ },
+ "ZenjiModificationsList": {
+  "name": "Zenji Modifications List"
+ },
+ "ZenjiPreparationsList": {
+  "name": "Zenji Preparations List"
+ },
+ "ZenjiZList": {
+  "name": "Zenji Z List"
+ },
+ "AlchIronweed": {
+  "name": "IronweedEffect"
+ },
+ "AlchBladeFerns": {
+  "name": "BladeFernsEffect"
+ },
+ "ArousalPotion": {
+  "name": "Perfume"
+ },
+ "knowsFluffBall": {
+  "name": "Knows: Fluffball:"
+ },
+ "knowsWetNymph": {
+  "name": "Knows: Wet Nymph "
+ },
+ "knowsDarkMage": {
+  "name": "Knows: Dark Mage"
+ },
+ "knowsDarkEnchantress": {
+  "name": "Knows: Dark Enchantress"
+ },
+ "knowsSummonersAcolyte": {
+  "name": "Knows: Summoner’s Acolyte"
+ },
+ "knowsGolemancersAssistant": {
+  "name": "Knows: Golemancer’s Assistant"
+ },
+ "knowsSnowWhite": {
+  "name": "Knows: Snow White"
+ },
+ "knowsVampireBaroness": {
+  "name": "Knows: Vampire Baroness"
+ },
+ "knowsFlameheartedDragonAxe": {
+  "name": "Knows: Flamehearted Dragon-Axe"
+ },
+ "knowsWhiteLotus": {
+  "name": "Knows: White Lotus"
+ },
+ "knowsPinkLotus": {
+  "name": "Knows: Pink Lotus "
+ },
+ "knowsLanguishingLotus": {
+  "name": "Knows: Languishing Lotus"
+ },
+ "knowsBlackLotus": {
+  "name": "Knows:Black Lotus"
+ },
+ "knowsFlamingBreakerFist": {
+  "name": "Knows: Flaming Breaker Fist"
+ },
+ "knowsSpectreofSpite": {
+  "name": "Knows: Spectre of Spite"
+ },
+ "knowsLactaWarhammer": {
+  "name": "Knows:Lacta Warhammer"
+ },
+ "knowsMilkyShieldmaiden": {
+  "name": "Knows: Milky Shieldmaiden"
+ },
+ "knowsUnicornsAscent": {
+  "name": "Knows: Unicorn’s Ascent"
+ },
+ "knowsJealousSheWolf": {
+  "name": "Knows: Jealous She-Wolf"
+ },
+ "knowsAlchemicalElder": {
+  "name": "Knows: Alchemical Elder"
+ },
+ "knowsSequesteredSiren": {
+  "name": "Knows: Sequestered Siren"
+ },
+ "knowsFinalFlamebearer": {
+  "name": "Knows: Final Flamebearer"
+ },
+ "knowsFeatheredBroodmother": {
+  "name": "Knows:Feathered Broodmother"
+ },
+ "knowsHarpyMatriarch": {
+  "name": "Knows:Harpy Matriarch"
+ },
+ "knowsFeatheredHorde": {
+  "name": "Knows: The Feathered Horde"
+ },
+ "knowsArmouredGoo": {
+  "name": "Knows: Armoured Goo"
+ },
+ "knowsReluctantRebirther": {
+  "name": "Knows:The Reluctant Rebirther"
+ },
+ "knowsShackledRat": {
+  "name": "Knows:Shackled Rat"
+ },
+ "knowsRodentsReborn": {
+  "name": "Knows:The Rodents Reborn: Army of Mareth"
+ },
+ "knowsMartyrMagician": {
+  "name": "Knows:Martyr Magician"
+ },
+ "knowsLakeLibrarian": {
+  "name": "Knows: Lake’s Librarian"
+ },
+ "knowsQueenUnderEarth": {
+  "name": "Knows: The Queen Under the Earth"
+ },
+ "knowsLactationDrowned": {
+  "name": "Knows:Lactation Drowned"
+ },
+ "knowsMadnessHarbinger": {
+  "name": "Knows:Madness’s Harbinger"
+ },
+ "knowsFetishMerchant": {
+  "name": "Knows:Fetish Merchant"
+ },
+ "knowsFriendlyFuckinFisherwoman": {
+  "name": "Knows:Friendly Fuckin’ Fisherwoman"
+ },
+ "knowsHorseplaySentinel": {
+  "name": "Knows:Horseplay Sentinel "
+ },
+ "knowsCockHunter": {
+  "name": "Knows:Cock Hunter"
+ },
+ "knowsHornyHorde": {
+  "name": "Knows:Horny Horde"
+ },
+ "knowsmountainscissors": {
+  "name": "Knows:mountain scissors "
+ },
+ "knowsEquineYogamaster": {
+  "name": "Knows:Equine Yogamaster "
+ },
+ "knowsGuardedAlleycat": {
+  "name": "Knows:Guarded Alleycat"
+ },
+ "knowsLaquineOdoriko": {
+  "name": "Knows:Laquine Odoriko"
+ },
+ "knowsDivineMother": {
+  "name": "Knows:Divine Mother"
+ },
+ "knowsCorruptedKaiju": {
+  "name": "Knows:Corrupted Kaiju "
+ },
+ "knowsSwamplandProtector": {
+  "name": "Knows:Swampland Protector"
+ },
+ "knowsBuriedKing": {
+  "name": "Knows:Buried King"
+ },
+ "knowsDriderLadyCorruptedSteel": {
+  "name": "Knows:DriderLadyCorruptedSteel"
+ },
+ "knowsDriderLadyManaWeaver": {
+  "name": "Knows:DriderLadyManaWeaver"
+ },
+ "knowsDriderLadyHuntressBound": {
+  "name": "Knows:DriderLadyHuntressBound"
+ },
+ "knowsDriderLadySisters": {
+  "name": "Knows:DriderLadySisters"
+ },
+ "ItemEffectRaceTf": {
+  "name": "ItemEffectRaceTf"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "source": "sheet/still coc_* field list",
+ "fields": {
+  "hairColor": {
+   "coc": "coc_hairColor",
+   "kind": "string",
+   "default": "brown"
+  },
+  "hairLength": {
+   "coc": "coc_hairLength",
+   "kind": "number",
+   "default": 1
+  },
+  "hairType": {
+   "coc": "coc_hairType",
+   "kind": "string",
+   "default": "normal"
+  },
+  "skinTone": {
+   "coc": "coc_skinTone",
+   "kind": "string",
+   "default": "light"
+  },
+  "skinType": {
+   "coc": "coc_skinType",
+   "kind": "string",
+   "default": "plain"
+  },
+  "eyeColor": {
+   "coc": "coc_eyeColor",
+   "kind": "string",
+   "default": "brown"
+  },
+  "eyeType": {
+   "coc": "coc_eyeType",
+   "kind": "string",
+   "default": "human"
+  },
+  "earType": {
+   "coc": "coc_earType",
+   "kind": "string",
+   "default": "human"
+  },
+  "faceType": {
+   "coc": "coc_faceType",
+   "kind": "string",
+   "default": "human"
+  },
+  "tongueType": {
+   "coc": "coc_tongueType",
+   "kind": "string",
+   "default": "human"
+  },
+  "hornType": {
+   "coc": "coc_hornType",
+   "kind": "string",
+   "default": "none"
+  },
+  "hornCount": {
+   "coc": "coc_hornCount",
+   "kind": "number",
+   "default": 0
+  },
+  "wingType": {
+   "coc": "coc_wingType",
+   "kind": "string",
+   "default": "none"
+  },
+  "tailType": {
+   "coc": "coc_tailType",
+   "kind": "string",
+   "default": "none"
+  },
+  "tailCount": {
+   "coc": "coc_tailCount",
+   "kind": "number",
+   "default": 0
+  },
+  "armType": {
+   "coc": "coc_armType",
+   "kind": "string",
+   "default": "human"
+  },
+  "lowerBody": {
+   "coc": "coc_lowerBody",
+   "kind": "string",
+   "default": "human"
+  },
+  "legCount": {
+   "coc": "coc_legCount",
+   "kind": "number",
+   "default": 2
+  },
+  "femininity": {
+   "coc": "coc_femininity",
+   "kind": "number",
+   "default": 50
+  },
+  "tone": {
+   "coc": "coc_tone",
+   "kind": "number",
+   "default": 50
+  },
+  "thickness": {
+   "coc": "coc_thickness",
+   "kind": "number",
+   "default": 50
+  },
+  "tallness": {
+   "coc": "coc_tallness",
+   "kind": "number",
+   "default": 69
+  },
+  "hips": {
+   "coc": "coc_hips",
+   "kind": "number",
+   "default": 2
+  },
+  "butt": {
+   "coc": "coc_butt",
+   "kind": "number",
+   "default": 2
+  },
+  "balls": {
+   "coc": "coc_balls",
+   "kind": "number",
+   "default": 2
+  },
+  "ballSize": {
+   "coc": "coc_ballSize",
+   "kind": "number",
+   "default": 1
+  },
+  "nipplesPierced": {
+   "coc": "coc_nipplesPierced",
+   "kind": "number",
+   "default": 0
+  },
+  "nippleLength": {
+   "coc": "coc_nippleLength",
+   "kind": "number",
+   "default": 0.25
+  },
+  "breastRows": {
+   "coc": "coc_breastRows",
+   "kind": "number",
+   "default": 1
+  },
+  "armorName": {
+   "coc": "coc_armorName",
+   "kind": "string",
+   "default": "comfortable clothes"
+  },
+  "weaponName": {
+   "coc": "coc_weaponName",
+   "kind": "string",
+   "default": "fists"
+  },
+  "race": {
+   "coc": "coc_race",
+   "kind": "string",
+   "default": "human"
+  },
+  "hoursSinceCum": {
+   "coc": "coc_hoursSinceCum",
+   "kind": "number",
+   "default": 0
+  },
+  "cumMultiplier": {
+   "coc": "coc_cumMultiplier",
+   "kind": "number",
+   "default": 1
+  },
+  "analCapacity": {
+   "coc": "coc_analCapacity",
+   "kind": "number",
+   "default": 20
+  },
+  "naked": {
+   "coc": "coc_naked",
+   "kind": "boolean",
+   "default": false
+  }
+ }
+}

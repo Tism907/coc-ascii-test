@@ -1,0 +1,10 @@
+{
+ "errors": [
+  {
+   "file": "classes/classes/Scenes/Dungeons/DomsDomain.as",
+   "stage": "parse",
+   "error": "SyntaxError: line 94: expected ')', got '\", welcome to the Dom\\'s Domain. Please enjoy your stay, and be sure to give my regards to Mistress Ceraph.\u201d A flat-chested succubus starts to protest, but he waves you through. As you enter, you hear the bouncer raise his voice. \u201c\"'"
+  }
+ ],
+ "dangling": []
+}

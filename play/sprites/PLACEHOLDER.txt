@@ -1,0 +1,26 @@
+Drop sprite images (png, gif, webp) here. This folder ships with no sprites.
+
+Next to the HTML, this folder is `sprites/`. Point an appearance entry at a file
+with a path relative to the HTML.
+
+Authoring sizes (locked):
+  Map sprites:  16x16 icons (silhouette tiles, not downscaled full-body art).
+  Portraits:    128 px tall, proportional width. Source art is tall full bodies
+                around 768x1344; do not crush those to 16 or 64. The battle view
+                shows a portrait at 256 px tall (2x) when the viewport allows,
+                otherwise at 128 (1x). Scaling is pixelated, object-fit contain,
+                no distortion.
+
+  appearance.json:
+    { "id": "imp", "glyph": "i", "color": "#E0402A",
+      "sprite": "sprites/imp.png",
+      "portrait": "sprites/imp-portrait.png" }
+  or in the console:
+    setAppearance("imp", { sprite: "sprites/imp.png", portrait: "sprites/imp-portrait.png" })
+
+The map uses sprite (else the glyph). The battle view uses portrait if it
+loaded, else sprite, else the glyph. Missing files fail silently and keep
+the glyph. When any in-use map sprite has loaded, the map switches to square
+cells and snaps the cell size to a multiple of 16 when it fits.
+
+Ids: pc, imp, feral (all of that kind), or imp-0, feral-1, feral-2 (one actor).

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "_help": "Edit, save, then press R in the game (or click Reload look). From a double-clicked file:// page use the Load JSON button instead. Ids: pc, imp, feral (whole kind) or imp-0, feral-1, feral-2 (single actor; wins over the kind). sprite is a 16x16 map icon, path relative to the HTML, e.g. sprites/imp.png. portrait is a 128-px-tall battle image (proportional width; shown at 256 / 2x when the view allows, else 128 / 1x). Battle uses portrait, else sprite, else glyph. Map uses sprite, else glyph. Empty paths = glyph.",
+  "entries": [
+    { "id": "pc",    "glyph": "@", "color": "#F2F2F2", "sprite": "", "portrait": "", "name": "You" },
+    { "id": "imp",   "glyph": "i", "color": "#E0402A", "sprite": "", "portrait": "", "name": "Imp" },
+    { "id": "feral", "glyph": "f", "color": "#C40808", "sprite": "", "portrait": "", "name": "Feral imp" }
+  ]
+}

@@ -1,0 +1,770 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--log-default);
+  font-family: "DejaVu Sans", "Noto Sans", "Segoe UI", sans-serif;
+}
+
+#app {
+  height: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  padding: 8px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.layout-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 28vh;
+  gap: 8px;
+}
+
+.layout-main {
+  display: grid;
+  grid-template-columns: minmax(220px, 18%) minmax(0, 1fr) minmax(280px, 22%);
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.col-left,
+.col-right,
+.col-center {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.col-center {
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.center-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.panel {
+  background: var(--bg);
+  border: 1px solid var(--log-system);
+  color: var(--log-default);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-head {
+  flex: 0 0 auto;
+  color: var(--label);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--log-system);
+}
+
+.panel-body {
+  padding: 8px;
+  min-height: 0;
+}
+
+.placeholder-tag {
+  color: var(--log-system);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* LEFT: Time */
+.panel-time {
+  flex: 0 0 auto;
+}
+
+.clock-readout {
+  color: var(--value);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.weather-placeholder {
+  color: var(--log-system);
+  font-size: 12px;
+  margin: 4px 0 8px;
+}
+
+.time-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.volume-slider {
+  width: 72px;
+  accent-color: var(--label);
+  cursor: pointer;
+}
+
+/* Inventory slot list (Inventory tab only). */
+.slot-list {
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.slot-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--log-default);
+}
+
+.slot-list .slot-name { color: var(--label); }
+.slot-list .slot-empty { color: var(--log-system); }
+
+/* LEFT: Corruption gauge */
+.panel-corruption {
+  flex: 0 0 auto;
+}
+
+/* LEFT: Location sits between Corruption and the event log (mid-left). */
+.col-left .panel-location {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.col-left .panel-location .panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 8px 10px;
+}
+
+.gauge-wrap svg {
+  width: 140px;
+  height: 88px;
+  overflow: visible;
+}
+
+.gauge-reading {
+  margin-top: -8px;
+  color: var(--value);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* EVENT LOG: full-width strip under the three columns (~28vh). */
+.panel-log {
+  flex: 0 0 auto;
+  height: 28vh;
+  max-height: 30vh;
+  min-height: 8em;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.log {
+  flex: 1 1 auto;
+  background: var(--log-bg);
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  padding: 8px;
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Cascadia Mono", "Consolas", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  min-height: 0;
+}
+
+.log-line { color: var(--log-default); }
+.log-line.system { color: var(--log-system); }
+.log-line.lust { color: var(--log-lust); }
+.log-line.combat { color: var(--log-combat); }
+.log-line.talk { color: var(--log-talk); }
+.log-line.loot { color: var(--log-loot); }
+
+/* CENTER: map + exploration */
+.center-title {
+  flex: 0 0 auto;
+  text-align: center;
+  color: var(--value);
+  font-size: 22px;
+  font-weight: 600;
+  padding: 6px 8px 0;
+}
+
+.center-sub {
+  flex: 0 0 auto;
+  text-align: center;
+  color: var(--log-system);
+  font-size: 12px;
+  padding: 0 8px 4px;
+}
+
+.map-legend {
+  flex: 0 0 auto;
+  text-align: center;
+  color: var(--log-system);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin: -4px 0 2px;
+}
+
+.struggle-hud {
+  color: var(--log-combat);
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Consolas", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 4px 0 2px;
+  font-weight: 600;
+}
+
+
+.map-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map {
+  display: block;
+  width: max-content;
+  line-height: 1.05;
+  font-size: clamp(14px, 2.4vmin, 64px);
+  user-select: none;
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Cascadia Mono", "Consolas", "Courier New", monospace;
+  padding: 0;
+}
+
+.map-row {
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+  height: 1.05em;
+}
+
+.map-cell {
+  flex: 0 0 1ch;
+  width: 1ch;
+  text-align: center;
+  line-height: 1.05em;
+}
+
+/* Square cells when any in-use actor has a loaded 16x16 map sprite. Glyph-only maps keep 1ch. */
+.map--sprites .map-row {
+  height: 1.05em;
+}
+.map--sprites .map-cell {
+  flex: 0 0 1.05em;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+/* Status line in the STATS panel (moved from the removed Champion plate). */
+.flag {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--log-system);
+  color: var(--label);
+  font-size: 12px;
+}
+
+.flag.on { color: var(--bar-lust); }
+
+/* Location panel (now mid-left; keep shared chrome) */
+.panel-location {
+  flex: 0 0 auto;
+}
+
+.location-name {
+  color: var(--value);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.location-art {
+  border: 1px solid var(--log-system);
+  background: var(--bg);
+  color: var(--log-system);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  font-size: 11px;
+}
+
+.still-stack {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  background: #1a1a22;
+  border: 1px solid var(--log-system);
+  overflow: hidden;
+}
+
+.still-stack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+.still-stack img[data-still-char] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.still-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* RIGHT: tabbed Character | Inventory (middle slot) */
+.panel-sheet {
+  flex: 1 1 0;
+}
+
+.tab-row {
+  display: flex;
+  border-bottom: 1px solid var(--log-system);
+  flex: 0 0 auto;
+}
+
+.tab-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--log-system);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: var(--label);
+  border-bottom-color: var(--label);
+}
+
+.tab-page {
+  display: none;
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.tab-page.active { display: block; }
+
+.doll-stack {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto 8px;
+  background: #1a1a22;
+  border: 1px solid var(--log-system);
+  min-height: 120px;
+}
+.doll-stack img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.doll-stack img[data-doll-bust],
+.doll-stack img[data-doll-nip] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.sheet-row dt { color: var(--label); }
+.sheet-row dd { color: var(--log-system); }
+
+/* Action buttons live in the Actions tab (unwired placeholders). */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  padding: 0 0 8px;
+}
+
+button.ui-btn,
+button.action-btn {
+  appearance: none;
+  background: var(--bg);
+  border: 1px solid var(--log-system);
+  color: var(--log-default);
+  font: inherit;
+  font-size: 12px;
+  padding: 7px 6px;
+  border-radius: 2px;
+}
+
+button.ui-btn:disabled,
+button.action-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  color: var(--log-system);
+}
+
+.action-hint {
+  color: var(--log-system);
+  font-size: 11px;
+  padding: 0 8px 8px;
+}
+
+/* RIGHT: stats card in the old action-button box */
+.panel-stats {
+  flex: 0 0 auto;
+}
+
+.stats-card {
+  padding: 8px 10px 10px;
+  font-size: 12px;
+}
+
+.champ-name {
+  color: var(--value);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.champ-lv {
+  color: var(--log-system);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.stats-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 8ch 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-row-label {
+  color: var(--label);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stats-row-value { color: var(--value); }
+
+.stats-row-bar {
+  height: 8px;
+  background: var(--bg);
+  border: 1px solid var(--log-system);
+}
+
+.stats-row-bar > span { display: block; height: 100%; }
+
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.core-cell {
+  border: 1px solid var(--log-system);
+  padding: 4px 2px;
+  text-align: center;
+}
+
+.core-cell .k {
+  display: block;
+  color: var(--label);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.core-cell .v { color: var(--value); }
+
+
+/* ---- v6: battle subscene (center area) ---- */
+.battle-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 8px;
+  overflow: hidden;
+  container-type: size;
+  container-name: battle;
+}
+
+.battle-view[hidden] { display: none; }
+.map-wrap[hidden] { display: none; }
+
+.battle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+}
+
+.battle-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.battle-name {
+  text-align: center;
+  color: var(--value);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.battle-fig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(90px, 24vh, 260px);
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Cascadia Mono", "Consolas", "Courier New", monospace;
+  font-size: clamp(72px, 20vh, 220px);
+  line-height: 1;
+  font-weight: 700;
+  user-select: none;
+}
+
+/* Portraits are authored 128px tall (proportional width). Show at 128 (1x),
+   or 256 (2x) when the battle view is tall enough for two 256-tall figures
+   plus name and bars (~400px). Glyphs keep the clamp above. */
+.battle-fig:has(.sprite) {
+  height: 128px;
+  min-height: 128px;
+}
+
+.battle-fig .sprite {
+  height: 128px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+@container battle (min-height: 400px) {
+  .battle-fig:has(.sprite) {
+    height: 256px;
+    min-height: 256px;
+  }
+  .battle-fig .sprite {
+    height: 256px;
+  }
+}
+
+.battle-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.battle-vs {
+  text-align: center;
+  color: var(--log-system);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.battle-turn {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+.battle-hud { text-align: center; }
+
+button.battle-btn {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 9px 6px;
+}
+
+button.battle-btn:hover:not(:disabled) { border-color: var(--label); color: var(--value); }
+.battle-actions { grid-template-columns: 1fr 1fr; }
+
+/* ---- v6: appearance sprites ---- */
+.map-cell .sprite {
+  display: block;
+  width: 1ch;
+  height: 1.05em;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.map--sprites .map-cell .sprite {
+  width: 100%;
+  height: 100%;
+}
+
+/* Ripped-scene panel (scenes/runner.ts) */
+.scene-view{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:8px 12px;overflow:hidden}
+.scene-view[hidden]{display:none}
+.scene-text{flex:1 1 auto;overflow-y:auto;font-size:14px;line-height:1.6;color:var(--log-default)}
+.scene-text p{margin:0 0 .8em}
+.scene-text strong{color:var(--value)}
+.scene-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button.scene-choice{cursor:pointer}
+button.scene-choice:hover{border-color:var(--label);color:var(--value)}
+.scene-meta{color:var(--log-system);font-size:11px;line-height:1.4}
+
+/* Scene still (still.ts): image + Make still + prompt/settings */
+.location-art[data-still] {
+  height: auto;
+  min-height: 110px;
+  max-height: 46vh;
+  overflow-y: auto;
+  display: block;
+  padding: 6px;
+  text-align: left;
+}
+.location-art[data-still] img {
+  max-height: 34vh;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+.location-art[data-still] [data-still-status] {
+  display: block;
+  margin-top: 4px;
+  text-transform: none;
+  white-space: normal;
+}
+.location-art[data-still] details label {
+  display: block;
+  margin-top: 4px;
+}
+.location-art[data-still] textarea,
+.location-art[data-still] input {
+  background: var(--bg);
+  color: var(--value);
+  border: 1px solid var(--log-system);
+  font: inherit;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+/* Character creation overlay */
+.chargen-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  padding: 16px;
+}
+.chargen {
+  width: min(440px, 94vw);
+  border: 1px solid var(--log-system);
+  background: var(--bg);
+  padding: 18px 16px 14px;
+  display: grid;
+  gap: 12px;
+}
+.chargen-title {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.chargen-copy {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--log-default);
+}
+.chargen-input {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--value);
+  border: 1px solid var(--log-system);
+  font: inherit;
+}
+.chargen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chargen-actions--wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

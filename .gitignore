@@ -1,0 +1,10 @@
+node_modules/
+vite-bundle/
+*.log
+.DS_Store
+Thumbs.db
+play/*.map
+screenshots-kept/
+*.local
+.vscode/
+.idea/

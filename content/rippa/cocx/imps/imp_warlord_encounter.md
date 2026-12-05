@@ -1,0 +1,12 @@
+---
+id: "imp_warlord_encounter"
+npc: "imps"
+image: null
+gates: []
+effects: []
+choices: []
+next: "@camp"
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/ImpScene.as:1668"
+todo: 0
+---
+A large corrupted imp crosses your path.  He is wearing armor, unlike most of the imps.  He is also wielding a sword in his right hand.  He flashes a cruel smile your way.  No way around it, you ready your [weapon] for the fight.[do flag TIMES_ENCOUNTERED_IMP_WARLORD += 1][do combat ImpWarlord][do goto @ext:camp.codex.unlockEntry]

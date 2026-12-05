@@ -1,0 +1,3105 @@
+{
+ "inventory.showStash": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((keyItem(\"Equipment Rack - Weapons\") >= 0) || (keyItem(\"Equipment Rack - Armor\") >= 0)) || (keyItem(\"Equipment Rack - Shields\") >= 0)) || (todo(\"itemStorage.length\") > 0)) || (keyItem(\"Equipment Storage - Jewelry Box\") >= 0)) || (flag.CAMP_CABIN_FURNITURE_DRESSER > 0))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Inventory.as:85"
+ },
+ "exgartuan.dickPresent": {
+  "params": [],
+  "defaults": [],
+  "expr": "(status.Exgartuan && todo(\"player.statusEffectv1(StatusEffects.Exgartuan) & 1\"))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Exgartuan.as:134"
+ },
+ "exgartuan.dickAwake": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"exgartuan.dickPresent\") && (statusv(\"Exgartuan\", 2) <= 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Exgartuan.as:144"
+ },
+ "exgartuan.boobsPresent": {
+  "params": [],
+  "defaults": [],
+  "expr": "(status.Exgartuan && todo(\"player.statusEffectv1(StatusEffects.Exgartuan) & 2\"))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Exgartuan.as:137"
+ },
+ "exgartuan.boobsAwake": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"exgartuan.boobsPresent\") && (statusv(\"Exgartuan\", 3) <= 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Exgartuan.as:147"
+ },
+ "exgartuan.anyAwake": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"exgartuan.dickAwake\") || fn(\"exgartuan.boobsAwake\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Exgartuan.as:150"
+ },
+ "marble_scene.marbleFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "status.CampMarble",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:383"
+ },
+ "arian_scene.arianFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.ARIAN_FOLLOWER > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ArianScene.as:126"
+ },
+ "npc_aware_content.arianFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"arian_scene.arianFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:51"
+ },
+ "ember_scene.followerEmber": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.EMBER_HATCHED > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:148"
+ },
+ "shouldra_follower.followerShouldra": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.SHOULDRA_FOLLOWER_STATE == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ShouldraFollower.as:24"
+ },
+ "npc_aware_content.followerShouldra": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"shouldra_follower.followerShouldra\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:269"
+ },
+ "sophie_bimbo.bimboSophie": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.SOPHIE_BIMBO_ACCEPTED > 0) && (flag.SOPHIE_DISABLED == 0)) && (flag.SOPHIE_DEBIMBOED == 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieBimbo.as:34"
+ },
+ "sophie_follower_scene.sophieFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "((!(flag.SOPHIE_DISABLED) && !(fn(\"sophie_bimbo.bimboSophie\"))) && (flag.SOPHIE_RECRUITED_PURE || (flag.SOPHIE_BIMBO_ACCEPTED && flag.SOPHIE_DEBIMBOED)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieFollowerScene.as:62"
+ },
+ "npc_aware_content.sophieFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"sophie_follower_scene.sophieFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:294"
+ },
+ "hel_spawn_scene.helspawnFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.HELSPAWN_AGE == 3)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelSpawnScene.as:58"
+ },
+ "npc_aware_content.helspawnFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"hel_spawn_scene.helspawnFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:130"
+ },
+ "latex_girl.latexGooFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.GOO_SLAVE_RECRUITED > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/LatexGirl.as:111"
+ },
+ "npc_aware_content.latexGooFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"latex_girl.latexGooFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:205"
+ },
+ "vapula.vapulaSlave": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.VAPULA_FOLLOWER == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Vapula.as:48"
+ },
+ "npc_aware_content.vapulaSlave": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"vapula.vapulaSlave\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:324"
+ },
+ "jojo_scene.campCorruptJojo": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((todo(\"monk\") >= 5) && !(status.NoJojo)) && (flag.JOJO_DEAD_OR_GONE == 0))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:107"
+ },
+ "npc_aware_content.campCorruptJojo": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"jojo_scene.campCorruptJojo\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:181"
+ },
+ "amily_scene.amilyFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.AMILY_FOLLOWER > 0) ? !(((flag.AMILY_VISITING_URTA == 1) || (flag.AMILY_VISITING_URTA == 2))) : false)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AmilyScene.as:128"
+ },
+ "amily_scene.amilyCorrupt": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.AMILY_FOLLOWER == 2)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AmilyScene.as:135"
+ },
+ "npc_aware_content.bimboSophie": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"sophie_bimbo.bimboSophie\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:289"
+ },
+ "ceraph_follower_scene.ceraphIsFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.CERAPH_FOLLOWER_PIERCING > 0) || (flag.CERAPH_FOLLOWER_CARRY > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/CeraphFollowerScene.as:25"
+ },
+ "npc_aware_content.ceraphIsFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"ceraph_follower_scene.ceraphIsFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:73"
+ },
+ "milk_waifu.milkSlave": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"flags(kFLAGS.MILK_NAME) is String\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MilkWaifu.as:20"
+ },
+ "npc_aware_content.milkSlave": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"milk_waifu.milkSlave\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:231"
+ },
+ "hel_scene.followerHel": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.HEL_FOLLOWER_LEVEL == 2) || ((flag.HEL_FOLLOWER_LEVEL > 0) && (flag.HEL_HARPY_QUEEN_DEFEATED != 1)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelScene.as:92"
+ },
+ "npc_aware_content.followerHel": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"hel_scene.followerHel\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:116"
+ },
+ "isabella_follower_scene.isabellaFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.ISABELLA_FOLLOWER_ACCEPTED == 1) && (flag.ISABELLA_CAMP_DISABLED == 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IsabellaFollowerScene.as:12"
+ },
+ "npc_aware_content.isabellaFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"isabella_follower_scene.isabellaFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:150"
+ },
+ "kiha_follower.followerKiha": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.KIHA_FOLLOWER > 0) && (flag.KIHA_CORRUPTION_BITCH != 1))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/KihaFollower.as:175"
+ },
+ "npc_aware_content.followerKiha": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"kiha_follower.followerKiha\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:195"
+ },
+ "camp.companionsCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"followersCount()\") + todo(\"slavesCount()\")) + todo(\"loversCount()\"))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:1146"
+ },
+ "camp.homeDesc": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.CAMP_BUILT_CABIN > 0) && (flag.CAMP_CABIN_FURNITURE_BED > 0)) ? \"cabin\" : \"tent\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:5001"
+ },
+ "ember_scene.emberMF": {
+  "params": [
+   "man",
+   "woman"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.EMBER_GENDER == 1) ? arg.man : arg.woman)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:153"
+ },
+ "hel_scene.fuckBuddyHel": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.HEL_FUCKBUDDY == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelScene.as:96"
+ },
+ "isabella_follower_scene.isabellaAccent": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.ISABELLA_ACCENT_TRAINING_PERCENT < 100) || flag.ISABELLA_ACCENT_FORCED_ON)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IsabellaFollowerScene.as:15"
+ },
+ "camp.sleepInCabin": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.CAMP_BUILT_CABIN > 0) && (flag.CAMP_CABIN_FURNITURE_BED > 0)) && (todo(\"(...).indexOf(flags(kFLAGS.SLEEP_WITH))\") != -(1)))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:3948"
+ },
+ "camp.acceleratingRecoveryFactor": {
+  "params": [
+   "hours",
+   "isSleeping"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "(arg.isSleeping ? (perk.RecuperationSleep ? (perk.RejuvenationSleep ? ((((1 + 1) + 2) * arg.hours) + (0.5 * ((arg.hours * (arg.hours - 1)) / 2))) : (((1 + 1) * arg.hours) + (0.5 * ((arg.hours * (arg.hours - 1)) / 2)))) : (perk.RejuvenationSleep ? (((1 + 2) * arg.hours) + (0.5 * ((arg.hours * (arg.hours - 1)) / 2))) : ((1 * arg.hours) + (0.5 * ((arg.hours * (arg.hours - 1)) / 2))))) : ((1 * arg.hours) + (0.5 * ((arg.hours * (arg.hours - 1)) / 2))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:3759"
+ },
+ "camp.bedDesc": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.CAMP_BUILT_CABIN > 0) && (flag.CAMP_CABIN_FURNITURE_BED > 0)) ? \"bed\" : \"bedroll\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:5011"
+ },
+ "marble_scene.marbleAtCamp": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"marble_scene.marbleFollower\") ? (flag.MARBLE_RATHAZUL_COUNTER_2 <= 0) : false)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:387"
+ },
+ "npc_aware_content.followerEmber": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"ember_scene.followerEmber\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:82"
+ },
+ "npc_aware_content.emberMF": {
+  "params": [
+   "man",
+   "woman"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "fn(\"ember_scene.emberMF\", arg.man, arg.woman)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:86"
+ },
+ "valeria_scene.valeriaFluidsEnabled": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.NEW_GAME_PLUS_LEVEL > 0) || (flag.HARDCORE_MODE > 0)) || (flag.HUNGER_ENABLED >= 1)) && ((player.armor == \"GOOARMR\") || (flag.VALERIA_AT_CAMP > 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ValeriaScene.as:35"
+ },
+ "npc_aware_content.isabellaAccent": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"isabella_follower_scene.isabellaAccent\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:155"
+ },
+ "izma_scene.totalIzmaChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.IZMA_CHILDREN_SHARKGIRLS + flag.IZMA_CHILDREN_TIGERSHARKS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IzmaScene.as:87"
+ },
+ "inventory.hasItemInStorage": {
+  "params": [
+   "itype"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "todo(\"itemTypeInStorage(itemStorage, 0, itemStorage.length, itype)\")",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Inventory.as:926"
+ },
+ "camp.hasItemInStorage": {
+  "params": [
+   "itype"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "fn(\"inventory.hasItemInStorage\", arg.itype)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:34"
+ },
+ "urta_quest.urtaBusy": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"telAdre.edryn.pregnancy.type\") == \"PREGNANCY_TAOTH\") || (flag.URTA_QUEST_STATUS == -(1)))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Quests/UrtaQuest.as:91"
+ },
+ "izma_scene.izmaFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.IZMA_FOLLOWER_STATUS == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IzmaScene.as:75"
+ },
+ "camp.farmFound": {
+  "params": [],
+  "defaults": [],
+  "expr": "((status.MetWhitney && (statusv(\"MetWhitney\", 1) > 1)) ? ((flag.FARM_DISABLED == 0) ? true : (((((player.cor >= 70) && (player.level >= 12)) && (todo(\"SceneLib.farm.farmCorruption.corruptFollowers()\") >= 2)) && (flag.FARM_CORRUPTION_DISABLED == 0)) ? true : flag.FARM_CORRUPTION_STARTED)) : flag.FARM_CORRUPTION_STARTED)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:4344"
+ },
+ "camp.placesKnown": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"placesCount()\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:4355"
+ },
+ "etna_daughter_scene.etnaDaughterFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"EtnaDaughterAge\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EtnaDaughterScene.as:67"
+ },
+ "npc_aware_content.followerEtnaKid": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"etna_daughter_scene.etnaDaughterFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:94"
+ },
+ "midoka_scene.midokaFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"MidokaAge\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MidokaScene.as:67"
+ },
+ "npc_aware_content.followerMidoka": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"midoka_scene.midokaFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:222"
+ },
+ "ayane_follower.ayaneChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.AYANE_CHILDREN_MALES + flag.AYANE_CHILDREN_FEMALES) + flag.AYANE_CHILDREN_HERMS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AyaneFollower.as:32"
+ },
+ "excellia_follower.totalExcelliaChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.EXCELLIA_FEMALE_KIDS + flag.EXCELLIA_MALE_KIDS) + flag.EXCELLIA_FEMALE_COW_KIDS) + flag.EXCELLIA_MALE_COW_KIDS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ExcelliaFollower.as:732"
+ },
+ "isabella_scene.totalIsabellaChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"isabellaOffspringData.length\") / 2)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IsabellaScene.as:89"
+ },
+ "npc_aware_content.izmaFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"izma_scene.izmaFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:161"
+ },
+ "kiha_follower.totalKihaChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.KIHA_CHILDREN_BOYS + flag.KIHA_CHILDREN_GIRLS) + flag.KIHA_CHILDREN_HERMS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/KihaFollower.as:214"
+ },
+ "jojo_scene.tentacleJojo": {
+  "params": [],
+  "defaults": [],
+  "expr": "status.TentacleJojo",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:103"
+ },
+ "camp.nightTimeActiveFollowers": {
+  "params": [],
+  "defaults": [],
+  "expr": "((fn(\"npc_aware_content.followerShouldra\") && !(status.ShouldraOff)) ? (((flag.LUNA_FOLLOWER > 10) && !(status.LunaOff)) ? ((0 + 1) + 1) : (0 + 1)) : (((flag.LUNA_FOLLOWER > 10) && !(status.LunaOff)) ? (0 + 1) : 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:1344"
+ },
+ "camp.nightTimeActiveLovers": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"DivaScene.instance.isCompanion()\") ? (0 + 1) : 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:1351"
+ },
+ "camp.nightTimeActiveSlaves": {
+  "params": [],
+  "defaults": [],
+  "expr": "0",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:1357"
+ },
+ "garden.canAccessGarden": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"IngrediantBagSlot01Cap\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/Garden.as:641"
+ },
+ "ember_scene.emberChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.EMBER_CHILDREN_MALES + flag.EMBER_CHILDREN_FEMALES) + flag.EMBER_CHILDREN_HERMS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:182"
+ },
+ "npc_aware_content.marbleFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"marble_scene.marbleFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:218"
+ },
+ "camp.gcc": {
+  "params": [
+   "buffexist"
+  ],
+  "defaults": [
+   "false"
+  ],
+  "expr": "(arg.buffexist ? (status.PCClone ? 1 : 0) : (status.PCClone ? statusv(\"PCClone\", 3) : 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:3154"
+ },
+ "camp.maximumClonesCount": {
+  "params": [
+   "absolutemax"
+  ],
+  "defaults": [
+   "false"
+  ],
+  "expr": "(arg.absolutemax ? todo(\"Soulforce.clones.length\") : (!(perk.FFclassHeavenTribulationSurvivor) ? 1 : todo(\"Soulforce.clones.length\")))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:3159"
+ },
+ "dungeon_engine.checkPhoenixTowerClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.HARPY_QUEEN_EXECUTED != 0) && (flag.HEL_HARPIES_DEFEATED > 0)) && (flag.HEL_PHOENIXES_DEFEATED > 0)) && (flag.HEL_BRIGID_DEFEATED > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:281"
+ },
+ "camp.dungeonFound": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((((((((flag.FACTORY_FOUND > 0) || (flag.DISCOVERED_DUNGEON_2_ZETAZ > 0)) || (flag.DEMON_LABORATORY_DISCOVERED > 0)) || (flag.D3_DISCOVERED > 0)) || (flag.DISCOVERED_WITCH_DUNGEON > 0)) || fn(\"dungeon_engine.checkPhoenixTowerClear\")) || (flag.EBON_LABYRINTH > 0)) || (flag.HIDDEN_CAVE_FOUND > 0)) || (flag.DEN_OF_DESIRE_BOSSES > 0)) || (flag.DISCOVERED_BEE_HIVE_DUNGEON > 0)) || (flag.LUMI_MET > 0)) || (flag.ANZU_PALACE_UNLOCKED > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:4329"
+ },
+ "marae_scene.canVisitNormal": {
+  "params": [],
+  "defaults": [],
+  "expr": "(!(flag.MARAE_QUEST_COMPLETE) && !(flag.MET_MARAE_CORRUPTED))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat/MaraeScene.as:51"
+ },
+ "marae_scene.canVisitPure": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.FACTORY_SHUTDOWN == 1) && flag.MARAE_QUEST_COMPLETE) && (flag.LETHICE_DEFEATED > 0)) && (flag.PURE_MARAE_ENDGAME < 2))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat/MaraeScene.as:55"
+ },
+ "marae_scene.canVisitCor": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.MET_MARAE_CORRUPTED > 0) && (gender() > 0)) && (flag.CORRUPTED_MARAE_KILLED <= 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat/MaraeScene.as:59"
+ },
+ "marae_scene.canVisit": {
+  "params": [],
+  "defaults": [],
+  "expr": "((fn(\"marae_scene.canVisitNormal\") || fn(\"marae_scene.canVisitPure\")) || fn(\"marae_scene.canVisitCor\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat/MaraeScene.as:47"
+ },
+ "dungeon_engine.checkFactoryClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.FACTORY_SHUTDOWN > 0) && (flag.FACTORY_SUCCUBUS_DEFEATED > 0)) && (flag.FACTORY_OMNIBUS_DEFEATED > 0)) && ((flag.FACTORY_INCUBUS_DEFEATED > 0) || (flag.FACTORY_INCUBUS_BRIBED > 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:266"
+ },
+ "dungeon_engine.checkDeepCaveClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.ZETAZ_IMP_HORDE_DEFEATED > 0) && (flag.ZETAZ_FUNGUS_ROOM_DEFEATED > 0)) && (keyItem(\"Zetaz's Map\") >= 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:269"
+ },
+ "dungeon_engine.checkDemonLaboratoryClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((todo(\"DemonLab.MainAreaComplete\") >= 3) && (todo(\"DemonLab.DridersState\") >= 2)) && (todo(\"DemonLab.FSpreaderState\") >= 2)) && (todo(\"DemonLab.NightwalkerLabstate\") >= 2)) && (keyItem(\"Map to the Lethice\\u2019s Fortress\") >= 0))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:272"
+ },
+ "dungeon_engine.checkLethiceStrongholdClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.D3_MIRRORS_SHATTERED > 0) || (flag.D3_JEAN_CLAUDE_DEFEATED > 0)) && (flag.D3_GARDENER_DEFEATED > 0)) && (flag.D3_CENTAUR_DEFEATED > 0)) && (flag.LETHICE_DEFEATED > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:275"
+ },
+ "dungeon_engine.checkSandCaveClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.ESSRAYLE_ESCAPED_DUNGEON > 0) || (flag.MET_ESSY == 0)) && ((flag.SAND_WITCHES_FRIENDLY > 0) || (flag.SAND_WITCHES_COWED > 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:278"
+ },
+ "dungeon_engine.checkHiddenCaveClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.HIDDEN_CAVE_BOSSES > 0) && (flag.HIDDEN_CAVE_LOLI_BAT_GOLEMS > 4)) && (flag.HIDDEN_CAVE_GOLEM_GROUPS > 4))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:284"
+ },
+ "dungeon_engine.checkHiddenCaveHiddenStageClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.HIDDEN_CAVE_BOSSES > 1) && (flag.HIDDEN_CAVE_LOLI_BAT_GOLEMS > 4)) && (flag.HIDDEN_CAVE_GOLEM_GROUPS > 7))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:287"
+ },
+ "dungeon_engine.checkRiverDungeon1stFloorClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.RIVER_DUNGEON_FLOORS_PROGRESS > 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:296"
+ },
+ "dungeon_engine.checkDenOfDesireClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.DEN_OF_DESIRE_BOSSES > 2)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:290"
+ },
+ "dungeon_engine.clearRoomEL": {
+  "params": [],
+  "defaults": [],
+  "expr": "351",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:310"
+ },
+ "dungeon_engine.checkEbonLabyrinthClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.EBON_LABYRINTH_RECORD >= fn(\"dungeon_engine.clearRoomEL\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:319"
+ },
+ "dungeon_engine.checkBeeHiveClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.TIFA_FOLLOWER > 5)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:293"
+ },
+ "urta_pregs.urtaKids": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.URTA_KIDS_MALES + flag.URTA_KIDS_FEMALES) + flag.URTA_KIDS_HERMS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/UrtaPregs.as:51"
+ },
+ "sophie_bimbo.sophieChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.SOPHIE_DAUGHTER_MATURITY_COUNTER > 0) ? ((flag.SOPHIE_CAMP_EGG_COUNTDOWN > 0) ? ((flag.SOPHIE_ADULT_KID_COUNT + 1) + 1) : (flag.SOPHIE_ADULT_KID_COUNT + 1)) : ((flag.SOPHIE_CAMP_EGG_COUNTDOWN > 0) ? (flag.SOPHIE_ADULT_KID_COUNT + 1) : flag.SOPHIE_ADULT_KID_COUNT))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieBimbo.as:60"
+ },
+ "joy_scene.getTotalLitters": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.JOJO_LITTERS + flag.JOY_TWINS_BIRTHED)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:306"
+ },
+ "camp.possibleToGainAscensionPointsChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "(0 + sqrt(((((0 + (((((((((flag.MINERVA_CHILDREN + flag.BEHEMOTH_CHILDREN) + flag.MARBLE_KIDS) + (flag.SHEILA_JOEYS + flag.SHEILA_IMPS)) + fn(\"izma_scene.totalIzmaChildren\")) + fn(\"isabella_scene.totalIsabellaChildren\")) + fn(\"kiha_follower.totalKihaChildren\")) + fn(\"ember_scene.emberChildren\")) + fn(\"urta_pregs.urtaKids\")) + fn(\"sophie_bimbo.sophieChildren\"))) + ((((((((flag.MINOTAUR_SONS_TRIBE_SIZE + flag.KELLY_KIDS) + flag.EDRYN_NUMBER_OF_KIDS) + flag.COTTON_KID_COUNT) + flag.AMILY_BIRTH_TOTAL) + flag.PC_TIMES_BIRTHED_AMILYKIDS) + fn(\"joy_scene.getTotalLitters\")) + fn(\"excellia_follower.totalExcelliaChildren\")) + flag.ZENJI_KIDS)) + (((((((flag.TAMANI_NUMBER_OF_DAUGHTERS / 4) + (flag.LYNNETTE_BABY_COUNT / 4)) + (flag.ANT_KIDS / 100)) + (flag.PHYLLA_DRIDER_BABIES_COUNT / 4)) + (flag.PC_GOBLIN_DAUGHTERS / 4)) + (flag.MITZI_DAUGHTERS / 4)) + todo(\"etnaScene().etnaTotalKids()\"))) + (((((todo(\"DriderTown.BelisaKids\") / 4) + (todo(\"DriderTown.LilyKidsPC\") / 4)) + ((todo(\"DriderTown.TyrantiaFemaleKids\") + todo(\"DriderTown.TyrantiaMaleKids\")) / 4)) + fn(\"ayane_follower.ayaneChildren\")) + flag.LOPPE_KIDS))))",
+  "todo": 5,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:5145"
+ },
+ "alchemy_extraction.alembicName": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"alembicObject().name\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting/AlchemyExtraction.as:31"
+ },
+ "crafting.maxReagentCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "100",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:1015"
+ },
+ "npc_aware_content.urtaLove": {
+  "params": [
+   "love"
+  ],
+  "defaults": [
+   "0"
+  ],
+  "expr": "todo(\"SceneLib.urta.urtaLove(love)\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:299"
+ },
+ "holidays.nieveMF": {
+  "params": [
+   "Man",
+   "Woman"
+  ],
+  "defaults": [
+   "\"\"",
+   "\"\""
+  ],
+  "expr": "((flag.NIEVE_GENDER == 1) ? arg.Man : arg.Woman)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Holidays.as:3664"
+ },
+ "inventory.getMaxSlots": {
+  "params": [],
+  "defaults": [],
+  "expr": "((keyItem(\"Backpack\") >= 0) ? (perk.StrongBack ? (perk.StrongBack2 ? (perk.StrongBack3 ? ((((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : ((((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) > 50) ? 50 : ((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)))) : (((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : (((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) > 50) ? 50 : (((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5))))) : (perk.StrongBack3 ? (((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : (((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) > 50) ? 50 : (((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)))) : ((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : ((((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)) > 50) ? 50 : ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) + ((6 + todo(\"player.keyItemvX('Backpack', 1)\")) * 0.5)))))) : (((6 + todo(\"player.keyItemvX('Backpack', 1)\")) < 6) ? ((6 > 50) ? 50 : 6) : (((6 + todo(\"player.keyItemvX('Backpack', 1)\")) > 50) ? 50 : (6 + todo(\"player.keyItemvX('Backpack', 1)\"))))) : (perk.StrongBack ? (perk.StrongBack2 ? (perk.StrongBack3 ? (((((6 + (6 * 0.5)) + (6 * 0.5)) + (6 * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : (((((6 + (6 * 0.5)) + (6 * 0.5)) + (6 * 0.5)) > 50) ? 50 : (((6 + (6 * 0.5)) + (6 * 0.5)) + (6 * 0.5)))) : ((((6 + (6 * 0.5)) + (6 * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : ((((6 + (6 * 0.5)) + (6 * 0.5)) > 50) ? 50 : ((6 + (6 * 0.5)) + (6 * 0.5))))) : (perk.StrongBack3 ? ((((6 + (6 * 0.5)) + (6 * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : ((((6 + (6 * 0.5)) + (6 * 0.5)) > 50) ? 50 : ((6 + (6 * 0.5)) + (6 * 0.5)))) : (((6 + (6 * 0.5)) < 6) ? ((6 > 50) ? 50 : 6) : (((6 + (6 * 0.5)) > 50) ? 50 : (6 + (6 * 0.5)))))) : ((6 < 6) ? ((6 > 50) ? 50 : 6) : ((6 > 50) ? 50 : 6))))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Inventory.as:960"
+ },
+ "crafting.roomForMaterial": {
+  "params": [
+   "itype"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "((arg.itype == \"COP_ORE\") ? ((todo(\"BagSlot01\") < todo(\"BagSlot01Cap\")) ? todo(\"BagSlot01\") : -(1)) : ((arg.itype == \"TIN_ORE\") ? ((todo(\"BagSlot02\") < todo(\"BagSlot02Cap\")) ? todo(\"BagSlot02\") : -(1)) : ((arg.itype == \"BRONZEB\") ? ((todo(\"BagSlot03\") < todo(\"BagSlot03Cap\")) ? todo(\"BagSlot03\") : -(1)) : ((arg.itype == \"IRONORE\") ? ((todo(\"BagSlot04\") < todo(\"BagSlot04Cap\")) ? todo(\"BagSlot04\") : -(1)) : ((arg.itype == \"EBONING\") ? ((todo(\"BagSlot06\") < todo(\"BagSlot06Cap\")) ? todo(\"BagSlot06\") : -(1)) : ((arg.itype == \"MOONSTO\") ? ((todo(\"BagSlot07\") < todo(\"BagSlot07Cap\")) ? todo(\"BagSlot07\") : -(1)) : -(1)))))))",
+  "todo": 18,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:778"
+ },
+ "camp_make_winions.maxPermanentImprovedSteelGolemsBagSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.LegendaryGolemMaker ? (perk.GolemArmyColonel ? (perk.GolemArmyGeneral ? (perk.GolemArmyMajorGeneral ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (perk.GolemArmyMajorGeneral ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : (perk.GolemArmyGeneral ? (perk.GolemArmyMajorGeneral ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : (perk.GolemArmyMajorGeneral ? ((0 + 1) + 1) : (0 + 1)))) : (perk.GolemArmyColonel ? (perk.GolemArmyGeneral ? (perk.GolemArmyMajorGeneral ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : (perk.GolemArmyMajorGeneral ? ((0 + 1) + 1) : (0 + 1))) : (perk.GolemArmyGeneral ? (perk.GolemArmyMajorGeneral ? ((0 + 1) + 1) : (0 + 1)) : (perk.GolemArmyMajorGeneral ? (0 + 1) : 0))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:96"
+ },
+ "masturbation.canMeditate": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((perk.HistoryReligious || perk.PastLifeReligious) && (player.cor <= (66 + player.corruptionTolerance))) || (perk.Enlightened && (player.cor <= (10 + player.corruptionTolerance))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Masturbation.as:13"
+ },
+ "masturbation.midasCockJackingGemsRoll": {
+  "params": [],
+  "defaults": [],
+  "expr": "((cumQ() < (1000 * todo(\"player.countCockSocks('gilded')\"))) ? ((((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 10)) > (200 * todo(\"player.countCockSocks('gilded')\"))) ? ((200 * todo(\"player.countCockSocks('gilded')\")) + roll(\"masturbation.midasCockJackingGemsRoll#1:1\", 20)) : ((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 10))) : ((cumQ() < (2500 * todo(\"player.countCockSocks('gilded')\"))) ? ((((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 50)) > (200 * todo(\"player.countCockSocks('gilded')\"))) ? ((200 * todo(\"player.countCockSocks('gilded')\")) + roll(\"masturbation.midasCockJackingGemsRoll#1:2\", 20)) : ((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 50))) : ((cumQ() < (5000 * todo(\"player.countCockSocks('gilded')\"))) ? ((((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 150)) > (200 * todo(\"player.countCockSocks('gilded')\"))) ? ((200 * todo(\"player.countCockSocks('gilded')\")) + roll(\"masturbation.midasCockJackingGemsRoll#1:3\", 20)) : ((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 150))) : ((cumQ() < (10000 * todo(\"player.countCockSocks('gilded')\"))) ? ((((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 450)) > (200 * todo(\"player.countCockSocks('gilded')\"))) ? ((200 * todo(\"player.countCockSocks('gilded')\")) + roll(\"masturbation.midasCockJackingGemsRoll#1:4\", 20)) : ((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 450))) : ((((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 1350)) > (200 * todo(\"player.countCockSocks('gilded')\"))) ? ((200 * todo(\"player.countCockSocks('gilded')\")) + roll(\"masturbation.midasCockJackingGemsRoll#1:5\", 20)) : ((10 + roll(\"masturbation.midasCockJackingGemsRoll#1:0\", 20)) + (cumQ() / 1350)))))))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Masturbation.as:3589"
+ },
+ "camp.hasCompanions": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"camp.companionsCount\") > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:1142"
+ },
+ "pregnancy.eggDescript": {
+  "params": [
+   "plural"
+  ],
+  "defaults": [
+   "true"
+  ],
+  "expr": "(status.Eggs ? ((statusv(\"Eggs\", 2) == 1) ? (arg.plural ? ((((\"\" + (todo(\"num2Text(player.statusEffectv3(StatusEffects.Eggs))\") + \" \")) + \"large \") + todo(\"eggDesc(player.statusEffectv1(StatusEffects.Eggs))\")) + \" eggs\") : ((((\"\" + (todo(\"num2Text(player.statusEffectv3(StatusEffects.Eggs))\") + \" \")) + \"large \") + todo(\"eggDesc(player.statusEffectv1(StatusEffects.Eggs))\")) + \" egg\")) : (arg.plural ? (((\"\" + (todo(\"num2Text(player.statusEffectv3(StatusEffects.Eggs))\") + \" \")) + todo(\"eggDesc(player.statusEffectv1(StatusEffects.Eggs))\")) + \" eggs\") : (((\"\" + (todo(\"num2Text(player.statusEffectv3(StatusEffects.Eggs))\") + \" \")) + todo(\"eggDesc(player.statusEffectv1(StatusEffects.Eggs))\")) + \" egg\"))) : \"EGG ERRORZ\")",
+  "todo": 5,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Pregnancy.as:3063"
+ },
+ "npc_aware_content.monk": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"JojoScene.monk\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:178"
+ },
+ "dungeon_engine.checkRiverDungeon2ndFloorClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.RIVER_DUNGEON_FLOORS_PROGRESS > 6)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:299"
+ },
+ "dungeon_engine.checkRiverDungeon3rdFloorClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.RIVER_DUNGEON_FLOORS_PROGRESS > 8)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:302"
+ },
+ "dungeon_engine.checkRiverDungeon4thFloorClear": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.RIVER_DUNGEON_FLOORS_PROGRESS > 10)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:305"
+ },
+ "dungeon_engine.nextAwardEL": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.EBON_LABYRINTH < 50) ? 50 : ((floor((flag.EBON_LABYRINTH / 150)) + 1) * 150))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:314"
+ },
+ "dungeon_engine.checkEbonLabyrinthNotAwarded": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.EBON_LABYRINTH_RECORD >= fn(\"dungeon_engine.nextAwardEL\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DungeonEngine.as:325"
+ },
+ "soulforce.meditationPredict": {
+  "params": [
+   "hours"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "min((todo(\"sfRegen(hours)\") + round((((todo(\"SceneLib.combat.soulforceregeneration2()\") * 2) * todo(\"SceneLib.combat.soulforceRecoveryMultiplier()\")) * arg.hours))), (todo(\"player.maxOverSoulforce()\") - player.soulforce))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Soulforce.as:534"
+ },
+ "hel_scene.helSexualAmbushCondition": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.PC_PROMISED_HEL_MONOGAMY_FUCKS == 1) && (flag.HEL_RAPED_TODAY == 0)) && (gender() > 0)) && !(fn(\"hel_scene.followerHel\"))) && !(status.HeliaOff))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelScene.as:1775"
+ },
+ "unique_sex_scenes.RaijuOverLust": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"player.statStore.hasBuff('Supercharged')\") && !(todo(\"monster.hasPerk(PerkLib.LightningAffinity)\"))) && !(todo(\"monster.hasPerk(PerkLib.LightningNature)\")))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/UniqueSexScenes.as:255"
+ },
+ "high_mountains.isDiscovered": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"SceneLib.exploration.counters.highMountains\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains.as:25"
+ },
+ "exgartuan.anyPresent": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"exgartuan.dickPresent\") || fn(\"exgartuan.boobsPresent\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Exgartuan.as:140"
+ },
+ "katherine.isAt": {
+  "params": [
+   "location"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(flag.KATHERINE_LOCATION == arg.location)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:263"
+ },
+ "raphael.RaphaelLikes": {
+  "params": [],
+  "defaults": [],
+  "expr": "(hasVagina() && (flag.LOW_STANDARDS_FOR_ALL || ((((((((isBiped() && (biggestTitSize() >= 3)) && (biggestTitSize() < 12)) && (player.hips.type >= 6)) && (player.hips.type < 16)) && (player.tallness >= 48)) && (player.tallness <= 72)) && !(hasCock())) && (balls() == 0))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Raphael.as:102"
+ },
+ "urta.urtaAtBar": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((!(fn(\"urta_quest.urtaBusy\")) && (flag.AMILY_VISITING_URTA != 1)) && (time.hours < 15)) && (flag.KATHERINE_UNLOCKED != 3))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:172"
+ },
+ "urta.urtaDrunk": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.npcpreg.urta.type != 0) ? false : ((flag.URTA_DRINK_TOOGLE == -(1)) ? false : ((flag.URTA_DRINK_TOOGLE == 1) ? (time.hours > 8) : (time.hours > 12))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:176"
+ },
+ "katherine.needIntroductionFromScylla": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((time.hours > 8) && (time.hours < 18)) && (keyItem(\"Silver Kitty-Bell\") >= 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:520"
+ },
+ "alvina_follower.alvinaCanMeetAtBar": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((todo(\"GiftCooldown\") <= 0) && !(todo(\"DateFailed\"))) && !(todo(\"SecondDateSuccess\"))) && (flag.ALVINA_FOLLOWER >= 1)) && (flag.ALVINA_FOLLOWER < 13)) && !(todo(\"AlvinaDied\")))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AlvinaFollower.as:404"
+ },
+ "alvina_follower.alvinaOnGiftCooldown": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"GiftCooldown\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AlvinaFollower.as:407"
+ },
+ "alvina_follower.alvinaWaitingAtRavine": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"SecondDateSuccess\") && !(todo(\"AlvinaPurified\"))) && (flag.ALVINA_FOLLOWER == 12))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AlvinaFollower.as:413"
+ },
+ "edryn.edrynBar": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.EDRYN_NEVER_SEE_AGAIN == 0) && (time.hours >= 14)) && (time.hours <= 19)) && ((time.hours < 17) || (flag.EDRYN_NUMBER_OF_KIDS == 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Edryn.as:471"
+ },
+ "camp_upgrades.checkMaterialsCapNails": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MATERIALS_STORAGE_UPGRADES >= 2) ? (250 + 750) : 250)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampUpgrades.as:144"
+ },
+ "camp_upgrades.checkMaterialsCapWood": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MATERIALS_STORAGE_UPGRADES >= 3) ? (400 + 1200) : 400)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampUpgrades.as:149"
+ },
+ "camp_upgrades.checkMaterialsCapStones": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MATERIALS_STORAGE_UPGRADES >= 4) ? (400 + 1200) : 400)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampUpgrades.as:154"
+ },
+ "temple_of_the_divine.havingOrUsingBSwordOrExcalibur": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((player.weapon == \"B_SWORD\") || (player.weapon == \"EXCALIB\")) || item.B_SWORD) || item.EXCALIB)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TempleOfTheDivine.as:450"
+ },
+ "temple_of_the_divine.anyOfAltarsRepaired": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.TEMPLE_OF_THE_DIVINE_MARAE == 1) || (flag.TEMPLE_OF_THE_DIVINE_TAOTH == 1)) || (flag.TEMPLE_OF_THE_DIVINE_FENRIR == 1)) || (flag.TEMPLE_OF_THE_DIVINE_FERA == 1))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TempleOfTheDivine.as:129"
+ },
+ "wood_elves.LutienMF": {
+  "params": [
+   "boy",
+   "girl"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "(todo(\"WoodElfMagicTraner\") ? arg.boy : arg.girl)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/WoodElves.as:1188"
+ },
+ "adventurer_guild.playerInGuild": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"playerGuildLevel\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/HeXinDao/AdventurerGuild.as:122"
+ },
+ "journey_to_the_east.workHoursMadam": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((time.hours >= 7) && (time.hours <= 9)) || ((time.hours >= 18) && (time.hours <= 22)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/HeXinDao/JourneyToTheEast.as:204"
+ },
+ "journey_to_the_east.workHoursTemptress": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((time.hours >= 8) && (time.hours <= 9)) || ((time.hours >= 18) && (time.hours <= 23)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/HeXinDao/JourneyToTheEast.as:256"
+ },
+ "farm_corruption.whitneyCorrupt": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.WHITNEY_CORRUPTION_COMPLETE > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:77"
+ },
+ "farm_corruption.numSlavesAtFarm": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FOLLOWER_AT_FARM_AMILY == 1) ? ((flag.FOLLOWER_AT_FARM_JOJO == 1) ? (((flag.FOLLOWER_AT_FARM_SOPHIE == 1) && fn(\"sophie_bimbo.bimboSophie\")) ? ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((((0 + 1) + 1) + 1) + 1) + 1) + 1) : (((((0 + 1) + 1) + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)))) : ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))))) : (((flag.FOLLOWER_AT_FARM_SOPHIE == 1) && fn(\"sophie_bimbo.bimboSophie\")) ? ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)))) : ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((0 + 1) + 1) : (0 + 1)))))) : ((flag.FOLLOWER_AT_FARM_JOJO == 1) ? (((flag.FOLLOWER_AT_FARM_SOPHIE == 1) && fn(\"sophie_bimbo.bimboSophie\")) ? ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)))) : ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((0 + 1) + 1) : (0 + 1))))) : (((flag.FOLLOWER_AT_FARM_SOPHIE == 1) && fn(\"sophie_bimbo.bimboSophie\")) ? ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((0 + 1) + 1) : (0 + 1)))) : ((flag.FOLLOWER_AT_FARM_VAPULA == 1) ? ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((0 + 1) + 1) : (0 + 1))) : ((flag.FOLLOWER_AT_FARM_LATEXY == 1) ? ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? ((0 + 1) + 1) : (0 + 1)) : ((flag.FOLLOWER_AT_FARM_BATH_GIRL == 1) ? (0 + 1) : 0))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:893"
+ },
+ "farm_corruption.slavesAtFarm": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"farm_corruption.numSlavesAtFarm\") > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:907"
+ },
+ "farm_corruption.numLoversAtFarm": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FOLLOWER_AT_FARM_IZMA > 0) ? ((flag.FOLLOWER_AT_FARM_ISABELLA > 0) ? ((0 + 1) + 1) : (0 + 1)) : ((flag.FOLLOWER_AT_FARM_ISABELLA > 0) ? (0 + 1) : 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:952"
+ },
+ "farm_corruption.loversAtFarm": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"farm_corruption.numLoversAtFarm\") > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:962"
+ },
+ "farm_corruption.numFollowersAtFarm": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.FOLLOWER_AT_FARM_SOPHIE == 1) && !(fn(\"sophie_bimbo.bimboSophie\"))) ? (0 + 1) : 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:930"
+ },
+ "farm_corruption.followersAtFarm": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"farm_corruption.numFollowersAtFarm\") > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:939"
+ },
+ "farm_corruption.availableInvestments": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((keyItem(\"Breast Milker - Installed At Whitney's Farm\") < 0) && (flag.QUEUE_BREASTMILKER_UPGRADE == 0)) || ((keyItem(\"Cock Milker - Installed At Whitney's Farm\") < 0) && (flag.QUEUE_COCKMILKER_UPGRADE == 0))) || ((flag.FARM_UPGRADES_REFINERY == 0) && (flag.QUEUE_REFINERY_UPGRADE == 0))) || ((flag.FARM_UPGRADES_CONTRACEPTIVE == 0) && (flag.QUEUE_CONTRACEPTIVE_UPGRADE == 0))) || (((flag.FARM_UPGRADES_MILKTANK == 0) && fn(\"milk_waifu.milkSlave\")) && (flag.QUEUE_MILKTANK_UPGRADE == 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:1170"
+ },
+ "farm_corruption.whitneyDefurred": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.WHITNEY_DEFURRED == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:85"
+ },
+ "farm_corruption.whitneyMaxedOralTraining": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.WHITNEY_ORAL_TRAINING_COCK == 100)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:102"
+ },
+ "farm_corruption.whitneyHasTattoo": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.WHITNEY_TATTOO_COLLARBONE != 0) || (flag.WHITNEY_TATTOO_SHOULDERS != 0)) || (flag.WHITNEY_TATTOO_LOWERBACK != 0)) || (flag.WHITNEY_TATTOO_BUTT != 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:89"
+ },
+ "farm_corruption.whitneyDom": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.WHITNEY_DOM == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:81"
+ },
+ "farm_corruption.whitneyVagCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "44",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:96"
+ },
+ "farm_corruption.hasFreeTattooSlot": {
+  "params": [
+   "name"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(todo(\"numTattoos(name)\") < todo(\"tatooFlags(name).length\"))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:3370"
+ },
+ "farm_corruption.hasTattoo": {
+  "params": [
+   "name"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(todo(\"numTattoos(name)\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:3374"
+ },
+ "farm_corruption.numMilkyButterflyTats": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"numTats('milky', 'A butterfly')\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:4201"
+ },
+ "kelly.hasPinkEgg": {
+  "params": [],
+  "defaults": [],
+  "expr": "(item.PINKEGG || item.L_PNKEG)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/Kelly.as:83"
+ },
+ "farm_corruption.fullTats": {
+  "params": [
+   "name",
+   "text"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "(todo(\"numTats(name, text)\") == todo(\"tatooFlags(name).length\"))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:3387"
+ },
+ "farm_corruption.fullTribalTats": {
+  "params": [
+   "name"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "fn(\"farm_corruption.fullTats\", arg.name, \"A tribal tattoo\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:3391"
+ },
+ "benoit.benoitPreggers": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.BENOIT_STATUS != 0) && (flag.FEMOIT_EGGS > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:70"
+ },
+ "benoit.benoitInClutch": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.BENOIT_STATUS == 0) ? false : (((time.days - flag.FEMOIT_NEXTDAY_EVENT) % 28) >= 21))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:95"
+ },
+ "benoit.numEggs": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.ElvenBounty ? (perk.MaraesGiftStud ? (perk.FerasBoonAlpha ? (((cumQ() / 200) < (1 + (((0 + 1) + 2) + 1))) ? (((1 + (((0 + 1) + 2) + 1)) > (12 + (((0 + 1) + 2) + 1))) ? (12 + (((0 + 1) + 2) + 1)) : (1 + (((0 + 1) + 2) + 1))) : (((cumQ() / 200) > (12 + (((0 + 1) + 2) + 1))) ? (12 + (((0 + 1) + 2) + 1)) : (cumQ() / 200))) : (((cumQ() / 200) < (1 + ((0 + 1) + 2))) ? (((1 + ((0 + 1) + 2)) > (12 + ((0 + 1) + 2))) ? (12 + ((0 + 1) + 2)) : (1 + ((0 + 1) + 2))) : (((cumQ() / 200) > (12 + ((0 + 1) + 2))) ? (12 + ((0 + 1) + 2)) : (cumQ() / 200)))) : (perk.FerasBoonAlpha ? (((cumQ() / 200) < (1 + ((0 + 1) + 1))) ? (((1 + ((0 + 1) + 1)) > (12 + ((0 + 1) + 1))) ? (12 + ((0 + 1) + 1)) : (1 + ((0 + 1) + 1))) : (((cumQ() / 200) > (12 + ((0 + 1) + 1))) ? (12 + ((0 + 1) + 1)) : (cumQ() / 200))) : (((cumQ() / 200) < (1 + (0 + 1))) ? (((1 + (0 + 1)) > (12 + (0 + 1))) ? (12 + (0 + 1)) : (1 + (0 + 1))) : (((cumQ() / 200) > (12 + (0 + 1))) ? (12 + (0 + 1)) : (cumQ() / 200))))) : (perk.MaraesGiftStud ? (perk.FerasBoonAlpha ? (((cumQ() / 200) < (1 + ((0 + 2) + 1))) ? (((1 + ((0 + 2) + 1)) > (12 + ((0 + 2) + 1))) ? (12 + ((0 + 2) + 1)) : (1 + ((0 + 2) + 1))) : (((cumQ() / 200) > (12 + ((0 + 2) + 1))) ? (12 + ((0 + 2) + 1)) : (cumQ() / 200))) : (((cumQ() / 200) < (1 + (0 + 2))) ? (((1 + (0 + 2)) > (12 + (0 + 2))) ? (12 + (0 + 2)) : (1 + (0 + 2))) : (((cumQ() / 200) > (12 + (0 + 2))) ? (12 + (0 + 2)) : (cumQ() / 200)))) : (perk.FerasBoonAlpha ? (((cumQ() / 200) < (1 + (0 + 1))) ? (((1 + (0 + 1)) > (12 + (0 + 1))) ? (12 + (0 + 1)) : (1 + (0 + 1))) : (((cumQ() / 200) > (12 + (0 + 1))) ? (12 + (0 + 1)) : (cumQ() / 200))) : (((cumQ() / 200) < (1 + 0)) ? (((1 + 0) > (12 + 0)) ? (12 + 0) : (1 + 0)) : (((cumQ() / 200) > (12 + 0)) ? (12 + 0) : (cumQ() / 200))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:121"
+ },
+ "benoit.benoitMF": {
+  "params": [
+   "stringM",
+   "stringF"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((((flag.BENOIT_STATUS == 1) || (flag.BENOIT_STATUS == 2)) || (flag.BENOIT_STATUS == 3)) ? arg.stringF : arg.stringM)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:36"
+ },
+ "benoit.benoitRegularPreggers": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.BENOIT_STATUS != 0) && (flag.FEMOIT_EGGS >= 1)) && (flag.FEMOIT_EGGS <= 4))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:75"
+ },
+ "benoit.benoitHeavyPreggers": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.BENOIT_STATUS != 0) && (flag.FEMOIT_EGGS >= 5)) && (flag.FEMOIT_EGGS <= 8))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:80"
+ },
+ "benoit.benoitVeryHeavyPreggers": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.BENOIT_STATUS != 0) && (flag.FEMOIT_EGGS >= 9)) && (flag.FEMOIT_EGGS <= 12))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:85"
+ },
+ "benoit.benoitExtremePreggers": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.BENOIT_STATUS != 0) && (flag.FEMOIT_EGGS >= 13))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:90"
+ },
+ "benoit.benoitLover": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.BENOIT_TIMES_SEXED_FEMPCS >= 2)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Bazaar/Benoit.as:40"
+ },
+ "kaiju.kaijuCock": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.KAIJU_COCK == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat/Kaiju.as:44"
+ },
+ "sapphire.canSex": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.SAPPHIRE_AFFECTION >= 60)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TempleOfTheDivine/Sapphire.as:31"
+ },
+ "brooke.brookeCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "60",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Brooke.as:53"
+ },
+ "cotton.oldSel": {
+  "params": [
+   "male",
+   "fem",
+   "herm"
+  ],
+  "defaults": [
+   null,
+   null,
+   "\"\""
+  ],
+  "expr": "((flag.COTTON_OLDEST_KID_GENDER == 1) ? arg.male : (((flag.COTTON_OLDEST_KID_GENDER == 2) || !(arg.herm)) ? arg.fem : arg.herm))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Cotton.as:1388"
+ },
+ "cotton.manySel": {
+  "params": [
+   "male",
+   "fem",
+   "many"
+  ],
+  "defaults": [
+   null,
+   null,
+   null
+  ],
+  "expr": "((flag.COTTON_KID_COUNT == 1) ? fn(\"cotton.oldSel\", arg.male, arg.fem) : arg.many)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Cotton.as:1396"
+ },
+ "cotton.spSel": {
+  "params": [
+   "sing",
+   "plur"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.COTTON_KID_COUNT == 1) ? arg.sing : arg.plur)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Cotton.as:1392"
+ },
+ "dominika.timesFellatrixSucked": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((flag.DOMINIKA_TIMES_HYPNO_BJ + flag.DOMINIKA_TIMES_MULTICOCK_SLOBBERED) + flag.DOMINIKA_SUCKED_KNOT) + flag.DOMINIKA_SUCKED_SMALL) + flag.DOMINIKA_SUCKED_BIG) + flag.DOMINIKA_LICKED_VAGINA) + flag.DOMINIKA_SUCKED_HORSE)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Dominika.as:12"
+ },
+ "dominika.fellatrixSucked": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"dominika.timesFellatrixSucked\") > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Dominika.as:9"
+ },
+ "katherine_employment.canTalkToEdryn": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.KATHERINE_UNLOCKED == 1) && (flag.KATHERINE_TRAINING > 1)) && (todo(\"flags(kFLAGS.KATHERINE_TRAINING) & KBIT_TRAINING_TALK_EDRYN\") == 0))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/KatherineEmployment.as:95"
+ },
+ "edryn.getCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "((statusv(\"Edryn\", 1) >= 4) ? 0 : (200 / todo(\"Math.pow(2, player.statusEffectv1(StatusEffects.Edryn))\")))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Edryn.as:242"
+ },
+ "katherine.isMilky": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"breasts.milkIsOverflowing()\") && (todo(\"breasts.lactationLevel\") >= todo(\"BreastStore.LACTATION_MODERATE\"))) || (todo(\"breasts.milkIsFull()\") && (todo(\"breasts.lactationLevel\") >= todo(\"BreastStore.LACTATION_HEAVY\"))))",
+  "todo": 6,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:357"
+ },
+ "katherine.hasCock": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.KATHERINE_DICK_COUNT > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:261"
+ },
+ "katherine.canWearMiniSkirt": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"cockLength\") <= 8) && (todo(\"ballSize\") < 3))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:374"
+ },
+ "katherine.skirtDescription": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"katherine.canWearMiniSkirt\") ? \"  It\\u2019s more than long enough to successfully conceal her masculine additions.\" : ((todo(\"cockLength\") < 18) ? \"  It doesn\\u2019t quite draw your eye away from the rather unlady-like bulge at her crotch.\" : \"  It barely conceals the enormous bulge that tents the front.\"))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:376"
+ },
+ "katherine.playerMaster": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"flags(kFLAGS.KATHERINE_SUB_FLAGS) & KBIT_SUB_CALL_MASTER\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:492"
+ },
+ "katherine.clothesChoice": {
+  "params": [
+   "comfortableClothesText",
+   "bodysuitText",
+   "dressText",
+   "robeText",
+   "tubeTopText",
+   "nurseClothesText"
+  ],
+  "defaults": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "expr": "((flag.KATHERINE_CLOTHES_WORN == 4) ? arg.bodysuitText : ((flag.KATHERINE_CLOTHES_WORN == 8) ? arg.dressText : ((flag.KATHERINE_CLOTHES_WORN == 16) ? arg.robeText : ((flag.KATHERINE_CLOTHES_WORN == 32) ? arg.tubeTopText : ((flag.KATHERINE_CLOTHES_WORN == 64) ? arg.nurseClothesText : arg.comfortableClothesText)))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:434"
+ },
+ "katherine.catGirl": {
+  "params": [
+   "isCatGirl",
+   "isCatMorph"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.KATHERINE_IS_CAT_GIRL == 0) ? arg.isCatMorph : arg.isCatGirl)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:278"
+ },
+ "katherine.playerText": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"flags(kFLAGS.KATHERINE_SUB_FLAGS) & KBIT_SUB_CALL_MASTER\") > 0) ? \"[master]\" : player.name)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:494"
+ },
+ "katherine.cockMultiple": {
+  "params": [
+   "single",
+   "double"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.KATHERINE_DICK_COUNT <= 1) ? arg.single : arg.double)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:272"
+ },
+ "katherine.cockType": {
+  "params": [
+   "dogText",
+   "catText"
+  ],
+  "defaults": [
+   "\"canine\"",
+   "\"feline\""
+  ],
+  "expr": "((flag.KATHERINE_DICK_FORM == 0) ? arg.dogText : arg.catText)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:276"
+ },
+ "katherine.hasDogCock": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.KATHERINE_DICK_FORM == 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:274"
+ },
+ "katherine.cockWidth": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"katherine.hasDogCock\") ? 1.5 : 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:255"
+ },
+ "katherine.pregSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "0",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:302"
+ },
+ "katherine.doneSubmissive": {
+  "params": [
+   "behaviour"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(todo(\"flags(kFLAGS.KATHERINE_SUB_FLAGS) & behaviour\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:490"
+ },
+ "urta.urtaJustFriends": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.URTA_COMFORTABLE_WITH_OWN_BODY == 0) && (flag.URTA_PC_LOVE_COUNTER == -(1)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:170"
+ },
+ "urta.urtaFuckbuddy": {
+  "params": [],
+  "defaults": [],
+  "expr": "((fn(\"urta_quest.urtaBusy\") || (flag.URTA_COMFORTABLE_WITH_OWN_BODY == -(1))) ? false : (fn(\"urta.urtaJustFriends\") ? false : (flag.TIMES_FUCKED_URTA > 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:164"
+ },
+ "katherine.playerLovers": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.AMILY_FOLLOWER == 1) ? ((flag.COTTON_MET_FUCKED >= 2) ? (((flag.EDRYN_NEVER_SEE_AGAIN == 0) && (statusv(\"Edryn\", 1) > 3)) ? ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")))) : ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))))) : (((flag.EDRYN_NEVER_SEE_AGAIN == 0) && (statusv(\"Edryn\", 1) > 3)) ? ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")))) : ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")))))) : ((flag.COTTON_MET_FUCKED >= 2) ? (((flag.EDRYN_NEVER_SEE_AGAIN == 0) && (statusv(\"Edryn\", 1) > 3)) ? ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")))) : ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))))) : (((flag.EDRYN_NEVER_SEE_AGAIN == 0) && (statusv(\"Edryn\", 1) > 3)) ? ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")))) : ((((flag.HELIA_FOLLOWER_DISABLED != 1) && fn(\"hel_scene.followerHel\")) && !(status.HeliaOff)) ? (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\"))) : (fn(\"urta.urtaFuckbuddy\") ? ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : todo(\"loverSet\")) : ((flag.VALA_TIMES_CONSENSUAL_SEX > 0) ? todo(\"loverSet\") : 0))))))",
+  "todo": 63,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:1351"
+ },
+ "katherine.hasAlready": {
+  "params": [
+   "sex"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(todo(\"flags(kFLAGS.KATHERINE_SEXUAL_EXPERIENCE) & sex\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:280"
+ },
+ "urta.urtaAvailableForSex": {
+  "params": [],
+  "defaults": [],
+  "expr": "((fn(\"urta.urtaFuckbuddy\") && (todo(\"telAdre.scylla.action\") != 8)) && (flag.URTA_ANGRY_AT_PC_COUNTDOWN == 0))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:162"
+ },
+ "katherine.isValaAtBar": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.FREED_VALA != 0) && (time.hours >= 12)) && (time.hours <= 21))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:111"
+ },
+ "katherine.hasClothing": {
+  "params": [
+   "clothing"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(todo(\"flags(kFLAGS.KATHERINE_CLOTHES) & clothing\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:265"
+ },
+ "katherine.clothesLowerChoice": {
+  "params": [
+   "pantsText",
+   "skirtText",
+   "bodysuitText",
+   "dressText",
+   "robeText"
+  ],
+  "defaults": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "expr": "((flag.KATHERINE_CLOTHES_WORN == 2) ? arg.skirtText : ((flag.KATHERINE_CLOTHES_WORN == 4) ? arg.bodysuitText : ((flag.KATHERINE_CLOTHES_WORN == 8) ? arg.dressText : ((flag.KATHERINE_CLOTHES_WORN == 16) ? arg.robeText : ((flag.KATHERINE_CLOTHES_WORN == 32) ? (fn(\"katherine.canWearMiniSkirt\") ? arg.skirtText : arg.pantsText) : ((flag.KATHERINE_CLOTHES_WORN == 64) ? arg.skirtText : arg.pantsText))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:449"
+ },
+ "katherine.knownLovers": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((((flag.KATHERINE_AMILY_AFFECTION > 0) ? 1 : 0) + ((flag.KATHERINE_COTTON_AFFECTION > 0) ? 1 : 0)) + ((flag.KATHERINE_EDRYN_AFFECTION > 0) ? 1 : 0)) + ((flag.KATHERINE_HELIA_AFFECTION > 0) ? 1 : 0)) + ((flag.KATHERINE_URTA_AFFECTION > 0) ? 1 : 0)) + ((flag.KATHERINE_VALA_AFFECTION > 0) ? 1 : 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:1363"
+ },
+ "katherine.milkOption": {
+  "params": [
+   "value"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(todo(\"flags(kFLAGS.KATHERINE_MILK_OPTIONS) & value\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:284"
+ },
+ "katherine.hasBalls": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.KATHERINE_BALL_SIZE > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:259"
+ },
+ "katherine.cockAdj": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((((flag.KATHERINE_DICK_LENGTH == 0) || (flag.KATHERINE_DICK_LENGTH == 1)) || (flag.KATHERINE_DICK_LENGTH == 2)) || (flag.KATHERINE_DICK_LENGTH == 3)) || (flag.KATHERINE_DICK_LENGTH == 4)) || (flag.KATHERINE_DICK_LENGTH == 5)) ? \"little \" : (((flag.KATHERINE_DICK_LENGTH == 6) || (flag.KATHERINE_DICK_LENGTH == 7)) ? \" \" : ((((flag.KATHERINE_DICK_LENGTH == 8) || (flag.KATHERINE_DICK_LENGTH == 9)) || (flag.KATHERINE_DICK_LENGTH == 10)) ? \"sizeable \" : (((((flag.KATHERINE_DICK_LENGTH == 11) || (flag.KATHERINE_DICK_LENGTH == 12)) || (flag.KATHERINE_DICK_LENGTH == 13)) || (flag.KATHERINE_DICK_LENGTH == 14)) ? \"large \" : (((((flag.KATHERINE_DICK_LENGTH == 15) || (flag.KATHERINE_DICK_LENGTH == 16)) || (flag.KATHERINE_DICK_LENGTH == 17)) || (flag.KATHERINE_DICK_LENGTH == 18)) ? \"huge \" : \"enormous \")))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:319"
+ },
+ "katherine.ballAdj": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.KATHERINE_BALL_SIZE == 0) || (flag.KATHERINE_BALL_SIZE == 1)) ? \"small\" : (((flag.KATHERINE_BALL_SIZE == 2) || (flag.KATHERINE_BALL_SIZE == 3)) ? \"large\" : (((flag.KATHERINE_BALL_SIZE == 4) || (flag.KATHERINE_BALL_SIZE == 5)) ? \"huge\" : (((flag.KATHERINE_BALL_SIZE == 6) || (flag.KATHERINE_BALL_SIZE == 7)) ? \"massive\" : \"enormous\"))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:304"
+ },
+ "katherine.cumQ": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"ballSize\") <= 0) ? ((((40 * min(168, (flag.KATHERINE_HOURS_SINCE_CUM + 10))) / 24) * (0.75 + (0.25 * -(todo(\"ballSize\"))))) + 300) : ((((40 * min(168, (flag.KATHERINE_HOURS_SINCE_CUM + 10))) / 24) * todo(\"ballSize\")) + 300))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:290"
+ },
+ "katherine.cockArea": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"katherine.cockWidth\") * todo(\"cockLength\"))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:257"
+ },
+ "katherine.knotAdj": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.KATHERINE_KNOT_THICKNESS == 0) || (flag.KATHERINE_KNOT_THICKNESS == 1)) || (flag.KATHERINE_KNOT_THICKNESS == 2)) || (flag.KATHERINE_KNOT_THICKNESS == 3)) ? \"small\" : (((flag.KATHERINE_KNOT_THICKNESS == 4) || (flag.KATHERINE_KNOT_THICKNESS == 5)) ? \"sizeable\" : \"huge\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:345"
+ },
+ "katherine.fertileText": {
+  "params": [
+   "fertileText",
+   "infertileText"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "(todo(\"fertile\") ? arg.fertileText : arg.infertileText)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Katherine.as:300"
+ },
+ "library.quinnHere": {
+  "params": [],
+  "defaults": [],
+  "expr": "((time.hours >= 6) && (time.hours <= 17))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Library.as:20"
+ },
+ "loppe.loppeCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "100",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Loppe.as:93"
+ },
+ "loppe.canGetPreg": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.npcpreg.loppe.type != 0) ? ((isPregnant() && (player.pregnancyType == \"PREGNANCY_LOPPE\")) ? ((isPregnant() && (player.pregnancy2Type == \"PREGNANCY_LOPPE\")) ? ((((flag.LOPPE_KIDS + 2) + 2) + 2) < flag.LOPPE_KIDS_LIMIT) : (((flag.LOPPE_KIDS + 2) + 2) < flag.LOPPE_KIDS_LIMIT)) : ((isPregnant() && (player.pregnancy2Type == \"PREGNANCY_LOPPE\")) ? (((flag.LOPPE_KIDS + 2) + 2) < flag.LOPPE_KIDS_LIMIT) : ((flag.LOPPE_KIDS + 2) < flag.LOPPE_KIDS_LIMIT))) : ((isPregnant() && (player.pregnancyType == \"PREGNANCY_LOPPE\")) ? ((isPregnant() && (player.pregnancy2Type == \"PREGNANCY_LOPPE\")) ? (((flag.LOPPE_KIDS + 2) + 2) < flag.LOPPE_KIDS_LIMIT) : ((flag.LOPPE_KIDS + 2) < flag.LOPPE_KIDS_LIMIT)) : ((isPregnant() && (player.pregnancy2Type == \"PREGNANCY_LOPPE\")) ? ((flag.LOPPE_KIDS + 2) < flag.LOPPE_KIDS_LIMIT) : (flag.LOPPE_KIDS < flag.LOPPE_KIDS_LIMIT))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Loppe.as:2348"
+ },
+ "lottie.lottieCup": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.LOTTIE_TONE >= 75) ? \"D\" : ((flag.LOTTIE_TONE >= 50) ? \"E\" : ((flag.LOTTIE_TONE >= 25) ? \"F\" : \"G\")))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Lottie.as:61"
+ },
+ "niamh.boozeBoobsType": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"isChristmas()\") ? \"champagne\" : (((!(todo(\"Holidays.checkDays()\")) || (todo(\"date.date\") == 17)) && (todo(\"date.month\") == 2)) ? \"Saint Patrick's Day lagar\" : (todo(\"Holidays.isValentine()\") ? \"wine\" : \"beer\")))",
+  "todo": 5,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Niamh.as:895"
+ },
+ "rubi.rubiBimbo": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.RUBI_BIMBO > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:30"
+ },
+ "rubi.rubiMF": {
+  "params": [
+   "man",
+   "woman"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.RUBI_ADMITTED_GENDER < 1) ? arg.woman : ((flag.RUBI_SHE == 1) ? arg.woman : arg.man))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:83"
+ },
+ "rubi.rubiCock": {
+  "params": [
+   "lust"
+  ],
+  "defaults": [
+   "50"
+  ],
+  "expr": "((flag.RUBI_BLU_BALLS < 4) ? todo(\"Appearance.cockDescription(rubiGetCockType(), flags(kFLAGS.R\") : ((flag.RUBI_BLU_BALLS <= 6) ? todo(\"Appearance.cockDescription(rubiGetCockType(), flags(kFLAGS.R\") : todo(\"Appearance.cockDescription(rubiGetCockType(), flags(kFLAGS.R\")))",
+  "todo": 6,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:44"
+ },
+ "rubi.rubiCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.RUBI_TIMES_ANALLY_TRAINED * 10) > 76) ? (flag.HYPER_HAPPY ? (24 + (76 + 200)) : (24 + 76)) : (flag.HYPER_HAPPY ? (24 + ((flag.RUBI_TIMES_ANALLY_TRAINED * 10) + 200)) : (24 + (flag.RUBI_TIMES_ANALLY_TRAINED * 10))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:76"
+ },
+ "rubi.rubiIncubus": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.RUBI_INCUBUS_PROGRESS == 3)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:33"
+ },
+ "rubi.rubiBreasts": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.RUBI_BREAST_SIZE < 1) ? \"chest\" : (((\"pair of \" + todo(\"Appearance.breastCup(flags(kFLAGS.RUBI_BREAST_SIZE))\")) + \" \") + todo(\"BreastStore.breastDescript(flags(kFLAGS.RUBI_BREAST_SIZE))\")))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:58"
+ },
+ "rubi.rubiChest": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"rubi.rubiBreasts\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/Rubi.as:73"
+ },
+ "umas_shop.hasNeedleworkPerk": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"this.getNeedleworkPerk()\") != null)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/UmasShop.as:642"
+ },
+ "umas_shop.needleworkUndoCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.UMA_TIMES_ACUPUNCTURE_UNDO != 0) ? (((125 + (25 * flag.UMA_TIMES_ACUPUNCTURE_UNDO)) > 1000) ? 1000 : (125 + (25 * flag.UMA_TIMES_ACUPUNCTURE_UNDO))) : ((125 > 1000) ? 1000 : 125))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/UmasShop.as:625"
+ },
+ "umas_shop.needleworkString": {
+  "params": [
+   "needleworkType"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "((arg.needleworkType == 0) ? \"\\\"Speed\\\"\" : ((arg.needleworkType == 1) ? \"\\\"Lust\\\"\" : ((arg.needleworkType == 2) ? \"\\\"Defense\\\"\" : ((arg.needleworkType == 3) ? \"\\\"Magic\\\"\" : ((arg.needleworkType == 4) ? \"\\\"Attack\\\"\" : \"<b>Somethin' dun fucked up.  Please insert bugreport!</b> \")))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/UmasShop.as:595"
+ },
+ "goblin_scene.goblinClass": {
+  "params": [
+   "assassin",
+   "shaman",
+   "warrior",
+   "elder"
+  ],
+  "defaults": [
+   "\"assassin\"",
+   "\"shaman\"",
+   "\"warrior\"",
+   "\"elder\""
+  ],
+  "expr": "((todo(\"monster is GoblinAssassin\") || todo(\"monster is GoblinAdventurers\")) ? arg.assassin : (todo(\"monster is GoblinShaman\") ? arg.shaman : ((todo(\"monster is GoblinWarrior\") || todo(\"monster is GoblinWarriors\")) ? arg.warrior : (todo(\"monster is Priscilla\") ? \"elder\" : arg.assassin))))",
+  "todo": 6,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:46"
+ },
+ "camp_make_winions.maxDemonBonesStored": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.BoneSoul ? (perk.Equilibrium ? (((100 + 100) + 10) * 1.1) : (100 + 100)) : (perk.Equilibrium ? ((100 + 10) * 1.1) : 100))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:2512"
+ },
+ "wereshark_scene.wsG": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.WERESHARKS_EXTRAS < 2)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Monsters/WeresharkScene.as:18"
+ },
+ "demon_lab_dungeons.hasKeycard": {
+  "params": [],
+  "defaults": [],
+  "expr": "(keyItem(\"Lab Keycard\") >= 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DemonLab.as:146"
+ },
+ "demon_lab_dungeons.canEnterPanic": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((todo(\"FSpreaderState\") >= 2) && (todo(\"DridersState\") > 1)) && (todo(\"NightwalkerLabstate\") >= 2))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DemonLab.as:150"
+ },
+ "desert_cave.canFreeEssy": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.ESSY_MET_IN_DUNGEON > 0) && (flag.TOLD_MOTHER_TO_RELEASE_ESSY == 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DesertCave.as:2101"
+ },
+ "desert_cave.canFreeMilkSlave": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MET_MILK_SLAVE > 0) && todo(\"flags(kFLAGS.MILK_NAME) is Number\"))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/DesertCave.as:2104"
+ },
+ "ebon_labyrinth.enemyLevelMod": {
+  "params": [],
+  "defaults": [],
+  "expr": "(floor((todo(\"room\") / 50)) + todo(\"depth\"))",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/EbonLabyrinth.as:38"
+ },
+ "river_dungeon.encountersRulette": {
+  "params": [],
+  "defaults": [],
+  "expr": "((roll(\"river_dungeon.encountersRulette#0:0\", 100) < statusv(\"RiverDungeonA\", 1)) && !(status.ThereCouldBeOnlyOne))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/RiverDungeon.as:62"
+ },
+ "river_dungeon.anvilMaterialsCheck": {
+  "params": [],
+  "defaults": [],
+  "expr": "((item.PCSHARD || (item.PCSHARD && item.SRESIDUE)) || (((((item.RED_GEL && item.CHOCBOX) && item.LETHITE) && item.SALAMFW) && item.SRESIDUE) && item.ONISAKE))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/RiverDungeon.as:1857"
+ },
+ "d3.eggsAvailable": {
+  "params": [],
+  "defaults": [],
+  "expr": "(!(todo(\"flagNum & BLACK\")) ? (!(todo(\"flagNum & BLUE\")) ? (!(todo(\"flagNum & WHITE\")) ? (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((((0 + 1) + 1) + 1) + 1) + 1) + 1) : (((((0 + 1) + 1) + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)))) : (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))))) : (!(todo(\"flagNum & WHITE\")) ? (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)))) : (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((0 + 1) + 1) : (0 + 1)))))) : (!(todo(\"flagNum & BLUE\")) ? (!(todo(\"flagNum & WHITE\")) ? (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((((0 + 1) + 1) + 1) + 1) + 1) : ((((0 + 1) + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)))) : (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((0 + 1) + 1) : (0 + 1))))) : (!(todo(\"flagNum & WHITE\")) ? (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((((0 + 1) + 1) + 1) + 1) : (((0 + 1) + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((0 + 1) + 1) : (0 + 1)))) : (!(todo(\"flagNum & PINK\")) ? (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : (!(todo(\"flagNum & PURPLE\")) ? ((0 + 1) + 1) : (0 + 1))) : (!(todo(\"flagNum & BROWN\")) ? (!(todo(\"flagNum & PURPLE\")) ? ((0 + 1) + 1) : (0 + 1)) : (!(todo(\"flagNum & PURPLE\")) ? (0 + 1) : 0))))))",
+  "todo": 126,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/D3/D3.as:468"
+ },
+ "incubus_mechanic_scenes.metIncubusMechanicInD1": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FACTORY_INCUBUS_DEFEATED > 0) || (flag.FACTORY_INCUBUS_BRIBED > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/D3/IncubusMechanicScenes.as:27"
+ },
+ "lethice_scenes.hasChildren": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((((((((((((((((((((statusv(\"Birthed\", 1) > 0) || (flag.AMILY_BIRTH_TOTAL > 0)) || (flag.PC_TIMES_BIRTHED_AMILYKIDS > 0)) || (flag.BENOIT_EGGS > 0)) || (flag.COTTON_KID_COUNT > 0)) || (flag.EDRYN_NUMBER_OF_KIDS > 0)) || (flag.EMBER_CHILDREN_MALES > 0)) || (flag.EMBER_CHILDREN_FEMALES > 0)) || (flag.EMBER_CHILDREN_HERMS > 0)) || (flag.EMBER_EGGS > 0)) || (flag.IZMA_CHILDREN_SHARKGIRLS > 0)) || (flag.IZMA_CHILDREN_TIGERSHARKS > 0)) || (flag.KELLY_KIDS_MALE > 0)) || (flag.KELLY_KIDS > 0)) || (flag.MARBLE_KIDS > 0)) || (flag.ANT_KIDS > 0)) || (flag.PHYLLA_DRIDER_BABIES_COUNT > 0)) || (flag.SHEILA_JOEYS > 0)) || (flag.SHEILA_IMPS > 0)) || (flag.SOPHIE_ADULT_KID_COUNT > 0)) || (flag.SOPHIE_DAUGHTER_MATURITY_COUNTER > 0)) || (flag.SOPHIE_EGGS_LAID > 0)) || (flag.TAMANI_NUMBER_OF_DAUGHTERS > 0)) || (fn(\"urta_pregs.urtaKids\") > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/D3/LethiceScenes.as:1024"
+ },
+ "anzu_scene.anzuSexCounter": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.ANZU_ANAL_CATCH_COUNTER + flag.ANZU_VAGINAL_CATCH_COUNTER) + flag.ANZU_BLOWN_YOU_COUNTER) + flag.ANZU_SUCKED_OFF_COUNTER) + flag.ANZU_ANAL_PITCH_COUNTER) + flag.ANZU_FED_COUNTER)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Dungeons/AnzuPalace/AnzuScene.as:32"
+ },
+ "izumi_scene.heightDesc": {
+  "params": [
+   "doName"
+  ],
+  "defaults": [
+   "true"
+  ],
+  "expr": "((roll(\"izumi_scene.heightDesc#0:0\", 4) != 0) ? \"kid\" : ((player.tallness < 60) ? \"pint-size\" : ((player.tallness < 72) ? \"short-stuff\" : ((player.tallness < 84) ? \"shorty\" : ((player.tallness < 96) ? \"kid\" : (arg.doName ? player.name : \"kid\"))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/IzumiScene.as:30"
+ },
+ "minerva_scene.minervaRomanced": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.MINERVA_LOVE == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaScene.as:46"
+ },
+ "minerva_corruption.minervaRomanced": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"minerva_scene.minervaRomanced\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaCorruption.as:61"
+ },
+ "minerva_corruption.kidsCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "flag.MINERVA_CHILDREN",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaCorruption.as:66"
+ },
+ "minerva_purification.checkMarae": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FACTORY_SHUTDOWN == 1) && (flag.MARAE_QUEST_COMPLETE >= 1))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaPurification.as:25"
+ },
+ "minerva_purification.checkJojo": {
+  "params": [],
+  "defaults": [],
+  "expr": "status.PureCampJojo",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaPurification.as:22"
+ },
+ "minerva_purification.checkRathazul": {
+  "params": [],
+  "defaults": [],
+  "expr": "(status.CampRathazul || (statusv(\"MetRathazul\", 2) >= 3))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaPurification.as:19"
+ },
+ "minerva_scene.minervaACapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "100",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaScene.as:34"
+ },
+ "minerva_purification.minervaACapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"minerva_scene.minervaACapacity\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaPurification.as:908"
+ },
+ "minerva_scene.minervaVCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "90",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaScene.as:31"
+ },
+ "minerva_purification.minervaVCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"minerva_scene.minervaVCapacity\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaPurification.as:912"
+ },
+ "minerva_purification.playerParentDesc": {
+  "params": [
+   "caps"
+  ],
+  "defaults": [
+   "false"
+  ],
+  "expr": "((gender() == todo(\"Gender.GENDER_NONE\")) ? (arg.caps ? (isMale() ? \"Mommy\" : \"Daddy\") : (isMale() ? \"mommy\" : \"daddy\")) : ((gender() == todo(\"Gender.GENDER_MALE\")) ? (arg.caps ? \"Daddy\" : \"daddy\") : ((gender() == todo(\"Gender.GENDER_FEMALE\")) ? (arg.caps ? \"Mommy\" : \"mommy\") : ((gender() == todo(\"Gender.GENDER_HERM\")) ? (arg.caps ? \"Mommy-Daddy\" : \"mommy-daddy\") : (isMale() ? \"mommy\" : \"daddy\")))))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaPurification.as:29"
+ },
+ "minerva_scene.minervaPurified": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.MINERVA_PURIFICATION_PROGRESS >= 10)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/HighMountains/MinervaScene.as:37"
+ },
+ "behemoth_scene.timesSexed": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.BEHEMOTH_ANAL_PITCH + flag.BEHEMOTH_ANAL_CATCH) + flag.BEHEMOTH_VAGINAL_CATCH) + flag.BEHEMOTH_COCK_SUCKED) + flag.BEHEMOTH_CUM_BATH) + flag.BEHEMOTH_WATERSPORTS)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/VolcanicCrag/BehemothScene.as:15"
+ },
+ "dilapidated_shrine.shinshoku": {
+  "params": [],
+  "defaults": [],
+  "expr": "((roll(\"dilapidated_shrine.shinshoku#0:0\", 5) == 0) && (((time.hours > 6) && (time.hours < 10)) || ((time.hours > 18) && (time.hours < 22))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Battlefield/DilapidatedShrine.as:63"
+ },
+ "phouka_scene.phoukaNameText": {
+  "params": [
+   "known",
+   "unknown"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.PHOUKA_LORE == 0) ? arg.unknown : arg.known)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Bog/PhoukaScene.as:42"
+ },
+ "phouka_scene.phoukaName": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"phouka_scene.phoukaNameText\", \"phouka\", \"faerie creature\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Bog/PhoukaScene.as:47"
+ },
+ "bee_girl_scene.canBeeMaiden": {
+  "params": [],
+  "defaults": [],
+  "expr": "(player.cor < (66 + player.corruptionTolerance))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest/BeeGirlScene.as:1052"
+ },
+ "kitsune_scene.fluffCount2": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MET_KITSUNES >= 4) ? (\"\" + \"Six\") : ((flag.MET_KITSUNES >= 2) ? (\"\" + \"Five\") : (\"\" + \"Four\")))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest/KitsuneScene.as:750"
+ },
+ "kitsune_scene.fluffCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MET_KITSUNES >= 4) ? (\"\" + \"six\") : ((flag.MET_KITSUNES >= 2) ? (\"\" + \"five\") : (\"\" + \"four\")))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest/KitsuneScene.as:742"
+ },
+ "tamains_daughters_scene.tdCup": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.TAMANI_NUMBER_OF_DAUGHTERS < 20) ? \"C\" : ((flag.TAMANI_NUMBER_OF_DAUGHTERS < 30) ? \"D\" : ((flag.TAMANI_NUMBER_OF_DAUGHTERS < 40) ? \"DD\" : ((flag.TAMANI_NUMBER_OF_DAUGHTERS < 50) ? \"E\" : ((flag.TAMANI_NUMBER_OF_DAUGHTERS < 60) ? \"EE\" : \"F\")))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest/TamainsDaughtersScene.as:92"
+ },
+ "tamani_scene.tamaniChest": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.TAMANI_TIMES_IMPREGNATED == -(1)) || (flag.TAMANI_TIMES_IMPREGNATED == 0)) ? ((((roll(\"tamani_scene.tamaniChest#0:1\", 11) == 0) || (roll(\"tamani_scene.tamaniChest#0:2\", 11) == 1)) || (roll(\"tamani_scene.tamaniChest#0:3\", 11) == 2)) ? (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"tits\") : ((roll(\"tamani_scene.tamaniChest#0:4\", 11) == 3) ? (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"melons\") : ((roll(\"tamani_scene.tamaniChest#0:5\", 11) == 4) ? (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"mounds\") : ((roll(\"tamani_scene.tamaniChest#0:6\", 11) == 5) ? (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"muffins\") : ((roll(\"tamani_scene.tamaniChest#0:7\", 11) == 6) ? (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"knockers\") : ((roll(\"tamani_scene.tamaniChest#0:8\", 11) == 7) ? (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"love-pillows\") : (((roll(\"tamani_scene.tamaniChest#0:0\", 2) == 0) ? \"ample \" : \"handful of \") + \"breasts\"))))))) : ((((flag.TAMANI_TIMES_IMPREGNATED == 1) || (flag.TAMANI_TIMES_IMPREGNATED == 2)) || (flag.TAMANI_TIMES_IMPREGNATED == 3)) ? ((((roll(\"tamani_scene.tamaniChest#0:10\", 11) == 0) || (roll(\"tamani_scene.tamaniChest#0:11\", 11) == 1)) || (roll(\"tamani_scene.tamaniChest#0:12\", 11) == 2)) ? (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"tits\") : ((roll(\"tamani_scene.tamaniChest#0:13\", 11) == 3) ? (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"melons\") : ((roll(\"tamani_scene.tamaniChest#0:14\", 11) == 4) ? (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"mounds\") : ((roll(\"tamani_scene.tamaniChest#0:15\", 11) == 5) ? (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"muffins\") : ((roll(\"tamani_scene.tamaniChest#0:16\", 11) == 6) ? (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"knockers\") : ((roll(\"tamani_scene.tamaniChest#0:17\", 11) == 7) ? (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"love-pillows\") : (((roll(\"tamani_scene.tamaniChest#0:9\", 2) == 0) ? \"large \" : \"jiggling \") + \"breasts\"))))))) : ((((flag.TAMANI_TIMES_IMPREGNATED == 4) || (flag.TAMANI_TIMES_IMPREGNATED == 5)) || (flag.TAMANI_TIMES_IMPREGNATED == 6)) ? ((((roll(\"tamani_scene.tamaniChest#0:19\", 11) == 0) || (roll(\"tamani_scene.tamaniChest#0:20\", 11) == 1)) || (roll(\"tamani_scene.tamaniChest#0:21\", 11) == 2)) ? (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"tits\") : ((roll(\"tamani_scene.tamaniChest#0:22\", 11) == 3) ? (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"melons\") : ((roll(\"tamani_scene.tamaniChest#0:23\", 11) == 4) ? (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"mounds\") : ((roll(\"tamani_scene.tamaniChest#0:24\", 11) == 5) ? (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"muffins\") : ((roll(\"tamani_scene.tamaniChest#0:25\", 11) == 6) ? (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"knockers\") : ((roll(\"tamani_scene.tamaniChest#0:26\", 11) == 7) ? (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"love-pillows\") : (((roll(\"tamani_scene.tamaniChest#0:18\", 2) == 0) ? \"wobbling \" : \"impressive \") + \"breasts\"))))))) : (((((flag.TAMANI_TIMES_IMPREGNATED == 7) || (flag.TAMANI_TIMES_IMPREGNATED == 8)) || (flag.TAMANI_TIMES_IMPREGNATED == 9)) || (flag.TAMANI_TIMES_IMPREGNATED == 10)) ? ((((roll(\"tamani_scene.tamaniChest#0:28\", 11) == 0) || (roll(\"tamani_scene.tamaniChest#0:29\", 11) == 1)) || (roll(\"tamani_scene.tamaniChest#0:30\", 11) == 2)) ? (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"tits\") : ((roll(\"tamani_scene.tamaniChest#0:31\", 11) == 3) ? (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"melons\") : ((roll(\"tamani_scene.tamaniChest#0:32\", 11) == 4) ? (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"mounds\") : ((roll(\"tamani_scene.tamaniChest#0:33\", 11) == 5) ? (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"muffins\") : ((roll(\"tamani_scene.tamaniChest#0:34\", 11) == 6) ? (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"knockers\") : ((roll(\"tamani_scene.tamaniChest#0:35\", 11) == 7) ? (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"love-pillows\") : (((roll(\"tamani_scene.tamaniChest#0:27\", 2) == 0) ? \"over-proportioned \" : \"super-sized \") + \"breasts\"))))))) : ((((roll(\"tamani_scene.tamaniChest#0:37\", 11) == 0) || (roll(\"tamani_scene.tamaniChest#0:38\", 11) == 1)) || (roll(\"tamani_scene.tamaniChest#0:39\", 11) == 2)) ? (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"tits\") : ((roll(\"tamani_scene.tamaniChest#0:40\", 11) == 3) ? (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"melons\") : ((roll(\"tamani_scene.tamaniChest#0:41\", 11) == 4) ? (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"mounds\") : ((roll(\"tamani_scene.tamaniChest#0:42\", 11) == 5) ? (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"muffins\") : ((roll(\"tamani_scene.tamaniChest#0:43\", 11) == 6) ? (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"knockers\") : ((roll(\"tamani_scene.tamaniChest#0:44\", 11) == 7) ? (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"love-pillows\") : (((roll(\"tamani_scene.tamaniChest#0:36\", 2) == 0) ? \"massive \" : \"gigantic \") + \"breasts\")))))))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest/TamaniScene.as:66"
+ },
+ "fetish_cultist_scene.cname": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FETISH_FOLLOWER_SUBTYPE == 3) ? \"evangelist\" : \"cultist\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/FetishCultistScene.as:49"
+ },
+ "fetish_zealot_scene.cname": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FETISH_FOLLOWER_SUBTYPE == 4) ? \"inquisitor\" : ((flag.FETISH_FOLLOWER_SUBTYPE == 2) ? \"priest\" : \"zealot\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/FetishZealotScene.as:99"
+ },
+ "goo_girl_scene.gooColor": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:72"
+ },
+ "goo_girl_scene.gooColor8": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor8()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:79"
+ },
+ "goo_girl_scene.gooColor2": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor2()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:73"
+ },
+ "goo_girl_scene.gooColor3": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor3()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:74"
+ },
+ "goo_girl_scene.gooColor4": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor4()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:75"
+ },
+ "goo_girl_scene.gooColor5": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor5()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:76"
+ },
+ "goo_girl_scene.gooColor6": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor6()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:77"
+ },
+ "goo_girl_scene.gooColor7": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor7()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:78"
+ },
+ "goo_girl_scene.gooColor9": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor9()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:80"
+ },
+ "goo_girl_scene.gooColor11": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor11()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:82"
+ },
+ "goo_girl_scene.gooColor10": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"gooGirl().gooColor10()\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Lake/GooGirlScene.as:81"
+ },
+ "urta.urtaCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.TIMES_RUT_FUCKED_URTAS_CUNT * 5) > 40) ? ((flag.URTA_TENTACLE_GAPED > 0) ? 500 : (60 + 40)) : ((flag.URTA_TENTACLE_GAPED > 0) ? 500 : (60 + (flag.TIMES_RUT_FUCKED_URTAS_CUNT * 5))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:117"
+ },
+ "urta.cockFits": {
+  "params": [],
+  "defaults": [],
+  "expr": "(cockThatFits(fn(\"urta.urtaCapacity\")) >= 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:124"
+ },
+ "desert.isDiscoveredOuter": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"SceneLib.exploration.counters.desertOuter\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Desert.as:35"
+ },
+ "cabin_progress.gatherWoodsORquarrySiteMineCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "((perk.MummyLord && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((50 * (1 / perkv('MummyLord', 1))))) : 50)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CabinProgress.as:253"
+ },
+ "camp_make_winions.counterOfPermanentGolems": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((0 + flag.PERMANENT_GOLEMS_BAG) + flag.IMPROVED_PERMANENT_GOLEMS_BAG) + flag.PERMANENT_STEEL_GOLEMS_BAG) + flag.IMPROVED_PERMANENT_STEEL_GOLEMS_BAG)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:154"
+ },
+ "camp_make_winions.temporalGolemMakingCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.ApprenticeGolemMaker ? (perk.ChargedCore ? (perk.SuperChargedCore ? (((50 - 10) + 20) + 20) : ((50 - 10) + 20)) : (perk.SuperChargedCore ? ((50 - 10) + 20) : (50 - 10))) : (perk.ChargedCore ? (perk.SuperChargedCore ? ((50 + 20) + 20) : (50 + 20)) : (perk.SuperChargedCore ? (50 + 20) : 50)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:115"
+ },
+ "camp_make_winions.permanentStoneGolemMakingCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.GrandMasterGolemMaker ? (perk.EpicGolemMaker ? (perk.EpicGolemMaker2ndCircle ? (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((((90 + 10) + 50) + 150) + 400) * 2) * 2)) : round((((((90 + 10) + 50) + 150) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((((90 + 10) + 50) + 150) + 400) * 2)) : round(((((90 + 10) + 50) + 150) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((((90 + 10) + 50) + 150) * 2) * 2)) : round(((((90 + 10) + 50) + 150) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 10) + 50) + 150) * 2)) : round((((90 + 10) + 50) + 150))))) : (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((((90 + 10) + 50) + 400) * 2) * 2)) : round(((((90 + 10) + 50) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 10) + 50) + 400) * 2)) : round((((90 + 10) + 50) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 10) + 50) * 2) * 2)) : round((((90 + 10) + 50) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 10) + 50) * 2)) : round(((90 + 10) + 50)))))) : (perk.EpicGolemMaker2ndCircle ? (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((((90 + 10) + 150) + 400) * 2) * 2)) : round(((((90 + 10) + 150) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 10) + 150) + 400) * 2)) : round((((90 + 10) + 150) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 10) + 150) * 2) * 2)) : round((((90 + 10) + 150) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 10) + 150) * 2)) : round(((90 + 10) + 150))))) : (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 10) + 400) * 2) * 2)) : round((((90 + 10) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 10) + 400) * 2)) : round(((90 + 10) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 10) * 2) * 2)) : round(((90 + 10) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((90 + 10) * 2)) : round((90 + 10))))))) : (perk.EpicGolemMaker ? (perk.EpicGolemMaker2ndCircle ? (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((((90 + 50) + 150) + 400) * 2) * 2)) : round(((((90 + 50) + 150) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 50) + 150) + 400) * 2)) : round((((90 + 50) + 150) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 50) + 150) * 2) * 2)) : round((((90 + 50) + 150) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 50) + 150) * 2)) : round(((90 + 50) + 150))))) : (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 50) + 400) * 2) * 2)) : round((((90 + 50) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 50) + 400) * 2)) : round(((90 + 50) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 50) * 2) * 2)) : round(((90 + 50) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((90 + 50) * 2)) : round((90 + 50)))))) : (perk.EpicGolemMaker2ndCircle ? (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((((90 + 150) + 400) * 2) * 2)) : round((((90 + 150) + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 150) + 400) * 2)) : round(((90 + 150) + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 150) * 2) * 2)) : round(((90 + 150) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((90 + 150) * 2)) : round((90 + 150))))) : (perk.EpicGolemMaker3rdCircle ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((((90 + 400) * 2) * 2)) : round(((90 + 400) * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((90 + 400) * 2)) : round((90 + 400)))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((90 * 2) * 2)) : round((90 * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((90 * 2)) : round(90)))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:122"
+ },
+ "camp_make_winions.permanentImprovedStoneGolemMakingCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((900 * 2) * 2)) : round((900 * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((900 * 2)) : round(900)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:133"
+ },
+ "camp_make_winions.permanentSteelGolemMakingCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((200 * 2) * 2)) : round((200 * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((200 * 2)) : round(200)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:140"
+ },
+ "camp_make_winions.permanentImprovedSteelGolemMakingCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 1) == 1)) ? ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round(((2000 * 2) * 2)) : round((2000 * 2))) : ((status.GolemUpgrades1 && (statusv(\"GolemUpgrades1\", 2) == 1)) ? round((2000 * 2)) : round(2000)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:147"
+ },
+ "camp_make_winions.currentSizeOfElementalsArmy": {
+  "params": [],
+  "defaults": [],
+  "expr": "((statusv(\"SummonedElementals\", 1) > 0) ? ((statusv(\"SummonedElementals\", 2) > 0) ? ((0 + statusv(\"SummonedElementals\", 1)) + (statusv(\"SummonedElementals\", 2) * 2)) : (0 + statusv(\"SummonedElementals\", 1))) : ((statusv(\"SummonedElementals\", 2) > 0) ? (0 + (statusv(\"SummonedElementals\", 2) * 2)) : 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:820"
+ },
+ "camp_make_winions.canSearchForPearls": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((perk.ElementalConjurerResolve && (perkv('ElementalConjurerResolve', 1) < 2)) || (perk.ElementalConjurerDedication && (perkv('ElementalConjurerDedication', 1) < 2))) || (perk.ElementalConjurerSacrifice && (perkv('ElementalConjurerSacrifice', 1) < 2)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:1385"
+ },
+ "camp_make_winions.rankUpElementalManaCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.ElementalConjurerKnowledge ? (100 - 40) : 100)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:2344"
+ },
+ "camp_make_winions.rankUpElementalFatigueCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.ElementalConjurerKnowledge ? (50 - 20) : 50)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:2349"
+ },
+ "camp_make_winions.rankUpElementalElementalEnergyCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "1200",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:2354"
+ },
+ "camp_make_winions.failToRankUpHPCost": {
+  "params": [],
+  "defaults": [],
+  "expr": "(perk.ElementalConjurerKnowledge ? (0.5 - 0.2) : 0.5)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampMakeWinions.as:2375"
+ },
+ "camp_upgrades.usedFatigue": {
+  "params": [
+   "base",
+   "mummies"
+  ],
+  "defaults": [
+   null,
+   "false"
+  ],
+  "expr": "(perk.IronMan ? (perk.ZenjisInfluence3 ? ((todo(\"helpers.count\") > 0) ? ((round(((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) - 10) / (todo(\"helpers.count\") + 1))) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round(((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) - 10) / (todo(\"helpers.count\") + 1))) * (1 / perkv('MummyLord', 1))))) : round(((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) - 10) / (todo(\"helpers.count\") + 1))))) : ((round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) - 10)) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) - 10)) * (1 / perkv('MummyLord', 1))))) : round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) - 10))))) : ((todo(\"helpers.count\") > 0) ? ((round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) / (todo(\"helpers.count\") + 1))) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) / (todo(\"helpers.count\") + 1))) * (1 / perkv('MummyLord', 1))))) : round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20) / (todo(\"helpers.count\") + 1))))) : ((round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20)) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20)) * (1 / perkv('MummyLord', 1))))) : round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 20)))))) : (perk.ZenjisInfluence3 ? ((todo(\"helpers.count\") > 0) ? ((round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 10) / (todo(\"helpers.count\") + 1))) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 10) / (todo(\"helpers.count\") + 1))) * (1 / perkv('MummyLord', 1))))) : round((((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 10) / (todo(\"helpers.count\") + 1))))) : ((round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 10)) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 10)) * (1 / perkv('MummyLord', 1))))) : round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) - 10))))) : ((todo(\"helpers.count\") > 0) ? ((round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) / (todo(\"helpers.count\") + 1))) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) / (todo(\"helpers.count\") + 1))) * (1 / perkv('MummyLord', 1))))) : round(((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10)) / (todo(\"helpers.count\") + 1))))) : ((round((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10))) < 10) ? (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((10 * (1 / perkv('MummyLord', 1))))) : 10) : (((arg.mummies && perk.MummyLord) && (perkv('MummyLord', 1) > 0)) ? ((perkv('MummyLord', 1) > 19) ? 0 : round((round((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10))) * (1 / perkv('MummyLord', 1))))) : round((((arg.base - (player.str / 5)) - (player.tou / 10)) - (player.spe / 10))))))))",
+  "todo": 9,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp/CampUpgrades.as:233"
+ },
+ "abstract_pill_crafting_content.stoneLimit": {
+  "params": [],
+  "defaults": [],
+  "expr": "20",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting/AbstractPillCraftingContent.as:28"
+ },
+ "crafting.alchemyFurnaceStoneSafeLimit": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"alchemyFurnaceObject().stoneLimit\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:1209"
+ },
+ "abstract_pill_crafting_content.stoneSafeLimit": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"crafting.alchemyFurnaceStoneSafeLimit\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting/AbstractPillCraftingContent.as:25"
+ },
+ "alchemy_extraction.alembicYield": {
+  "params": [],
+  "defaults": [],
+  "expr": "(2 + (0.1 * player.alchemySkillLevel))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting/AlchemyExtraction.as:44"
+ },
+ "crafting.addAlchemyReagent": {
+  "params": [
+   "ac",
+   "change"
+  ],
+  "defaults": [
+   null,
+   "1"
+  ],
+  "expr": "((todo(\"ac.type\") == todo(\"AlchemyLib.RT_SUBSTANCE\")) ? todo(\"addSubstance(ac.intValue, change)\") : ((todo(\"ac.type\") == todo(\"AlchemyLib.RT_ESSENCE\")) ? todo(\"addEssence(ac.intValue, change)\") : ((todo(\"ac.type\") == todo(\"AlchemyLib.RT_RESIDUE\")) ? todo(\"addResidue(ac.intValue, change)\") : ((todo(\"ac.type\") == todo(\"AlchemyLib.RT_PIGMENT\")) ? todo(\"addPigment(ac.stringValue, change)\") : 0))))",
+  "todo": 16,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:1049"
+ },
+ "abstract_pill_crafting_content.furnaceName": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"crafting.alchemyFurnaceObject().name\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting/AbstractPillCraftingContent.as:19"
+ },
+ "crafting.isTfPillKnown": {
+  "params": [
+   "substance",
+   "essence"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "!(!(todo(\"tfPillKnowledge('TF_' + substance + '_' + essence)\")))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:1186"
+ },
+ "crafting.isLuckyXianxiaMC": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"xmcLuck\") < 10) && (flag.GAME_DIFFICULTY == 4))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:485"
+ },
+ "crafting.hasMaterial": {
+  "params": [
+   "itype"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "((arg.itype == \"COP_ORE\") ? todo(\"BagSlot01\") : ((arg.itype == \"TIN_ORE\") ? todo(\"BagSlot02\") : ((arg.itype == \"BRONZEB\") ? todo(\"BagSlot03\") : ((arg.itype == \"IRONORE\") ? todo(\"BagSlot04\") : ((arg.itype == \"EBONING\") ? todo(\"BagSlot06\") : ((arg.itype == \"MOONSTO\") ? todo(\"BagSlot07\") : -(1)))))))",
+  "todo": 6,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Crafting.as:812"
+ },
+ "amily_scene.rackCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "((keyItem(\"Equipment Rack - Armor\") >= 0) ? ((keyItem(\"Equipment Rack - Weapons\") >= 0) ? ((keyItem(\"Equipment Rack - Shields\") >= 0) ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : ((keyItem(\"Equipment Rack - Shields\") >= 0) ? ((0 + 1) + 1) : (0 + 1))) : ((keyItem(\"Equipment Rack - Weapons\") >= 0) ? ((keyItem(\"Equipment Rack - Shields\") >= 0) ? ((0 + 1) + 1) : (0 + 1)) : ((keyItem(\"Equipment Rack - Shields\") >= 0) ? (0 + 1) : 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AmilyScene.as:143"
+ },
+ "amily_scene.amilyCanHaveTFNow": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.AMILY_NOT_FURRY == 0) && (flag.AMILY_OFFERED_DEFURRY == 1)) && item.GLDSEED) && (item.BLACKEG || item.L_BLKEG)) && (item.P_S_MLK || (fn(\"amily_scene.amilyCorrupt\") && item.SUCMILK)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AmilyScene.as:6973"
+ },
+ "amily_scene.clothes": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.AMILY_CLOTHING ? \"clothes\" : (fn(\"amily_scene.amilyCorrupt\") ? \"sexy rags\" : \"rags\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AmilyScene.as:3931"
+ },
+ "arian_scene.arianMF": {
+  "params": [
+   "boy",
+   "girl"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.ARIAN_COCK_SIZE > 0) ? ((flag.ARIAN_VAGINA > 0) ? ((flag.ARIAN_BREASTS == 0) ? arg.boy : arg.girl) : ((flag.ARIAN_BREASTS >= 2) ? arg.girl : arg.boy)) : arg.girl)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ArianScene.as:129"
+ },
+ "arian_scene.arianCockSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.ARIAN_COCK_SIZE < 0) || (flag.ARIAN_COCK_SIZE > 3)) ? 0 : ((flag.ARIAN_COCK_SIZE == 1) ? 9 : ((flag.ARIAN_COCK_SIZE == 2) ? 16 : 36)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ArianScene.as:117"
+ },
+ "arian_scene.arianChestAdjective": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.ARIAN_BREASTS == 0) ? \"\" : ((flag.ARIAN_BREASTS == 1) ? ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 4) ? (\"\" + \"small\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 6) ? (\"\" + \"petite\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 8) ? (\"\" + \"perky\") : (\"\" + \"palm-filling\")))) : ((flag.ARIAN_BREASTS == 2) ? ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 3) ? (\"\" + \"generous\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 5) ? (\"\" + \"hand-filling\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 7) ? (\"\" + \"bouncy\") : (\"\" + \"shapely\")))) : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 3) ? (\"\" + \"large\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 5) ? (\"\" + \"voluptuous\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 6) ? (\"\" + \"jiggly\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 7) ? (\"\" + \"bra-bursting\") : ((roll(\"arian_scene.arianChestAdjective#0:0\", 10) <= 8) ? (\"\" + \"bountiful\") : (\"\" + \"huge\")))))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ArianScene.as:148"
+ },
+ "camp.FisheryWorkersCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.FOLLOWER_AT_FISHERY_1 != \"\") ? ((flag.FOLLOWER_AT_FISHERY_2 != \"\") ? ((flag.FOLLOWER_AT_FISHERY_3 != \"\") ? (((0 + 1) + 1) + 1) : ((0 + 1) + 1)) : ((flag.FOLLOWER_AT_FISHERY_3 != \"\") ? ((0 + 1) + 1) : (0 + 1))) : ((flag.FOLLOWER_AT_FISHERY_2 != \"\") ? ((flag.FOLLOWER_AT_FISHERY_3 != \"\") ? ((0 + 1) + 1) : (0 + 1)) : ((flag.FOLLOWER_AT_FISHERY_3 != \"\") ? (0 + 1) : 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:3064"
+ },
+ "camp.FisheryMaxWorkersCount": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.CAMP_UPGRADES_FISHERY >= 2) ? ((flag.CAMP_UPGRADES_FISHERY >= 3) ? ((1 + 1) + 1) : (1 + 1)) : ((flag.CAMP_UPGRADES_FISHERY >= 3) ? (1 + 1) : 1))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Camp.as:3071"
+ },
+ "ayane_follower.ayaName": {
+  "params": [
+   "known",
+   "unknown"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "(flag.KITSUNE_SHRINE_UNLOCKED ? arg.known : arg.unknown)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/AyaneFollower.as:574"
+ },
+ "belisa_follower.BelisaHolyBands": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((((todo(\"HolyBand1Cap\") > 0) || (todo(\"HolyBand2Cap\") > 0)) || (todo(\"HolyBand3Cap\") > 0)) || (todo(\"HolyBand4Cap\") > 0)) || (todo(\"HolyBand5Cap\") > 0)) || (todo(\"HolyBand6Cap\") > 0)) || (todo(\"HolyBand7Cap\") > 0)) ? true : false)",
+  "todo": 7,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/BelisaFollower.as:146"
+ },
+ "belisa_follower.BelisaHolyBandsManagmentCap": {
+  "params": [],
+  "defaults": [],
+  "expr": "((todo(\"BelisaAffectionMeter\") >= 80) ? ((todo(\"BelisaAffectionMeter\") >= 120) ? ((4 + 2) + 2) : (4 + 2)) : ((todo(\"BelisaAffectionMeter\") >= 120) ? (4 + 2) : 4))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/BelisaFollower.as:847"
+ },
+ "belisa_follower.chanceToFail": {
+  "params": [],
+  "defaults": [],
+  "expr": "((10 + min((cumQ() / 25), 40)) + min((todo(\"player.virilityQ()\") * 100), 50))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/BelisaFollower.as:1507"
+ },
+ "celess_scene.isCompanion": {
+  "params": [
+   "type"
+  ],
+  "defaults": [
+   "-(1)"
+  ],
+  "expr": "(((arg.type == todo(\"COMPANION\")) || (arg.type == todo(\"FOLLOWER\"))) && ((todo(\"_age\") > 0) || (todo(\"_age\") == -1)))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/CelessScene.as:166"
+ },
+ "celess_scene.Name": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"_name\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/CelessScene.as:87"
+ },
+ "celess_scene.isAdult": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"_age\") == -1)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/CelessScene.as:101"
+ },
+ "celess_scene.isCorrupt": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"_corruption\") > 50)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/CelessScene.as:97"
+ },
+ "celess_scene.playerIsVirgin": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"CoC.instance.player.hasVirginVagina()\") || ((todo(\"CoC.instance.player.isMale()\") || todo(\"CoC.instance.player.isGenderless()\")) && (todo(\"CoC.instance.player.ass.analLooseness\") == 0)))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/CelessScene.as:59"
+ },
+ "npc_aware_content.amilyFollower": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"amily_scene.amilyFollower\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:37"
+ },
+ "temple_of_the_divine.canMarry": {
+  "params": [],
+  "defaults": [],
+  "expr": "flag.WEDDINGS_UNLOCKED",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TempleOfTheDivine.as:24"
+ },
+ "dinah_follower.dinahNippleSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.DINAH_CUP_SIZE >= 5) ? ((flag.DINAH_CUP_SIZE >= 10) ? ((flag.DINAH_CUP_SIZE >= 18) ? ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? (((((0.3 + 0.2) + 0.3) + 0.3) + 0.4) + 0.5) : ((((0.3 + 0.2) + 0.3) + 0.3) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? ((((0.3 + 0.2) + 0.3) + 0.3) + 0.5) : (((0.3 + 0.2) + 0.3) + 0.3))) : ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? ((((0.3 + 0.2) + 0.3) + 0.4) + 0.5) : (((0.3 + 0.2) + 0.3) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? (((0.3 + 0.2) + 0.3) + 0.5) : ((0.3 + 0.2) + 0.3)))) : ((flag.DINAH_CUP_SIZE >= 18) ? ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? ((((0.3 + 0.2) + 0.3) + 0.4) + 0.5) : (((0.3 + 0.2) + 0.3) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? (((0.3 + 0.2) + 0.3) + 0.5) : ((0.3 + 0.2) + 0.3))) : ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? (((0.3 + 0.2) + 0.4) + 0.5) : ((0.3 + 0.2) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? ((0.3 + 0.2) + 0.5) : (0.3 + 0.2))))) : ((flag.DINAH_CUP_SIZE >= 10) ? ((flag.DINAH_CUP_SIZE >= 18) ? ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? ((((0.3 + 0.3) + 0.3) + 0.4) + 0.5) : (((0.3 + 0.3) + 0.3) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? (((0.3 + 0.3) + 0.3) + 0.5) : ((0.3 + 0.3) + 0.3))) : ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? (((0.3 + 0.3) + 0.4) + 0.5) : ((0.3 + 0.3) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? ((0.3 + 0.3) + 0.5) : (0.3 + 0.3)))) : ((flag.DINAH_CUP_SIZE >= 18) ? ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? (((0.3 + 0.3) + 0.4) + 0.5) : ((0.3 + 0.3) + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? ((0.3 + 0.3) + 0.5) : (0.3 + 0.3))) : ((flag.DINAH_CUP_SIZE >= 23) ? ((flag.DINAH_CUP_SIZE >= 28) ? ((0.3 + 0.4) + 0.5) : (0.3 + 0.4)) : ((flag.DINAH_CUP_SIZE >= 28) ? (0.3 + 0.5) : 0.3)))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/DinahFollower.as:775"
+ },
+ "diva_scene.isCompanion": {
+  "params": [
+   "type"
+  ],
+  "defaults": [
+   "-(1)"
+  ],
+  "expr": "((((arg.type == todo(\"LOVER\")) || (arg.type == todo(\"COMPANION\"))) && !(status.DivaOff)) ? (todo(\"status\") == -(1)) : false)",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/DivaScene.as:73"
+ },
+ "ember_scene.hasVagina": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.EMBER_GENDER == 2) || (flag.EMBER_GENDER == 3))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:178"
+ },
+ "ember_scene.hasCock": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.EMBER_GENDER == 1) || (flag.EMBER_GENDER == 3))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:174"
+ },
+ "ember_scene.internalDick": {
+  "params": [],
+  "defaults": [],
+  "expr": "(!(flag.EMBER_ROUNDFACE) || flag.EMBER_INTERNAL_DICK)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:186"
+ },
+ "ember_scene.emberAnalCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "60",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:170"
+ },
+ "ember_scene.emberVaginalCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "60",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:166"
+ },
+ "ember_scene.emberGroinDesc": {
+  "params": [
+   "cock",
+   "pussy",
+   "herm"
+  ],
+  "defaults": [
+   null,
+   null,
+   "\" and \""
+  ],
+  "expr": "(fn(\"ember_scene.hasCock\") ? ((flag.EMBER_GENDER == 3) ? (fn(\"ember_scene.hasVagina\") ? (((\"\" + arg.cock) + arg.herm) + arg.pussy) : ((\"\" + arg.cock) + arg.herm)) : (fn(\"ember_scene.hasVagina\") ? ((\"\" + arg.cock) + arg.pussy) : (\"\" + arg.cock))) : ((flag.EMBER_GENDER == 3) ? (fn(\"ember_scene.hasVagina\") ? ((\"\" + arg.herm) + arg.pussy) : (\"\" + arg.herm)) : (fn(\"ember_scene.hasVagina\") ? (\"\" + arg.pussy) : \"\")))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EmberScene.as:158"
+ },
+ "etna_daughter_scene.championRef": {
+  "params": [],
+  "defaults": [],
+  "expr": "(isMale() ? \"Daddy\" : \"Mom\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EtnaDaughterScene.as:75"
+ },
+ "etna_daughter_scene.incestEnabled": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"CoC_Settings.debugBuild\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/EtnaDaughterScene.as:71"
+ },
+ "excellia_follower.fixed": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.EXCELLIA_RECRUITED > 32)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ExcelliaFollower.as:49"
+ },
+ "excellia_follower.humanCow": {
+  "params": [
+   "strHuman",
+   "strCow"
+  ],
+  "defaults": [
+   null,
+   null
+  ],
+  "expr": "((flag.EXCELLIA_LA_BOVA == 2) ? arg.strCow : ((flag.EXCELLIA_RECRUITED > 2) ? (((flag.EXCELLIA_LA_BOVA == 0) && (flag.EXCELLIA_HUMMUS_OR_SUCCUBUS_MILK == 1)) ? arg.strHuman : arg.strCow) : ((flag.EXCELLIA_HUMMUS_OR_SUCCUBUS_MILK == 3) ? arg.strHuman : arg.strCow)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ExcelliaFollower.as:33"
+ },
+ "ghoulish_vampire_servant.ghoulGender": {
+  "params": [],
+  "defaults": [],
+  "expr": "((statusv(\"Familiar\", 3) > 1) ? false : true)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/GhoulishVampireServant.as:17"
+ },
+ "hel_follower.helAnalCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.HELIA_ANAL_TRAINING >= 1) ? ((flag.HELIA_ANAL_TRAINING >= 2) ? ((85 + 100) + 300) : (85 + 100)) : ((flag.HELIA_ANAL_TRAINING >= 2) ? (85 + 300) : 85))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelFollower.as:36"
+ },
+ "hel_spawn_scene.helPregnant": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"helScene.pregnancy.isPregnant\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelSpawnScene.as:62"
+ },
+ "npc_aware_content.helPregnant": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"hel_spawn_scene.helPregnant\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:126"
+ },
+ "hel_follower.helCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "85",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelFollower.as:30"
+ },
+ "hel_spawn_scene.eyeColor": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.HELSPAWN_DADDY == 0) ? \"golden\" : ((flag.HELSPAWN_DADDY == 2) ? \"bright green\" : \"crimson\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelSpawnScene.as:102"
+ },
+ "hel_spawn_scene.championRef": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.HELSPAWN_DADDY == 0) ? (isMale() ? \"Daddy\" : \"Mom\") : player.name)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelSpawnScene.as:53"
+ },
+ "hel_spawn_scene.incestEnabled": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"CoC_Settings.debugBuild\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/HelSpawnScene.as:49"
+ },
+ "isabella_follower_scene.babyMF": {
+  "params": [
+   "male",
+   "female",
+   "gender"
+  ],
+  "defaults": [
+   null,
+   null,
+   null
+  ],
+  "expr": "((arg.gender == 1) ? arg.male : arg.female)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IsabellaFollowerScene.as:1512"
+ },
+ "izma_scene.izmaCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "65",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/IzmaScene.as:84"
+ },
+ "jojo_scene.vaginaOrDicksOrCrotch": {
+  "params": [],
+  "defaults": [],
+  "expr": "((gender() == 0) ? \"crotch\" : ((gender() == 1) ? todo(\"multiCockDescriptLight()\") : ((gender() == 2) ? todo(\"vaginaDescript(0)\") : ((gender() == 3) ? ((todo(\"multiCockDescriptLight()\") + \" and \") + todo(\"vaginaDescript(0)\")) : \"FUKK: ERROR\"))))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:88"
+ },
+ "jojo_scene.mouthMuzzle": {
+  "params": [],
+  "defaults": [],
+  "expr": "(hasMuzzle() ? \"muzzle\" : \"mouth\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:95"
+ },
+ "jojo_scene.faceMuzzle": {
+  "params": [],
+  "defaults": [],
+  "expr": "(hasMuzzle() ? \"muzzle\" : \"face\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:99"
+ },
+ "jojo_scene.assholeOrDP": {
+  "params": [],
+  "defaults": [],
+  "expr": "(hasVagina() ? ((todo(\"vaginaDescript(0)\") + \" and \") + todo(\"assholeDescript()\")) : todo(\"assholeDescript()\"))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:84"
+ },
+ "jojo_scene.jojoCumQ": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.JOJO_TIMES_MILKED < 4) ? (fn(\"jojo_scene.tentacleJojo\") ? ((flag.JOJO_BLOWJOB_XP < 10) ? ((flag.JOJO_SEX_COUNTER < 10) ? ((((400 + (flag.JOJO_TIMES_MILKED * 200)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + (flag.JOJO_BLOWJOB_XP * 50)) + (flag.JOJO_SEX_COUNTER * 25)) : ((((400 + (flag.JOJO_TIMES_MILKED * 200)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + (flag.JOJO_BLOWJOB_XP * 50)) + 250)) : ((flag.JOJO_SEX_COUNTER < 10) ? ((((400 + (flag.JOJO_TIMES_MILKED * 200)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + 500) + (flag.JOJO_SEX_COUNTER * 25)) : ((((400 + (flag.JOJO_TIMES_MILKED * 200)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + 500) + 250))) : ((flag.JOJO_BLOWJOB_XP < 10) ? ((flag.JOJO_SEX_COUNTER < 10) ? (((400 + (flag.JOJO_TIMES_MILKED * 200)) + (flag.JOJO_BLOWJOB_XP * 50)) + (flag.JOJO_SEX_COUNTER * 25)) : (((400 + (flag.JOJO_TIMES_MILKED * 200)) + (flag.JOJO_BLOWJOB_XP * 50)) + 250)) : ((flag.JOJO_SEX_COUNTER < 10) ? (((400 + (flag.JOJO_TIMES_MILKED * 200)) + 500) + (flag.JOJO_SEX_COUNTER * 25)) : (((400 + (flag.JOJO_TIMES_MILKED * 200)) + 500) + 250)))) : (fn(\"jojo_scene.tentacleJojo\") ? ((flag.JOJO_BLOWJOB_XP < 10) ? ((flag.JOJO_SEX_COUNTER < 10) ? ((((400 + (flag.JOJO_TIMES_MILKED * 100)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + (flag.JOJO_BLOWJOB_XP * 50)) + (flag.JOJO_SEX_COUNTER * 25)) : ((((400 + (flag.JOJO_TIMES_MILKED * 100)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + (flag.JOJO_BLOWJOB_XP * 50)) + 250)) : ((flag.JOJO_SEX_COUNTER < 10) ? ((((400 + (flag.JOJO_TIMES_MILKED * 100)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + 500) + (flag.JOJO_SEX_COUNTER * 25)) : ((((400 + (flag.JOJO_TIMES_MILKED * 100)) + (500 + (flag.JOJO_TIMES_MILKED * 100))) + 500) + 250))) : ((flag.JOJO_BLOWJOB_XP < 10) ? ((flag.JOJO_SEX_COUNTER < 10) ? (((400 + (flag.JOJO_TIMES_MILKED * 100)) + (flag.JOJO_BLOWJOB_XP * 50)) + (flag.JOJO_SEX_COUNTER * 25)) : (((400 + (flag.JOJO_TIMES_MILKED * 100)) + (flag.JOJO_BLOWJOB_XP * 50)) + 250)) : ((flag.JOJO_SEX_COUNTER < 10) ? (((400 + (flag.JOJO_TIMES_MILKED * 100)) + 500) + (flag.JOJO_SEX_COUNTER * 25)) : (((400 + (flag.JOJO_TIMES_MILKED * 100)) + 500) + 250)))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JojoScene.as:700"
+ },
+ "joy_scene.joyHasCock": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.JOY_COCK_SIZE > 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:84"
+ },
+ "joy_scene.joySexCounter": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((((((0 + flag.TIMES_PENETRATED_JOY_VAGINALLY) + flag.JOJO_ANAL_XP) + flag.TIMES_LICKED_JOYS_PUSSY) + flag.JOJO_BLOWJOB_XP) + flag.TIMES_FROTTED_WITH_JOY) + flag.TIMES_GET_BLOWN_BY_JOY) + flag.TIMES_GET_LICKED_BY_JOY) + flag.JOJO_VAGINAL_CATCH_COUNTER) + flag.JOJO_ANAL_CATCH_COUNTER)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:32"
+ },
+ "joy_scene.joyCockLength": {
+  "params": [],
+  "defaults": [],
+  "expr": "flag.JOY_COCK_SIZE",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:68"
+ },
+ "joy_scene.joyCockGirth": {
+  "params": [],
+  "defaults": [],
+  "expr": "(1 + (floor(flag.JOY_COCK_SIZE) / 10))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:71"
+ },
+ "joy_scene.joyBallSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "(fn(\"joy_scene.joyHasCock\") ? ((flag.JOY_COCK_SIZE < 7) ? 1 : ((flag.JOY_COCK_SIZE < 8) ? 2 : 3)) : 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:75"
+ },
+ "joy_scene.joyPussyDescript": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.TIMES_PENETRATED_JOY_VAGINALLY <= 0) && (roll(\"joy_scene.joyPussyDescript#0:0\", 2) == 0)) ? ((roll(\"joy_scene.joyPussyDescript#0:1\", 3) == 0) ? ((roll(\"joy_scene.joyPussyDescript#0:2\", 4) == 0) ? (((\"\" + \"virgin \") + \"mouse \") + \"cunt\") : ((roll(\"joy_scene.joyPussyDescript#0:3\", 4) == 1) ? (((\"\" + \"virgin \") + \"mouse \") + \"pussy\") : ((roll(\"joy_scene.joyPussyDescript#0:4\", 4) == 2) ? (((\"\" + \"virgin \") + \"mouse \") + \"vagina\") : ((roll(\"joy_scene.joyPussyDescript#0:5\", 4) == 3) ? (((\"\" + \"virgin \") + \"mouse \") + \"twat\") : (((\"\" + \"virgin \") + \"mouse \") + \"vagina\"))))) : ((roll(\"joy_scene.joyPussyDescript#0:6\", 3) == 1) ? ((roll(\"joy_scene.joyPussyDescript#0:7\", 4) == 0) ? (((\"\" + \"virgin \") + \"pink \") + \"cunt\") : ((roll(\"joy_scene.joyPussyDescript#0:8\", 4) == 1) ? (((\"\" + \"virgin \") + \"pink \") + \"pussy\") : ((roll(\"joy_scene.joyPussyDescript#0:9\", 4) == 2) ? (((\"\" + \"virgin \") + \"pink \") + \"vagina\") : ((roll(\"joy_scene.joyPussyDescript#0:10\", 4) == 3) ? (((\"\" + \"virgin \") + \"pink \") + \"twat\") : (((\"\" + \"virgin \") + \"pink \") + \"vagina\"))))) : ((roll(\"joy_scene.joyPussyDescript#0:11\", 4) == 0) ? (((\"\" + \"virgin \") + \"\") + \"cunt\") : ((roll(\"joy_scene.joyPussyDescript#0:12\", 4) == 1) ? (((\"\" + \"virgin \") + \"\") + \"pussy\") : ((roll(\"joy_scene.joyPussyDescript#0:13\", 4) == 2) ? (((\"\" + \"virgin \") + \"\") + \"vagina\") : ((roll(\"joy_scene.joyPussyDescript#0:14\", 4) == 3) ? (((\"\" + \"virgin \") + \"\") + \"twat\") : (((\"\" + \"virgin \") + \"\") + \"vagina\"))))))) : ((roll(\"joy_scene.joyPussyDescript#0:15\", 3) == 0) ? ((roll(\"joy_scene.joyPussyDescript#0:16\", 4) == 0) ? ((\"\" + \"mouse \") + \"cunt\") : ((roll(\"joy_scene.joyPussyDescript#0:17\", 4) == 1) ? ((\"\" + \"mouse \") + \"pussy\") : ((roll(\"joy_scene.joyPussyDescript#0:18\", 4) == 2) ? ((\"\" + \"mouse \") + \"vagina\") : ((roll(\"joy_scene.joyPussyDescript#0:19\", 4) == 3) ? ((\"\" + \"mouse \") + \"twat\") : ((\"\" + \"mouse \") + \"vagina\"))))) : ((roll(\"joy_scene.joyPussyDescript#0:20\", 3) == 1) ? ((roll(\"joy_scene.joyPussyDescript#0:21\", 4) == 0) ? ((\"\" + \"pink \") + \"cunt\") : ((roll(\"joy_scene.joyPussyDescript#0:22\", 4) == 1) ? ((\"\" + \"pink \") + \"pussy\") : ((roll(\"joy_scene.joyPussyDescript#0:23\", 4) == 2) ? ((\"\" + \"pink \") + \"vagina\") : ((roll(\"joy_scene.joyPussyDescript#0:24\", 4) == 3) ? ((\"\" + \"pink \") + \"twat\") : ((\"\" + \"pink \") + \"vagina\"))))) : ((roll(\"joy_scene.joyPussyDescript#0:25\", 4) == 0) ? ((\"\" + \"\") + \"cunt\") : ((roll(\"joy_scene.joyPussyDescript#0:26\", 4) == 1) ? ((\"\" + \"\") + \"pussy\") : ((roll(\"joy_scene.joyPussyDescript#0:27\", 4) == 2) ? ((\"\" + \"\") + \"vagina\") : ((roll(\"joy_scene.joyPussyDescript#0:28\", 4) == 3) ? ((\"\" + \"\") + \"twat\") : ((\"\" + \"\") + \"vagina\"))))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:179"
+ },
+ "joy_scene.joyAssDescript": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.JOJO_ANAL_XP == 0) ? ((roll(\"joy_scene.joyAssDescript#0:0\", 6) == 0) ? ((\"\" + \"virgin \") + \"ass\") : ((roll(\"joy_scene.joyAssDescript#0:1\", 6) == 1) ? ((\"\" + \"virgin \") + \"backdoor\") : ((roll(\"joy_scene.joyAssDescript#0:2\", 6) == 2) ? ((\"\" + \"virgin \") + \"anus\") : ((roll(\"joy_scene.joyAssDescript#0:3\", 6) == 3) ? ((\"\" + \"virgin \") + \"butthole\") : ((roll(\"joy_scene.joyAssDescript#0:4\", 6) == 4) ? ((\"\" + \"virgin \") + \"rump\") : ((roll(\"joy_scene.joyAssDescript#0:5\", 6) == 5) ? ((\"\" + \"virgin \") + \"rear end\") : ((\"\" + \"virgin \") + \"ass\"))))))) : ((flag.JOJO_ANAL_XP < 5) ? ((roll(\"joy_scene.joyAssDescript#0:6\", 6) == 0) ? ((\"\" + \"tight \") + \"ass\") : ((roll(\"joy_scene.joyAssDescript#0:7\", 6) == 1) ? ((\"\" + \"tight \") + \"backdoor\") : ((roll(\"joy_scene.joyAssDescript#0:8\", 6) == 2) ? ((\"\" + \"tight \") + \"anus\") : ((roll(\"joy_scene.joyAssDescript#0:9\", 6) == 3) ? ((\"\" + \"tight \") + \"butthole\") : ((roll(\"joy_scene.joyAssDescript#0:10\", 6) == 4) ? ((\"\" + \"tight \") + \"rump\") : ((roll(\"joy_scene.joyAssDescript#0:11\", 6) == 5) ? ((\"\" + \"tight \") + \"rear end\") : ((\"\" + \"tight \") + \"ass\"))))))) : ((roll(\"joy_scene.joyAssDescript#0:12\", 6) == 0) ? ((\"\" + \"loose \") + \"ass\") : ((roll(\"joy_scene.joyAssDescript#0:13\", 6) == 1) ? ((\"\" + \"loose \") + \"backdoor\") : ((roll(\"joy_scene.joyAssDescript#0:14\", 6) == 2) ? ((\"\" + \"loose \") + \"anus\") : ((roll(\"joy_scene.joyAssDescript#0:15\", 6) == 3) ? ((\"\" + \"loose \") + \"butthole\") : ((roll(\"joy_scene.joyAssDescript#0:16\", 6) == 4) ? ((\"\" + \"loose \") + \"rump\") : ((roll(\"joy_scene.joyAssDescript#0:17\", 6) == 5) ? ((\"\" + \"loose \") + \"rear end\") : ((\"\" + \"loose \") + \"ass\")))))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:211"
+ },
+ "joy_scene.joyTalkCounter": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((0 + flag.JOY_TALKED_ABOUT_YOURSELF) + flag.JOY_TALKED_ABOUT_HERSELF) + flag.JOY_TALKED_ABOUT_OLD_LIFE) + flag.JOY_TALKED_ABOUT_DEMONS) + flag.JOY_TALKED_ABOUT_BABIES)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:22"
+ },
+ "joy_scene.joySitLoc": {
+  "params": [],
+  "defaults": [],
+  "expr": "(isBiped() ? \"lap\" : (isTaur() ? \"back\" : (todo(\"player.isDrider()\") ? \"abdomen\" : (isNaga() ? \"coil\" : (isGoo() ? \"pseudo-lap\" : \"lap\")))))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:293"
+ },
+ "joy_scene.joyVagCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((30 + (10 * flag.JOY_VAGINAL_WETNESS)) + (2 * flag.TIMES_PENETRATED_JOY_VAGINALLY)) > 120) ? 120 : ((30 + (10 * flag.JOY_VAGINAL_WETNESS)) + (2 * flag.TIMES_PENETRATED_JOY_VAGINALLY)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:54"
+ },
+ "joy_scene.joyAnalCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((30 + (5 * flag.JOJO_ANAL_XP)) > 80) ? 80 : (30 + (5 * flag.JOJO_ANAL_XP)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:61"
+ },
+ "joy_scene.joyBreastDescript": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((flag.JOY_BREAST_SIZE >= todo(\"BreastCup.E\")) && (flag.JOY_BREAST_SIZE < todo(\"BreastCup.G\"))) ? ((roll(\"joy_scene.joyBreastDescript#2:0\", 3) == 0) ? ((roll(\"joy_scene.joyBreastDescript#2:1\", 4) == 0) ? (((\"\" + \"large\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#2:2\", 4) == 1) ? (((\"\" + \"large\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#2:3\", 4) == 2) ? (((\"\" + \"large\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#2:4\", 4) == 3) ? (((\"\" + \"large\") + \" \") + \"love-pillows\") : (((\"\" + \"large\") + \" \") + \"breasts\"))))) : ((roll(\"joy_scene.joyBreastDescript#2:5\", 3) == 1) ? ((roll(\"joy_scene.joyBreastDescript#2:6\", 4) == 0) ? (((\"\" + \"big\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#2:7\", 4) == 1) ? (((\"\" + \"big\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#2:8\", 4) == 2) ? (((\"\" + \"big\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#2:9\", 4) == 3) ? (((\"\" + \"big\") + \" \") + \"love-pillows\") : (((\"\" + \"big\") + \" \") + \"breasts\"))))) : ((roll(\"joy_scene.joyBreastDescript#2:10\", 3) == 2) ? ((roll(\"joy_scene.joyBreastDescript#2:11\", 4) == 0) ? (((\"\" + \"\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#2:12\", 4) == 1) ? (((\"\" + \"\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#2:13\", 4) == 2) ? (((\"\" + \"\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#2:14\", 4) == 3) ? (((\"\" + \"\") + \" \") + \"love-pillows\") : (((\"\" + \"\") + \" \") + \"breasts\"))))) : ((roll(\"joy_scene.joyBreastDescript#2:15\", 4) == 0) ? (((\"\" + \"\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#2:16\", 4) == 1) ? (((\"\" + \"\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#2:17\", 4) == 2) ? (((\"\" + \"\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#2:18\", 4) == 3) ? (((\"\" + \"\") + \" \") + \"love-pillows\") : (((\"\" + \"\") + \" \") + \"breasts\")))))))) : ((flag.JOY_BREAST_SIZE >= todo(\"BreastCup.G\")) ? ((roll(\"joy_scene.joyBreastDescript#3:19\", 4) == 0) ? ((roll(\"joy_scene.joyBreastDescript#3:20\", 4) == 0) ? (((\"\" + \"huge\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#3:21\", 4) == 1) ? (((\"\" + \"huge\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#3:22\", 4) == 2) ? (((\"\" + \"huge\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#3:23\", 4) == 3) ? (((\"\" + \"huge\") + \" \") + \"love-pillows\") : (((\"\" + \"huge\") + \" \") + \"breasts\"))))) : ((roll(\"joy_scene.joyBreastDescript#3:24\", 4) == 1) ? ((roll(\"joy_scene.joyBreastDescript#3:25\", 4) == 0) ? (((\"\" + \"immense\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#3:26\", 4) == 1) ? (((\"\" + \"immense\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#3:27\", 4) == 2) ? (((\"\" + \"immense\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#3:28\", 4) == 3) ? (((\"\" + \"immense\") + \" \") + \"love-pillows\") : (((\"\" + \"immense\") + \" \") + \"breasts\"))))) : ((roll(\"joy_scene.joyBreastDescript#3:29\", 4) == 2) ? ((roll(\"joy_scene.joyBreastDescript#3:30\", 4) == 0) ? (((\"\" + \"jiggling\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#3:31\", 4) == 1) ? (((\"\" + \"jiggling\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#3:32\", 4) == 2) ? (((\"\" + \"jiggling\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#3:33\", 4) == 3) ? (((\"\" + \"jiggling\") + \" \") + \"love-pillows\") : (((\"\" + \"jiggling\") + \" \") + \"breasts\"))))) : ((roll(\"joy_scene.joyBreastDescript#3:34\", 4) == 0) ? (((\"\" + \"\") + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#3:35\", 4) == 1) ? (((\"\" + \"\") + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#3:36\", 4) == 2) ? (((\"\" + \"\") + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#3:37\", 4) == 3) ? (((\"\" + \"\") + \" \") + \"love-pillows\") : (((\"\" + \"\") + \" \") + \"breasts\")))))))) : ((roll(\"joy_scene.joyBreastDescript#3:38\", 4) == 0) ? ((\"\" + \" \") + \"bosoms\") : ((roll(\"joy_scene.joyBreastDescript#3:39\", 4) == 1) ? ((\"\" + \" \") + \"boobs\") : ((roll(\"joy_scene.joyBreastDescript#3:40\", 4) == 2) ? ((\"\" + \" \") + \"breasts\") : ((roll(\"joy_scene.joyBreastDescript#3:41\", 4) == 3) ? ((\"\" + \" \") + \"love-pillows\") : ((\"\" + \" \") + \"breasts\")))))))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:241"
+ },
+ "joy_scene.joyHasCockText": {
+  "params": [
+   "text"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "(fn(\"joy_scene.joyHasCock\") ? arg.text : \"\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:87"
+ },
+ "joy_scene.joyCockDescript": {
+  "params": [],
+  "defaults": [],
+  "expr": "((roll(\"joy_scene.joyCockDescript#0:0\", 4) == 0) ? ((roll(\"joy_scene.joyCockDescript#0:1\", 6) == 0) ? ((\"\" + \"mouse \") + \"cock\") : ((roll(\"joy_scene.joyCockDescript#0:2\", 6) == 1) ? ((\"\" + \"mouse \") + \"prick\") : ((roll(\"joy_scene.joyCockDescript#0:3\", 6) == 2) ? ((\"\" + \"mouse \") + \"penis\") : ((roll(\"joy_scene.joyCockDescript#0:4\", 6) == 3) ? ((\"\" + \"mouse \") + \"dick\") : ((roll(\"joy_scene.joyCockDescript#0:5\", 6) == 4) ? ((\"\" + \"mouse \") + \"member\") : ((roll(\"joy_scene.joyCockDescript#0:6\", 6) == 5) ? ((\"\" + \"mouse \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funstick\" : \"cock\")) : ((\"\" + \"mouse \") + \"cock\"))))))) : ((roll(\"joy_scene.joyCockDescript#0:7\", 4) == 1) ? ((roll(\"joy_scene.joyCockDescript#0:8\", 6) == 0) ? ((\"\" + \"futa \") + \"cock\") : ((roll(\"joy_scene.joyCockDescript#0:9\", 6) == 1) ? ((\"\" + \"futa \") + \"prick\") : ((roll(\"joy_scene.joyCockDescript#0:10\", 6) == 2) ? ((\"\" + \"futa \") + \"penis\") : ((roll(\"joy_scene.joyCockDescript#0:11\", 6) == 3) ? ((\"\" + \"futa \") + \"dick\") : ((roll(\"joy_scene.joyCockDescript#0:12\", 6) == 4) ? ((\"\" + \"futa \") + \"member\") : ((roll(\"joy_scene.joyCockDescript#0:13\", 6) == 5) ? ((\"\" + \"futa \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funstick\" : \"cock\")) : ((\"\" + \"futa \") + \"cock\"))))))) : ((roll(\"joy_scene.joyCockDescript#0:14\", 4) == 2) ? ((roll(\"joy_scene.joyCockDescript#0:15\", 6) == 0) ? ((\"\" + \"mammalian \") + \"cock\") : ((roll(\"joy_scene.joyCockDescript#0:16\", 6) == 1) ? ((\"\" + \"mammalian \") + \"prick\") : ((roll(\"joy_scene.joyCockDescript#0:17\", 6) == 2) ? ((\"\" + \"mammalian \") + \"penis\") : ((roll(\"joy_scene.joyCockDescript#0:18\", 6) == 3) ? ((\"\" + \"mammalian \") + \"dick\") : ((roll(\"joy_scene.joyCockDescript#0:19\", 6) == 4) ? ((\"\" + \"mammalian \") + \"member\") : ((roll(\"joy_scene.joyCockDescript#0:20\", 6) == 5) ? ((\"\" + \"mammalian \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funstick\" : \"cock\")) : ((\"\" + \"mammalian \") + \"cock\"))))))) : ((roll(\"joy_scene.joyCockDescript#0:21\", 6) == 0) ? ((\"\" + \"\") + \"cock\") : ((roll(\"joy_scene.joyCockDescript#0:22\", 6) == 1) ? ((\"\" + \"\") + \"prick\") : ((roll(\"joy_scene.joyCockDescript#0:23\", 6) == 2) ? ((\"\" + \"\") + \"penis\") : ((roll(\"joy_scene.joyCockDescript#0:24\", 6) == 3) ? ((\"\" + \"\") + \"dick\") : ((roll(\"joy_scene.joyCockDescript#0:25\", 6) == 4) ? ((\"\" + \"\") + \"member\") : ((roll(\"joy_scene.joyCockDescript#0:26\", 6) == 5) ? ((\"\" + \"\") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funstick\" : \"cock\")) : ((\"\" + \"\") + \"cock\"))))))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:139"
+ },
+ "joy_scene.joyCumQ": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"jojo_scene.jojoCumQ\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:302"
+ },
+ "joy_scene.joyBallsDescript": {
+  "params": [],
+  "defaults": [],
+  "expr": "((fn(\"joy_scene.joyBallSize\") >= 3) ? ((roll(\"joy_scene.joyBallsDescript#0:0\", 3) == 0) ? ((roll(\"joy_scene.joyBallsDescript#0:1\", 5) == 0) ? ((\"\" + \"large \") + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:2\", 5) == 1) ? ((\"\" + \"large \") + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:3\", 5) == 2) ? ((\"\" + \"large \") + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:4\", 5) == 3) ? ((\"\" + \"large \") + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:5\", 5) == 4) ? ((\"\" + \"large \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : ((\"\" + \"large \") + \"balls\")))))) : ((roll(\"joy_scene.joyBallsDescript#0:6\", 3) == 1) ? ((roll(\"joy_scene.joyBallsDescript#0:7\", 5) == 0) ? ((\"\" + \"apple-sized \") + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:8\", 5) == 1) ? ((\"\" + \"apple-sized \") + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:9\", 5) == 2) ? ((\"\" + \"apple-sized \") + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:10\", 5) == 3) ? ((\"\" + \"apple-sized \") + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:11\", 5) == 4) ? ((\"\" + \"apple-sized \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : ((\"\" + \"apple-sized \") + \"balls\")))))) : ((roll(\"joy_scene.joyBallsDescript#0:12\", 5) == 0) ? (\"\" + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:13\", 5) == 1) ? (\"\" + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:14\", 5) == 2) ? (\"\" + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:15\", 5) == 3) ? (\"\" + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:16\", 5) == 4) ? (\"\" + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : (\"\" + \"balls\")))))))) : ((fn(\"joy_scene.joyBallSize\") == 2) ? ((roll(\"joy_scene.joyBallsDescript#0:17\", 3) == 0) ? ((roll(\"joy_scene.joyBallsDescript#0:18\", 5) == 0) ? ((\"\" + \"fairly large \") + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:19\", 5) == 1) ? ((\"\" + \"fairly large \") + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:20\", 5) == 2) ? ((\"\" + \"fairly large \") + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:21\", 5) == 3) ? ((\"\" + \"fairly large \") + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:22\", 5) == 4) ? ((\"\" + \"fairly large \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : ((\"\" + \"fairly large \") + \"balls\")))))) : ((roll(\"joy_scene.joyBallsDescript#0:23\", 3) == 1) ? ((roll(\"joy_scene.joyBallsDescript#0:24\", 5) == 0) ? ((\"\" + \"baseball-sized \") + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:25\", 5) == 1) ? ((\"\" + \"baseball-sized \") + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:26\", 5) == 2) ? ((\"\" + \"baseball-sized \") + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:27\", 5) == 3) ? ((\"\" + \"baseball-sized \") + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:28\", 5) == 4) ? ((\"\" + \"baseball-sized \") + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : ((\"\" + \"baseball-sized \") + \"balls\")))))) : ((roll(\"joy_scene.joyBallsDescript#0:29\", 5) == 0) ? (\"\" + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:30\", 5) == 1) ? (\"\" + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:31\", 5) == 2) ? (\"\" + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:32\", 5) == 3) ? (\"\" + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:33\", 5) == 4) ? (\"\" + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : (\"\" + \"balls\")))))))) : ((roll(\"joy_scene.joyBallsDescript#0:34\", 5) == 0) ? (\"\" + \"balls\") : ((roll(\"joy_scene.joyBallsDescript#0:35\", 5) == 1) ? (\"\" + \"testicles\") : ((roll(\"joy_scene.joyBallsDescript#0:36\", 5) == 2) ? (\"\" + \"gonads\") : ((roll(\"joy_scene.joyBallsDescript#0:37\", 5) == 3) ? (\"\" + \"nuts\") : ((roll(\"joy_scene.joyBallsDescript#0:38\", 5) == 4) ? (\"\" + (flag.SILLY_MODE_ENABLE_FLAG ? \"funorbs\" : \"balls\")) : (\"\" + \"balls\"))))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:92"
+ },
+ "joy_scene.genderRand": {
+  "params": [],
+  "defaults": [],
+  "expr": "((roll(\"joy_scene.genderRand#0:0\", 10) < 4) ? 1 : ((roll(\"joy_scene.genderRand#0:0\", 10) < 8) ? 2 : 3))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/JoyScene.as:1933"
+ },
+ "kid_a_scene.sexPossible": {
+  "params": [],
+  "defaults": [],
+  "expr": "((cockThatFits(60) >= 0) || hasVagina())",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/KidAScene.as:583"
+ },
+ "kiha_follower.canKihaGetPregnant": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((time.days % 15) == 0) && (flag.KIHA_PREGNANCY_POTENTIAL > 0)) && (flag.KIHA_CHILD_MATURITY_COUNTER <= 0)) && !((flag.npcpreg.kiha_follower.type != 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/KihaFollower.as:186"
+ },
+ "latex_girl.gooTitSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.GOO_FLUID_AMOUNT / 2) >= flag.GOO_PREFERRED_TIT_SIZE) && (flag.GOO_PREFERRED_TIT_SIZE > 0)) ? flag.GOO_PREFERRED_TIT_SIZE : (flag.GOO_FLUID_AMOUNT / 2))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/LatexGirl.as:116"
+ },
+ "latex_girl.gooTits": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"BreastStore.breastDescript(gooTitSize())\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/LatexGirl.as:103"
+ },
+ "latex_girl.gooCock": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"Appearance.cockDescription(CockTypesEnum.ParseConstantByInde\")",
+  "todo": 2,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/LatexGirl.as:107"
+ },
+ "latex_girl.gooTitClass": {
+  "params": [
+   "arg"
+  ],
+  "defaults": [
+   null
+  ],
+  "expr": "((arg.arg >= 35) ? 7 : ((arg.arg >= 24) ? 6 : ((arg.arg >= 15) ? 5 : ((arg.arg > 4) ? 4 : ((arg.arg > 3) ? 3 : ((arg.arg > 2) ? 2 : 1))))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/LatexGirl.as:751"
+ },
+ "lily_follower.chanceToFail": {
+  "params": [],
+  "defaults": [],
+  "expr": "((10 + min((cumQ() / 25), 40)) + min((todo(\"player.virilityQ()\") * 100), 50))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/LilyFollower.as:796"
+ },
+ "marble_scene.marbleCuntCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MARBLE_BOVA_LEVEL >= 1) ? ((flag.MARBLE_BOVA_LEVEL >= 2) ? ((flag.MARBLE_KIDS > 0) ? (((36 + 10) + 20) + 14) : ((36 + 10) + 20)) : ((flag.MARBLE_KIDS > 0) ? ((36 + 10) + 14) : (36 + 10))) : ((flag.MARBLE_BOVA_LEVEL >= 2) ? ((flag.MARBLE_KIDS > 0) ? ((36 + 20) + 14) : (36 + 20)) : ((flag.MARBLE_KIDS > 0) ? (36 + 14) : 36)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:3542"
+ },
+ "marble_scene.marbleBreastSize": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MARBLE_PURIFIED > 0) ? ((flag.MARBLE_BREAST_SIZE == 0) ? \"DD cup\" : ((flag.MARBLE_BREAST_SIZE == 1) ? \"G cup\" : ((flag.MARBLE_BREAST_SIZE == 2) ? \"HH cup\" : \"J cup\"))) : ((statusv(\"Marble\", 4) > 30) ? \"HH cup\" : \"G cup\"))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:397"
+ },
+ "marble_scene.pcPregWithMarblesKids": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((player.pregnancyType == \"PREGNANCY_MARBLE\") && (player.pregnancyIncubation <= 280)) || ((player.pregnancy2Type == \"PREGNANCY_MARBLE\") && (player.pregnancy2Incubation <= 280)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:3057"
+ },
+ "marble_scene.marblePregWithPCKids": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.npcpreg.marble_scene.type == \"PREGNANCY_PLAYER\") && (flag.npcpreg.marble_scene.incubation <= 280))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:3062"
+ },
+ "marble_scene.marbleNip": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.MARBLE_BOVA_LEVEL > 0) ? \"quad-nipple\" : \"nipple\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MarbleScene.as:3588"
+ },
+ "midoka_scene.championRef": {
+  "params": [],
+  "defaults": [],
+  "expr": "(isMale() ? \"Daddy\" : \"Mommy\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/MidokaScene.as:71"
+ },
+ "nadia_follower.object": {
+  "params": [],
+  "defaults": [],
+  "expr": "((roll(\"nadia_follower.object#0:0\", 3) == 0) ? (\"\" + \"rock\") : ((roll(\"nadia_follower.object#0:0\", 3) == 1) ? (\"\" + \"tree stump\") : (\"\" + \"fallen tree\")))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NadiaFollower.as:307"
+ },
+ "nadia_follower.virginity": {
+  "params": [],
+  "defaults": [],
+  "expr": "!((flag.NADIA_FOLLOWER == 3))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NadiaFollower.as:316"
+ },
+ "rathazul.dyes": {
+  "params": [],
+  "defaults": [],
+  "expr": "(player.gems >= 50)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Rathazul.as:171"
+ },
+ "rathazul.philters": {
+  "params": [],
+  "defaults": [],
+  "expr": "(player.gems >= 100)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Rathazul.as:165"
+ },
+ "rathazul.reductos": {
+  "params": [],
+  "defaults": [],
+  "expr": "((status.CampRathazul && (statusv(\"MetRathazul\", 2) >= 4)) && (((flag.AMILY_MET_RATHAZUL >= 2) && (player.gems >= 50)) || (player.gems >= 100)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Rathazul.as:168"
+ },
+ "sheila_scene.sheilaCup": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"Appearance.BREAST_CUP_NAMES(flags(kFLAGS.SHEILA_CORRUPTION) \")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SheilaScene.as:132"
+ },
+ "forest.timesExploredInner": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"SceneLib.exploration.counters.forestInner\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest.as:73"
+ },
+ "forest.timesExploredOuter": {
+  "params": [],
+  "defaults": [],
+  "expr": "todo(\"SceneLib.exploration.counters.forestOuter\")",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Areas/Forest.as:55"
+ },
+ "boat.isDiscovered": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"SceneLib.exploration.counters.boat\") > 0)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat.as:29"
+ },
+ "sidonie_follower.anyHermInCamp": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((flag.IZMA_FOLLOWER_STATUS == 1) && (flag.IZMA_NO_COCK != 0)) || ((fn(\"arian_scene.arianFollower\") && (flag.ARIAN_VAGINA > 0)) && (flag.ARIAN_COCK_SIZE > 0))) || (fn(\"ember_scene.followerEmber\") && (flag.EMBER_GENDER == 3)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SidonieFollower.as:18"
+ },
+ "sidonie_follower.anyMalesInCamp": {
+  "params": [],
+  "defaults": [],
+  "expr": "((((((status.PureCampJojo && (flag.JOJO_BIMBO_STATE != 3)) || status.CampRathazul) || ((fn(\"arian_scene.arianFollower\") && (flag.ARIAN_VAGINA < 1)) && (flag.ARIAN_COCK_SIZE > 0))) || (flag.IZMA_BROFIED == 1)) || ((flag.KONSTANTIN_FOLLOWER >= 2) && !(status.KonstantinOff))) || (fn(\"ember_scene.followerEmber\") && (flag.EMBER_GENDER == 1)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SidonieFollower.as:22"
+ },
+ "sidonie_follower.object": {
+  "params": [],
+  "defaults": [],
+  "expr": "((roll(\"sidonie_follower.object#0:0\", 4) == 0) ? (\"\" + \"white-striped bark\") : ((roll(\"sidonie_follower.object#0:0\", 4) == 1) ? (\"\" + \"a walnut-like appearance\") : ((roll(\"sidonie_follower.object#0:0\", 4) == 2) ? (\"\" + \"a lemon-smelling bark\") : (\"\" + \"mahogany color on them\"))))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SidonieFollower.as:278"
+ },
+ "siegweird_follower.soupMaxLevel": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((((((((statusv(\"SiegweirdSoup1\", 1) > 0) && (statusv(\"SiegweirdSoup2\", 1) > 0)) && (statusv(\"SiegweirdSoup3\", 1) > 0)) && (statusv(\"SiegweirdSoup4\", 1) > 0)) && (statusv(\"SiegweirdSoup5\", 1) > 0)) && (statusv(\"SiegweirdSoup1\", 2) > 0)) && (statusv(\"SiegweirdSoup2\", 2) > 0)) && (statusv(\"SiegweirdSoup3\", 2) > 0)) && (statusv(\"SiegweirdSoup4\", 2) > 0)) && (statusv(\"SiegweirdSoup5\", 2) > 0)) && (statusv(\"SiegweirdSoup1\", 3) > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SiegweirdFollower.as:202"
+ },
+ "sophie_bimbo.sophieIsInSeason": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.SOPHIE_HEAT_COUNTER > 551) && !((flag.npcpreg.sophie_bimbo.type != 0)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieBimbo.as:38"
+ },
+ "sophie_bimbo.sophieCapacity": {
+  "params": [],
+  "defaults": [],
+  "expr": "179",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieBimbo.as:50"
+ },
+ "sophie_bimbo.cockFits": {
+  "params": [],
+  "defaults": [],
+  "expr": "(cockThatFits(fn(\"sophie_bimbo.sophieCapacity\")) >= 0)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieBimbo.as:53"
+ },
+ "sophie_scene.sophieAtCamp": {
+  "params": [],
+  "defaults": [],
+  "expr": "((!(flag.SOPHIE_DISABLED) && (flag.SOPHIE_BIMBO_ACCEPTED || flag.SOPHIE_RECRUITED_PURE)) && !(flag.FOLLOWER_AT_FARM_SOPHIE))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/SophieScene.as:149"
+ },
+ "tifa_follower.pcGotTentaclesForFun": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((player.lowerBody == todo(\"LowerBody.FLOWER_LILIRAUNE\")) || (todo(\"player.tentacleCocks()\") > 0)) || (todo(\"player.stamenCocks()\") > 0))",
+  "todo": 3,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/TifaFollower.as:273"
+ },
+ "tyrantia_follower.isLover": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"TyrantiaFollowerStage\") >= 4)",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/TyrantiaFollower.as:84"
+ },
+ "tyrantia_follower.chanceToFail": {
+  "params": [],
+  "defaults": [],
+  "expr": "((10 + min((cumQ() / 25), 40)) + min((todo(\"player.virilityQ()\") * 100), 50))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/TyrantiaFollower.as:1229"
+ },
+ "katherine_employment.canTalkToUrta": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((!(fn(\"urta.urtaDrunk\")) && (flag.KATHERINE_UNLOCKED == 1)) && (flag.KATHERINE_TRAINING > 1)) && (todo(\"flags(kFLAGS.KATHERINE_TRAINING) & KBIT_TRAINING_TALK_URTA\") == 0))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/TelAdre/KatherineEmployment.as:141"
+ },
+ "npc_aware_content.RaphaelLikes": {
+  "params": [],
+  "defaults": [],
+  "expr": "fn(\"raphael.RaphaelLikes\")",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/NPCAwareContent.as:244"
+ },
+ "urta.urtaOpenAboutEdryn": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.URTA_TALKED_ABOUT_SCYLLA || flag.URTA_KNOWS_PC_HAS_MARBLE_FOLLOWER) || flag.URTA_OPEN_ABOUT_EDRYN)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/Urta.as:186"
+ },
+ "urta_heat_rut.urtaQuestDone": {
+  "params": [],
+  "defaults": [],
+  "expr": "(flag.URTA_QUEST_STATUS == 1)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/UrtaHeatRut.as:7"
+ },
+ "urta_pregs.urtaKidsText": {
+  "params": [
+   "male",
+   "female",
+   "plural"
+  ],
+  "defaults": [
+   "\"\"",
+   "\"\"",
+   "\"\""
+  ],
+  "expr": "((fn(\"urta_pregs.urtaKids\") == 1) ? ((flag.URTA_FIRSTBORN_GENDER == 1) ? arg.male : arg.female) : arg.plural)",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/UrtaPregs.as:1888"
+ },
+ "zenji_scenes.ZenjiMarriagePreCheck": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((keyItem(\"Jabala's Charm\") > 0) && (todo(\"TrollVillage.ZenjiVillageStage\") > 0)) && (todo(\"ZenjiSleepCount\") >= 5)) && (todo(\"ZenjiTalkCount\") >= 15)) && (todo(\"ZenjiLoverDays\") >= 20))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/NPCs/ZenjiScenes.as:2867"
+ },
+ "marae_scene.enoughPerks": {
+  "params": [],
+  "defaults": [],
+  "expr": "((gender() == 1) ? (perk.MaraesGiftStud && perk.MaraesGiftProfractory) : ((gender() == 2) ? (perk.MaraesGiftFertility && perk.MaraesGiftButtslut) : ((gender() == 3) ? (((perk.MaraesGiftStud && perk.MaraesGiftProfractory) && perk.MaraesGiftFertility) && perk.MaraesGiftButtslut) : true)))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Boat/MaraeScene.as:72"
+ },
+ "holidays.checkDays": {
+  "params": [],
+  "defaults": [],
+  "expr": "(todo(\"CoC.instance.model.time.useRealDate()\") || (flag.DAYS_PER_YEAR == 365))",
+  "todo": 1,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Holidays.as:26"
+ },
+ "holidays.isChristmas": {
+  "params": [],
+  "defaults": [],
+  "expr": "((flag.ITS_EVERY_DAY || ((todo(\"date.month\") == 11) && (todo(\"date.date\") >= 25))) || ((todo(\"date.month\") == 0) && (!(fn(\"holidays.checkDays\")) || (todo(\"date.date\") <= 7))))",
+  "todo": 4,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Holidays.as:41"
+ },
+ "farm_corruption.collectionAvailable": {
+  "params": [],
+  "defaults": [],
+  "expr": "(((((flag.FARM_CORRUPTION_DAYS_SINCE_LAST_PAYOUT >= 7) || (flag.FARM_SUCCUMILK_STORED > 0)) || (flag.FARM_INCUDRAFT_STORED > 0)) || (flag.FARM_EGG_STORED > 0)) || (flag.FARM_CONTRACEPTIVE_STORED > 0))",
+  "todo": 0,
+  "source": "CoCX-0.8.62:classes/classes/Scenes/Places/Farm/FarmCorruption.as:863"
+ }
+}
