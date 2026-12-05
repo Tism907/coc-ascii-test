@@ -200,12 +200,41 @@ describe("CoCX imp flow", () => {
     expect(state.stats.lust).toBe(0);
   });
 
-  it("losing opens impRapesYou and returns to camp", () => {
+  it("HP loss opens impRapesYou stub and returns to camp", () => {
     const { state, rng } = fightImp(4, false);
     expect(state.scene?.id).toBe("imp_rapes_you");
     expect(state.scene!.text).toContain("You fall, defeated by the imp!");
     chooseScene(state, rng, state.scene!.choices.length - 1);
     expect(state.scene).toBeNull();
+  });
+
+  it("lust loss opens impRapesYou with body-gated rape choices", () => {
+    const g = createGame({ seed: 7, openingLog: false });
+    const { state, rng, clock } = g;
+    const imp = state.imps.find((i) => i.kind !== "feral")!;
+    imp.pos = { x: state.player.x + 1, y: state.player.y };
+    expect(startBattle(state, imp)).toBe(true);
+    for (let i = 0; i < 60 && state.battle; i++) {
+      state.grapple = null;
+      state.stats.lust = state.stats.lustMax;
+      state.stats.hp = state.stats.hpMax;
+      state.battle.enemyHp = state.battle.enemyHpMax;
+      battleAction(state, rng, "tease", clock.now());
+    }
+    expect(state.scene?.id).toBe("imp_rapes_you");
+    expect(state.stats.lust).toBeGreaterThanOrEqual(state.stats.lustMax);
+    const labels = state.scene!.choices.map((c) => c.label);
+    expect(labels).toContain("Anal");
+    expect(labels).toContain("SuckHim"); // default body has a cock
+    expect(state.scene!.text).not.toContain("You fall, defeated by the imp!");
+
+    const anal = labels.indexOf("Anal");
+    chooseScene(state, rng, anal);
+    expect(state.scene?.id).toBe("imp_rapes_you__ass_fuck");
+    expect(state.scene!.text.toLowerCase()).toContain("ass");
+    chooseScene(state, rng, state.scene!.choices.length - 1);
+    expect(state.scene).toBeNull();
+    expect(state.stats.lust).toBe(0);
   });
 });
 
