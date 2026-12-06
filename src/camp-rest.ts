@@ -50,7 +50,7 @@ export function advanceMinutes(state: GameState, minutes: number): void {
 }
 
 export function canCampRest(state: GameState): boolean {
-  if (state.battle || state.scene || state.grapple || state.pendingBeat != null) return false;
+  if (state.battle || state.scene || state.lossSim || state.grapple || state.pendingBeat != null) return false;
   return isAtCamp(state);
 }
 

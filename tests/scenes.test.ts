@@ -200,10 +200,19 @@ describe("CoCX imp flow", () => {
     expect(state.stats.lust).toBe(0);
   });
 
-  it("HP or lust loss opens impRapesYou with body-gated rape choices", () => {
-    const { state, rng } = fightImp(4, false);
-    expect(state.scene?.id).toBe("imp_rapes_you");
+  it("HP or lust loss opens the imp position sim, not the ripped paragraph", () => {
+    const { state } = fightImp(4, false);
+    expect(state.scene).toBeNull();
+    expect(state.lossSim?.position).toBe("prone");
+    expect(state.lossSim?.driver).toBe("imp");
     expect(state.stats.lust).toBeGreaterThanOrEqual(state.stats.lustMax);
+  });
+
+  it("imp_rapes_you still plays when opened directly", () => {
+    const { state, rng } = createGame({ seed: 4, openingLog: false });
+    state.stats.lust = state.stats.lustMax;
+    expect(openScene(state, rng, "imp_rapes_you")).toBe(true);
+    expect(state.scene?.id).toBe("imp_rapes_you");
     const labels = state.scene!.choices.map((c) => c.label);
     expect(labels).toContain("Anal");
     expect(labels).toContain("SuckHim");

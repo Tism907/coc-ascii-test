@@ -2,6 +2,7 @@ import type { TileId } from "./palette";
 import type { VariantId } from "./log-lines";
 import type { PlayerBody } from "./scenes/body";
 import type { SceneView } from "./scenes/runner";
+import type { LossSimState } from "./loss-sim";
 
 export type Vec = { x: number; y: number };
 
@@ -148,6 +149,8 @@ export interface GameState {
   body: PlayerBody;
   /** Open ripped scene, or null. Blocks map and battle input while open. */
   scene: SceneView | null;
+  /** Imp-loss position sim, or null. Blocks the map the same way a scene does. */
+  lossSim: LossSimState | null;
 }
 
 export type TurnResult = {

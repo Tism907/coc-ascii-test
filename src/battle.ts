@@ -4,8 +4,8 @@
  * action menu, the bottom event log is the turn log, and the center area
  * shows the combatants. Win, loss and flee return to the overworld.
  *
- * Losses open the ripped CoCX outcome scene (imp_rapes_you / imp_rapes_you2
- * for FeralImps). Contact starts combat: walking into any foe, or a foe
+ * A normal imp loss opens the position sim. Feral losses and every victory
+ * still open the ripped CoCX outcome scene. Contact starts combat: walking into any foe, or a foe
  * wandering into you. Feral imps use the shared CoCX FeralImps rip stats —
  * no ASCII-only strafe grapple.
  */
@@ -42,6 +42,7 @@ import {
 } from "./placeholders";
 import type { Rng } from "./rng";
 import { play as playSound } from "./sounds";
+import { openImpLossSim } from "./loss-sim";
 import { openScene } from "./scenes/runner";
 import { snapshotMonster } from "./scenes/cocx";
 import { itemInfo, monsterRuntime, outcomeSceneId } from "./scenes/cocx_data";
@@ -76,7 +77,7 @@ export function inBattle(state: GameState): boolean {
 }
 
 export function canStartBattle(state: GameState): boolean {
-  return !state.battle && !isGrappled(state) && !isEventPending(state);
+  return !state.battle && !state.lossSim && !isGrappled(state) && !isEventPending(state);
 }
 
 /** The foe the player is walking into, if combat can start (any kind, not stunned). */
@@ -329,8 +330,8 @@ function leave(state: GameState, rng: Rng, enemy: ImpActor, stunTurns: number): 
 }
 
 /**
- * Open the CoCX loss scene with lust at max so body-gated outcome menus fire.
- * (Prefer playable menus over CoCX's HP "You fall, defeated" stub.)
+ * A normal imp loss opens the position sim. Feral losses open the ripped
+ * scene, with lust at max so body-gated outcome menus fire.
  */
 function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust"): void {
   const b = state.battle;
@@ -343,12 +344,14 @@ function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust"): void
   playSound("battle_lose");
   logB(state, "=== BATTLE LOST ===", "system");
   snapshotMonster(state, b.enemyKind, b.enemyHp, b.enemyLust);
-  const lossScene = outcomeSceneId(b.enemyKind, false);
+  const impLoss = !isFeralKind(b.enemyKind) && (b.enemyKind === "imp" || b.enemyKind === "Imp");
   state.battle = null;
   if (enemy) leave(state, rng, enemy, PH_BATTLE_FLEE_STUN_TURNS);
-  openScene(state, rng, lossScene);
-  // sexReward zeros lust; if the scene closed immediately, clamp for overworld.
-  if (!state.scene) s.lust = Math.min(s.lust, PH_BATTLE_LOSS_LUST_CAP);
+  if (impLoss) openImpLossSim(state);
+  else openScene(state, rng, outcomeSceneId(b.enemyKind, false));
+  // sexReward zeros lust; if nothing opened, clamp for the overworld.
+  // The imp sim keeps the raised lust until the player ends it.
+  if (!state.scene && !state.lossSim) s.lust = Math.min(s.lust, PH_BATTLE_LOSS_LUST_CAP);
 }
 
 // The regular imp walking into the player starts a battle (replaces the old bump scene).

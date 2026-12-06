@@ -22,6 +22,7 @@ import {
 import { PC_KIND_ID, appearanceVersion, getAppearance, usableBattleImage, usableSprite, type AppearanceEntry } from "./appearance";
 import { SPRITE_1X, SPRITE_2X, integerScaleForPanel } from "./sprite-pipeline";
 import { BATTLE_ACTIONS, type BattleAction } from "./battle";
+import { lossChoices, lossFeedText, lossSimOpen } from "./loss-sim";
 import { getVolume, isMuted, setVolume, toggleMuted } from "./sounds";
 import type { GameState, LogKind } from "./types";
 import type { SceneView } from "./scenes/runner";
@@ -479,6 +480,41 @@ export function setSceneChoiceHandler(fn: (index: number) => void): void {
   sceneChoiceHandler = fn;
 }
 
+let lossChoiceHandler: ((index: number) => void) | null = null;
+let lossClickBound = false;
+
+/** main.ts registers how a clicked imp-loss choice is applied. */
+export function setLossChoiceHandler(fn: (index: number) => void): void {
+  lossChoiceHandler = fn;
+}
+
+function renderLossSimView(el: HTMLElement, state: GameState): void {
+  const sim = state.lossSim;
+  if (!sim) return;
+  if (!lossClickBound) {
+    lossClickBound = true;
+    el.addEventListener("click", (ev) => {
+      const btn = (ev.target as HTMLElement).closest<HTMLElement>("[data-loss-choice]");
+      if (btn && lossChoiceHandler) lossChoiceHandler(Number(btn.dataset.lossChoice));
+    });
+  }
+  const paras = lossFeedText(sim)
+    .split(/\n{2,}/)
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join("");
+  const choices = lossChoices(sim)
+    .map((c, i) => `<button type="button" class="action-btn scene-choice" data-loss-choice="${i}">${i + 1} ${escapeHtml(c.label)}</button>`)
+    .join("");
+  const html = `
+    <div class="scene-text">${paras}</div>
+    <div class="scene-choices">${choices}</div>
+    <div class="scene-meta">imp loss · ${escapeHtml(sim.position)} · beat ${sim.turn} · commitment ${sim.commitment}</div>`;
+  if (el.dataset.lastHtml !== html) {
+    el.dataset.lastHtml = html;
+    el.innerHTML = html;
+  }
+}
+
 function renderSceneView(el: HTMLElement, scene: SceneView): void {
   if (!sceneClickBound) {
     sceneClickBound = true;
@@ -605,11 +641,11 @@ export function render(
   const battle = state.battle;
   setText(
     handles.root.querySelector("[data-center-title]"),
-    state.scene ? "Camp — Scene" : battle ? "Camp — Battle" : "Camp — Exploration",
+    lossSimOpen(state) ? "Camp — Loss" : state.scene ? "Camp — Scene" : battle ? "Camp — Battle" : "Camp — Exploration",
   );
   const sub = handles.root.querySelector("[data-center-sub]");
   if (sub) {
-    const idle = state.scene
+    const idle = state.scene || lossSimOpen(state)
       ? "Number keys or click to choose."
       : battle
       ? "Actions panel or keys 1 Attack, 2 Tease, 3 Item, 4 Flee."
@@ -621,10 +657,13 @@ export function render(
   const battleView = handles.root.querySelector<HTMLElement>("[data-battle-view]");
   const sceneView = handles.root.querySelector<HTMLElement>("[data-scene-view]");
   const scene = state.scene;
-  if (mapWrap) mapWrap.hidden = battle != null || scene != null;
-  if (battleView) battleView.hidden = battle == null || scene != null;
-  if (sceneView) sceneView.hidden = scene == null;
-  if (scene && sceneView) {
+  const loss = lossSimOpen(state);
+  if (mapWrap) mapWrap.hidden = battle != null || scene != null || loss;
+  if (battleView) battleView.hidden = battle == null || scene != null || loss;
+  if (sceneView) sceneView.hidden = scene == null && !loss;
+  if (loss && sceneView) {
+    renderLossSimView(sceneView, state);
+  } else if (scene && sceneView) {
     renderSceneView(sceneView, scene);
   } else if (battle && battleView) {
     renderBattleView(battleView, state, nowMs);
@@ -681,7 +720,7 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   if (!body) return;
   const inB = state.battle != null;
   const grappled = isGrappled(state);
-  const inScene = state.scene != null;
+  const inScene = state.scene != null || lossSimOpen(state);
   if (inB || inScene || grappled) {
     leavePickerOpen = false;
     restPickerOpen = false;
@@ -694,7 +733,9 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   const canSearch = !inB && !inScene && !grappled && currentMapId(state) !== "strip";
   const canRecall =
     !inB && !inScene && !grappled && currentMapId(state) === "overworld" && !isAtCamp(state);
-  const mode = inB
+  const mode = lossSimOpen(state)
+    ? "loss"
+    : inB
     ? grappled
       ? "battle-grapple"
       : "battle"
@@ -715,6 +756,10 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   wasInBattle = inB;
   if (mode === lastActionsKey) return;
   lastActionsKey = mode;
+  if (lossSimOpen(state)) {
+    body.innerHTML = `<p class="slot-empty">Choose in the scene.</p>`;
+    return;
+  }
   if (!inB) {
     body.innerHTML = leavePickerOpen
       ? leavePickerMarkup(state)

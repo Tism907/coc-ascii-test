@@ -200,6 +200,7 @@ export function createGame(opts: CreateGameOptions = {}): {
     flags: {},
     body: defaultBody(),
     scene: null,
+    lossSim: null,
   } as GameState;
 
   wireImpAlias(state);
@@ -360,7 +361,7 @@ export function tryMove(
     return { ...idleTurn(), grappled: true };
   }
   // Battle subscene: WASD does not move you. Use the battle actions (1-4).
-  if (state.battle) return idleTurn();
+  if (state.battle || state.lossSim) return idleTurn();
 
   const d = DIR_DELTA[dir];
   const nx = state.player.x + d.x;
@@ -418,7 +419,7 @@ function advanceClock(state: GameState, minutes: number): void {
  * travelTo destination, step sound. Used by WASD into an exit cell and Actions → Leave.
  */
 export function takeMapExit(state: GameState, exit: MapExit): boolean {
-  if (state.battle || isEventPending(state) || isGrappled(state) || state.scene) return false;
+  if (state.battle || isEventPending(state) || isGrappled(state) || state.scene || state.lossSim) return false;
   advanceClock(state, PH_EXIT_TRAVEL_MINUTES);
   if (state.bumpCooldown > 0) state.bumpCooldown -= 1;
   if (!travelTo(state, exit.to)) return false;
@@ -459,7 +460,7 @@ export function beginMapEncounter(state: GameState, rng: Rng, enc: MapEncounter)
  * Returns true if a fight or encounter scene began.
  */
 function maybeExploreEncounter(state: GameState, rng: Rng, force = false): boolean {
-  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene) return false;
+  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) return false;
   const chance = encounterChanceAt(state);
   if (chance <= 0) return false;
   if (!force && rng.int(100) >= chance) return false;
@@ -470,7 +471,7 @@ function maybeExploreEncounter(state: GameState, rng: Rng, force = false): boole
 
 /** Actions → Search: force one encounter roll (camp uses ImpGang pool; strip refuses). */
 export function searchHere(state: GameState, rng: Rng): boolean {
-  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene) return false;
+  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) return false;
   const chance = encounterChanceAt(state);
   const campOk = isAtCamp(state) && campSearchPool().length > 0;
   if (chance <= 0 && !campOk) {
@@ -495,7 +496,7 @@ export function searchHere(state: GameState, rng: Rng): boolean {
  * Call from the UI after a successful sleep.
  */
 export function maybeCampSleepInvasion(state: GameState, rng: Rng): boolean {
-  if (!isAtCamp(state) || state.battle || isGrappled(state) || isEventPending(state) || state.scene) {
+  if (!isAtCamp(state) || state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) {
     return false;
   }
   if (rng.int(100) >= PH_CAMP_IMP_GANG_SLEEP_PCT) return false;
@@ -540,7 +541,7 @@ export function startEncounterBattle(state: GameState, monster: string, quiet = 
 
 /** Recall to camp hearth on the overworld (+15 min). */
 export function doRecallToCamp(state: GameState): boolean {
-  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene) return false;
+  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) return false;
   advanceClock(state, 15);
   return recallToCamp(state, 15);
 }

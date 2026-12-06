@@ -59,6 +59,7 @@ import {
   type BattleAction,
 } from "./battle";
 import { chooseScene, openScene } from "./scenes/runner";
+import { applyLossChoice, lossSimOpen } from "./loss-sim";
 import { locationArtKey } from "./world";
 import { library } from "./scenes/library";
 import {
@@ -71,6 +72,7 @@ import {
   setLeavePickerOpen,
   setRestPickerOpen,
   setSceneChoiceHandler,
+  setLossChoiceHandler,
   setWaitPickerOpen,
   type CampAction,
 } from "./render";
@@ -149,7 +151,7 @@ function handleBattle(action: BattleAction): void {
 setBattleActionHandler(handleBattle);
 
 function handleInventoryUse(itemKey: string): void {
-  if (state.battle || isGrappled(state)) return;
+  if (state.battle || state.lossSim || isGrappled(state)) return;
   const flag = `item.${itemKey}`;
   const n = Number(state.flags[flag] || 0);
   if (n <= 0) return;
@@ -170,7 +172,7 @@ function focusActionsTab(): void {
 }
 
 function handleCampAction(action: CampAction): void {
-  if (chargenDraft || state.battle || state.scene || isGrappled(state)) return;
+  if (chargenDraft || state.battle || state.scene || state.lossSim || isGrappled(state)) return;
   if (action === "leave") {
     setLeavePickerOpen(true);
     focusActionsTab();
@@ -273,6 +275,12 @@ function pickSceneChoice(index: number): void {
   paint();
 }
 setSceneChoiceHandler(pickSceneChoice);
+
+function pickLossChoice(index: number): void {
+  applyLossChoice(state, index);
+  paint();
+}
+setLossChoiceHandler(pickLossChoice);
 
 function fightAdjacent(): void {
   if (!canStartBattle(state)) return;
@@ -636,6 +644,17 @@ window.addEventListener("keydown", (ev) => {
   if (ev.key === "r" || ev.key === "R") {
     ev.preventDefault();
     void reloadLook();
+    return;
+  }
+
+  if (lossSimOpen(state)) {
+    const n = Number(ev.key);
+    if (Number.isInteger(n) && n >= 1 && n <= 9) {
+      ev.preventDefault();
+      pickLossChoice(n - 1);
+    } else if (keyToDir(ev.key)) {
+      ev.preventDefault();
+    }
     return;
   }
 
