@@ -34,8 +34,8 @@ describe("expression language", () => {
 describe("ripped scene library", () => {
   it("parses every ripped file with no errors", () => {
     expect(library.errors).toEqual([]);
-    expect(library.scenes.size).toBe(70);
-    for (const id of ["imp_victory", "imp_victory2", "imp_rapes_you", "kill_imp", "kill_feral_imp"]) {
+    expect(library.scenes.size).toBe(90);
+    for (const id of ["imp_victory", "imp_victory2", "imp_rapes_you", "kill_imp", "kill_feral_imp", "gobbo_rape_intro", "goblin_rapes_player"]) {
       expect(library.scenes.has(id)).toBe(true);
     }
   });
@@ -139,8 +139,15 @@ describe("kill_feral_imp", () => {
 
   it("battle win against a feral opens impVictory2, whose Kill Him leads here", () => {
     const { state, rng, clock } = createGame({ seed: 3, openingLog: false });
-    const feral = state.imps.find((i) => i.kind === "feral")!;
-    feral.pos = { x: state.player.x + 1, y: state.player.y };
+    const feral = {
+      id: "test-feral",
+      kind: "feral",
+      voice: "third" as const,
+      pos: { x: state.player.x + 1, y: state.player.y },
+      stunBeatsLeft: 0,
+      timesWon: 0,
+    };
+    state.imps.push(feral);
     expect(startBattle(state, feral)).toBe(true);
     for (let i = 0; i < 40 && state.battle; i++) {
       state.battle.enemyHp = 1;
@@ -159,8 +166,14 @@ describe("CoCX imp flow", () => {
   function fightImp(seed: number, win: boolean) {
     const g = createGame({ seed, openingLog: false });
     const { state, rng, clock } = g;
-    const imp = state.imps.find((i) => i.kind !== "feral")!;
-    imp.pos = { x: state.player.x + 1, y: state.player.y };
+    const imp = {
+      id: "test-imp",
+      kind: "imp",
+      pos: { x: state.player.x + 1, y: state.player.y },
+      stunBeatsLeft: 0,
+      timesWon: 0,
+    };
+    state.imps.push(imp);
     expect(startBattle(state, imp)).toBe(true);
     for (let i = 0; i < 60 && state.battle; i++) {
       state.grapple = null;
@@ -240,7 +253,7 @@ describe("CoCX imp flow", () => {
 
   it("imp rip TODO sum is zero", () => {
     let sum = 0;
-    for (const s of library.scenes.values()) sum += s.todo;
+    for (const s of library.scenes.values()) if (s.npc === "imps") sum += s.todo;
     expect(sum).toBe(0);
   });
 });

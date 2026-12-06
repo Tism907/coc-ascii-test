@@ -45,6 +45,9 @@ import { play as playSound } from "./sounds";
 import { openImpLossSim } from "./loss-sim";
 import { openScene } from "./scenes/runner";
 import { snapshotMonster } from "./scenes/cocx";
+import { grantItem, rollFind } from "./finds";
+import { noteBattle } from "./journal";
+import { applyItemStep } from "./scenes/cocx";
 import { itemInfo, monsterRuntime, outcomeSceneId } from "./scenes/cocx_data";
 import type { BattleState, Dir, GameState, ImpActor, LogKind } from "./types";
 import { CARDINALS, DIR_DELTA } from "./types";
@@ -164,7 +167,8 @@ export function battleAction(
     const k = `item.${usable.key}`;
     state.flags[k] = Math.max(0, Number(state.flags[k] || 0) - 1);
     state.flags["item.last"] = usable.key;
-    logB(state, `${t} You: Item -> used ${usable.name}.`, "system");
+    const stepped = applyItemStep(state, usable.key);
+    logB(state, `${t} You: Item -> used ${usable.name}. ${stepped}`, "system");
     // No combat effect yet for most TFs; still spends the turn.
   }
 
@@ -218,6 +222,13 @@ export function battleAction(
     logB(state, `${t} Result: [PLACEHOLDER] ${foe} is too worked up to keep fighting and scurries off.`, "system");
     endBattleWin(state, rng);
     return { acted: true, ended: "win" };
+  }
+  // The turn she entered is exempt, so a fight that starts at max fatigue is not a loss before she acts.
+  // A later turn that ends with fatigue at max is a defeat, after the attack has already landed.
+  if (b.turn > 1 && s.fatigue >= s.fatigueMax) {
+    logB(state, `${t} Result: You are too exhausted to keep fighting.`, "system");
+    endBattleLoss(state, rng, "fatigue");
+    return { acted: true, ended: "loss" };
   }
 
   // ---- enemy turn ----
@@ -298,6 +309,8 @@ function endBattleWin(state: GameState, rng: Rng): void {
   const gems = rng.intInclusive(m.gemsMin, m.gemsMax);
   state.stats.xp += xp;
   state.stats.gems += gems;
+  grantItem(state, rollFind(rng));
+  noteBattle(state, "win");
   logB(state, `=== BATTLE WON: +${xp} XP, +${gems} gems ===`, "loot");
   playSound("battle_win");
   snapshotMonster(state, b.enemyKind, b.enemyHp, b.enemyLust);
@@ -333,7 +346,7 @@ function leave(state: GameState, rng: Rng, enemy: ImpActor, stunTurns: number): 
  * A normal imp loss opens the position sim. Feral losses open the ripped
  * scene, with lust at max so body-gated outcome menus fire.
  */
-function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust"): void {
+function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust" | "fatigue"): void {
   const b = state.battle;
   if (!b) return;
   const enemy = state.imps.find((i) => i.id === b.enemyId);
@@ -341,6 +354,7 @@ function endBattleLoss(state: GameState, rng: Rng, _reason: "hp" | "lust"): void
   s.hp = Math.max(s.hp, Math.ceil(s.hpMax * PH_BATTLE_LOSS_HP_FRAC));
   // Outcome menus (imp_rapes_you, …) gate on lust >= maxOverLust().
   s.lust = Math.max(s.lust, s.lustMax);
+  noteBattle(state, "loss");
   playSound("battle_lose");
   logB(state, "=== BATTLE LOST ===", "system");
   snapshotMonster(state, b.enemyKind, b.enemyHp, b.enemyLust);

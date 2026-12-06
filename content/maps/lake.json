@@ -24,7 +24,7 @@
     "################################"
   ],
   "exits": [
-    { "dir": "west", "to": "camp", "x": 0, "y": 8, "requires": [] }
+    { "dir": "west", "to": "overworld", "x": 0, "y": 8, "requires": [] }
   ],
   "encounters": [
     { "id": "imp", "weight": 40, "monster": "imp", "minLevel": 0 },

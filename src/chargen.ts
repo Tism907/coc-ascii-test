@@ -47,12 +47,47 @@ export const CHARGEN_HISTORIES: { id: ChargenHistory; label: string; hint: strin
   { id: "Religious", label: "Religion", hint: "Meditate instead of masturbate at low cor (later)" },
 ];
 
-export type ChargenStep = "name" | "gender" | "endowment" | "history" | "done";
+export type ChargenBuild = "lithe" | "average" | "athletic" | "thick";
+export type ChargenTone = "soft" | "fit" | "ripped";
+
+export const CHARGEN_BUILDS: { id: ChargenBuild; label: string; thickness: number }[] = [
+  { id: "lithe", label: "Lithe", thickness: 20 },
+  { id: "average", label: "Average", thickness: 50 },
+  { id: "athletic", label: "Athletic", thickness: 40 },
+  { id: "thick", label: "Thick", thickness: 80 },
+];
+
+export const CHARGEN_TONES: { id: ChargenTone; label: string; tone: number }[] = [
+  { id: "soft", label: "Soft", tone: 20 },
+  { id: "fit", label: "Fit", tone: 50 },
+  { id: "ripped", label: "Ripped", tone: 80 },
+];
+
+export const CHARGEN_HAIR = ["brown", "black", "blonde", "red", "white"] as const;
+export const CHARGEN_SKIN = ["light", "fair", "olive", "dark", "ebony"] as const;
+export const CHARGEN_EYES = ["brown", "blue", "green", "amber", "gray"] as const;
+
+export type ChargenStep =
+  | "name"
+  | "gender"
+  | "build"
+  | "tone"
+  | "hair"
+  | "skin"
+  | "eyes"
+  | "endowment"
+  | "history"
+  | "done";
 
 export interface ChargenDraft {
   step: ChargenStep;
   name: string;
   gender: ChargenGender | null;
+  build?: ChargenBuild | null;
+  tone?: ChargenTone | null;
+  hair?: string | null;
+  skin?: string | null;
+  eyes?: string | null;
   endowment: ChargenEndowment | null;
   history: ChargenHistory | null;
 }
@@ -194,6 +229,16 @@ export function applyChargen(state: GameState, draft: ChargenDraft): void {
   applyHistory(state, history);
   state.stats.hpMax = maxHp(state.stats.tou);
   state.stats.hp = state.stats.hpMax;
+
+  const build = CHARGEN_BUILDS.find((b) => b.id === (draft.build ?? "average")) ?? CHARGEN_BUILDS[1]!;
+  const tone = CHARGEN_TONES.find((t) => t.id === (draft.tone ?? "fit")) ?? CHARGEN_TONES[1]!;
+  state.body.fields.coc_thickness = build.thickness;
+  state.body.fields.coc_tone = tone.tone;
+  state.body.fields.coc_hairColor = draft.hair ?? "brown";
+  state.body.fields.coc_skinTone = draft.skin ?? "light";
+  state.body.fields.coc_skinType = "plain";
+  state.body.fields.coc_eyeColor = draft.eyes ?? "brown";
+  state.body.fields.coc_eyeType = "human";
 
   state.log.push({
     text: `You are ${name}, a new champion (${gender}). History: ${history}.`,

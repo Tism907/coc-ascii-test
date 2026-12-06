@@ -30,6 +30,8 @@ describe("character descriptors", () => {
     expect(rows.Genitals).toContain('5.5" cock');
     expect(rows.Wearing).toBe("comfortable clothes");
     expect(rows.Wielding).toBe("fists");
+    expect(rows.Corruption).toBe(String(state.stats.cor));
+    expect(rows.Strength).toBe(String(state.stats.str));
     expect(rows.Tail).toBeUndefined();
     expect(state.body.fields.coc_hairColor).toBe("brown");
     expect(state.body.fields.coc_race).toBe("human");

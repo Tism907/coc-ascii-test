@@ -7,6 +7,7 @@ import forestJson from "../content/maps/forest_outer.json";
 import lakeJson from "../content/maps/lake.json";
 import desertJson from "../content/maps/desert_outer.json";
 import { CAMP } from "./camp-map";
+import { restampCamp } from "./camp-site";
 import { parseMapRows } from "./map-parse";
 import {
   DISTRICTS,
@@ -174,7 +175,7 @@ export function pickEncounter(state: GameState, roll01: number): MapEncounter | 
     const def = DISTRICTS[d];
     pool = def.encounters;
     danger = def.dangerBonus;
-    const dist = distanceFromCamp(state.player.x, state.player.y);
+    const dist = distanceFromCamp(state.player.x, state.player.y, campOrigin(state));
     if (dist > 40) danger += 1;
     if (dist > 55) danger += 1;
   } else {
@@ -201,7 +202,7 @@ export function encounterChanceAt(state: GameState): number {
     const d = districtAt(state.player.x, state.player.y);
     if (d === "camp") return 0;
     let ch = DISTRICTS[d].encounterChance;
-    const dist = distanceFromCamp(state.player.x, state.player.y);
+    const dist = distanceFromCamp(state.player.x, state.player.y, campOrigin(state));
     if (dist > 35) ch += 2;
     if (dist > 50) ch += 3;
     return Math.min(40, ch);
@@ -397,23 +398,30 @@ export function travelTo(state: GameState, mapId: string): boolean {
     });
     state.imps = imps;
   }
+  if (mapId === "overworld") restampCamp(state);
   syncDistrict(state);
   state.log.push({ text: `You arrive at ${def.name}.`, kind: "system" });
   return true;
+}
+
+function campOrigin(state: GameState): Vec {
+  return state.camp?.stand ?? getOverworld().spawn;
 }
 
 export function setMap(state: GameState, mapId: string): boolean {
   return travelTo(state, mapId);
 }
 
-/** Instant return to the camp hearth on the overworld (+time). */
+/** Return to the deposited camp, or the portal approach if none is down. */
 export function recallToCamp(state: GameState, minutes = 15): boolean {
   if (currentMapId(state) !== "overworld") {
-    return travelTo(state, "overworld");
+    if (!travelTo(state, "overworld")) return false;
   }
-  state.player = { ...OVERWORLD_CAMP_SPAWN };
+  const home = state.camp?.stand ?? getOverworld().spawn;
+  state.player = { ...home };
   syncDistrict(state);
-  state.log.push({ text: `You make your way back to camp. (+${minutes} min)`, kind: "system" });
+  const where = state.camp ? "camp" : "the portal";
+  state.log.push({ text: `You make your way back to ${where}. (+${minutes} min)`, kind: "system" });
   return true;
 }
 

@@ -200,6 +200,11 @@ function writeRecord(state: GameState, sim: LossSimState): void {
 }
 
 export function closeImpLossSim(state: GameState): void {
+  const b = state.body;
+  if (b.genital1.kind === "cunt") b.genital1.virgin = false;
+  if (b.genital2.kind === "cunt") b.genital2.virgin = false;
+  for (const v of b.vaginas) v.virgin = false;
+  b.fields.coc_analVirgin = false;
   state.lossSim = null;
   state.stats.lust = Math.min(state.stats.lust, PH_BATTLE_LOSS_LUST_CAP);
 }

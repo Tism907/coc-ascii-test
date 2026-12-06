@@ -407,20 +407,10 @@ function isVec(it: unknown): it is Vec {
 }
 
 describe("feral imps and normal combat", () => {
-  it("spawns two feral imps on the default camp, away from the player and each other", () => {
+  it("the overworld starts with no stamped wanderers", () => {
     const { state } = createGame({ openingLog: false });
-    const ferals = feralImps(state);
-    expect(ferals).toHaveLength(2);
-    expect(state.imps).toHaveLength(3);
-    expect(state.imps.filter((i) => i.kind === "imp")).toHaveLength(1);
-    const positions = [state.player, state.imp, ...ferals.map((f) => f.pos)];
-    const keys = positions.map((p) => `${p.x},${p.y}`);
-    expect(new Set(keys).size).toBe(positions.length);
-    for (const f of ferals) {
-      expect(f.kind).toBe("feral");
-      expect(/feral/.test(f.id)).toBe(true);
-      expect(state.tiles[f.pos.y]![f.pos.x]).toBe("floor");
-    }
+    expect(state.imps).toHaveLength(0);
+    expect(feralImps(state)).toHaveLength(0);
   });
 
   it("maps feral kind to the shared CoCX FeralImps rip (not a unique one-off)", () => {
@@ -514,7 +504,10 @@ describe("feral imps and normal combat", () => {
   });
 
   it("assigns third-person voice to feral #1 and POV to feral #2", () => {
-    const { state } = createGame({ openingLog: false });
+    const { state } = boxedFloor({ x: 5, y: 3 }, { x: 8, y: 3 }, 1, [
+      { x: 4, y: 3 },
+      { x: 6, y: 3 },
+    ]);
     const [one, two] = feralImps(state);
     expect(one?.voice).toBe("third");
     expect(two?.voice).toBe("pov");

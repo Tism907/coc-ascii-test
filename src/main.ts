@@ -11,13 +11,16 @@ import {
   type StillSettings,
   type StillStack,
 } from "./still";
+import { chromaKeyToAlpha, keyPlateToAlpha, resolveChromaBg, type ChromaBg } from "./sprite-pipeline";
 import {
   createGame,
   doRecallToCamp,
+  wireImpAlias,
   feralImps,
   isGrappled,
   keyToDir,
   maybeCampSleepInvasion,
+  answerEdge,
   searchHere,
   takeMapExitByDir,
   tickGrapple,
@@ -32,8 +35,13 @@ import {
 } from "./camp-rest";
 import {
   applyChargen,
+  CHARGEN_BUILDS,
   CHARGEN_ENDOWMENTS,
+  CHARGEN_EYES,
+  CHARGEN_HAIR,
   CHARGEN_HISTORIES,
+  CHARGEN_SKIN,
+  CHARGEN_TONES,
   freshChargenDraft,
   isChargenDone,
   type ChargenDraft,
@@ -59,6 +67,8 @@ import {
   type BattleAction,
 } from "./battle";
 import { chooseScene, openScene } from "./scenes/runner";
+import { depositCamp } from "./camp-site";
+import { clearStorage, loadFromStorage, saveToStorage } from "./save";
 import { applyLossChoice, lossSimOpen } from "./loss-sim";
 import { locationArtKey } from "./world";
 import { library } from "./scenes/library";
@@ -100,8 +110,16 @@ const created = createGame({ seed, openingLog: true });
 let state = created.state;
 let rng = created.rng;
 const clock = created.clock;
+if (!anyDemo) {
+  const saved = loadFromStorage();
+  if (saved) {
+    wireImpAlias(saved);
+    state = saved;
+  }
+}
 if (!wantChargen) state.flags["chargen.done"] = true;
 let chargenDraft: ChargenDraft | null = wantChargen && !isChargenDone(state) ? freshChargenDraft() : null;
+let pauseOpen = false;
 
 const root = document.getElementById("app");
 if (!root) throw new Error("#app missing");
@@ -172,7 +190,14 @@ function focusActionsTab(): void {
 }
 
 function handleCampAction(action: CampAction): void {
-  if (chargenDraft || state.battle || state.scene || state.lossSim || isGrappled(state)) return;
+  if (action === "edge-yes" || action === "edge-no") {
+    if (answerEdge(state, action === "edge-yes")) {
+      setStatus(action === "edge-yes" ? "You enter." : "You turn back.");
+    }
+    paint();
+    return;
+  }
+  if (chargenDraft || state.battle || state.scene || state.lossSim || state.edgeAsk || isGrappled(state)) return;
   if (action === "leave") {
     setLeavePickerOpen(true);
     focusActionsTab();
@@ -223,6 +248,16 @@ function handleCampAction(action: CampAction): void {
   if (action === "search") {
     closeActionPickers();
     searchHere(state, rng);
+    paint();
+    return;
+  }
+  if (action === "make-camp") {
+    if (depositCamp(state)) {
+      closeActionPickers();
+      setStatus("Camp is down.");
+    } else {
+      setStatus("No room for a camp here.");
+    }
     paint();
     return;
   }
@@ -295,6 +330,94 @@ function setStatus(text: string): void {
   if (el) el.textContent = text;
 }
 
+function syncPause(): void {
+  let el = document.querySelector<HTMLElement>("[data-pause-root]");
+  if (!pauseOpen) {
+    el?.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "chargen-root";
+    el.dataset.pauseRoot = "";
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `
+    <div class="chargen" data-pause>
+      <h2 class="chargen-title">Paused</h2>
+      <p class="chargen-copy">Save keeps this champion, including camp and what happened since the last sleep.</p>
+      <div class="chargen-actions chargen-actions--wrap">
+        <button type="button" class="action-btn" data-save>Save</button>
+        <button type="button" class="action-btn" data-load>Load</button>
+        <button type="button" class="action-btn" data-new-game>New Game</button>
+        <button type="button" class="action-btn" data-appearance-load>Load appearance JSON</button>
+        <button type="button" class="action-btn" data-pause-close>Back</button>
+      </div>
+    </div>`;
+}
+
+function doSave(): void {
+  setStatus(saveToStorage(state) ? "Saved." : "Could not save.");
+  paint();
+}
+
+function doLoad(): void {
+  const next = loadFromStorage();
+  if (!next) {
+    setStatus("No save.");
+    paint();
+    return;
+  }
+  wireImpAlias(next);
+  state = next;
+  chargenDraft = isChargenDone(state) ? null : freshChargenDraft();
+  pauseOpen = false;
+  syncPause();
+  syncChargenOverlay();
+  setStatus("Loaded.");
+  paint();
+}
+
+function doNewGame(): void {
+  clearStorage();
+  const g = createGame({ seed, openingLog: true });
+  rng = g.rng;
+  state = g.state;
+  chargenDraft = freshChargenDraft();
+  pauseOpen = false;
+  syncPause();
+  syncChargenOverlay();
+  setStatus("New game.");
+  paint();
+}
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target as HTMLElement | null;
+  if (!t) return;
+  if (t.closest("[data-save]")) {
+    doSave();
+    return;
+  }
+  if (t.closest("[data-load]")) {
+    doLoad();
+    return;
+  }
+  if (t.closest("[data-new-game]")) {
+    doNewGame();
+    return;
+  }
+  if (t.closest("[data-menu]")) {
+    if (chargenDraft) return;
+    pauseOpen = true;
+    syncPause();
+    return;
+  }
+  if (t.closest("[data-pause-close]")) {
+    pauseOpen = false;
+    syncPause();
+  }
+});
+
 async function reloadLook(): Promise<void> {
   const r = await reloadAppearanceFromJson();
   if (r.ok) {
@@ -314,8 +437,9 @@ function bindStillControls(): void {
   const negLoc = q<HTMLTextAreaElement>("[data-still-negative-loc]");
   const status = q<HTMLElement>("[data-still-status]");
   const masterWrap = q<HTMLElement>("[data-still-master-preview]");
-  const imgMaster = q<HTMLImageElement>("[data-still-master]");
-  if (!posLoc || !posChar || !neg || !negLoc || !status || !masterWrap || !imgMaster) return;
+  const locImg = q<HTMLImageElement>("[data-still-loc]");
+  const charCanvas = q<HTMLCanvasElement>("[data-still-char]");
+  if (!posLoc || !posChar || !neg || !negLoc || !status || !masterWrap || !locImg || !charCanvas) return;
   let settings = loadStillSettings();
   const place = () => locationArtKey(state);
   const charOpts = () => {
@@ -431,10 +555,46 @@ function bindStillControls(): void {
     );
     status.textContent = "prompts copied";
   });
-  /** Masters go in the 1:1 scroll preview — never into the pixel sprite stack. */
-  const showMaster = (url: string) => {
-    imgMaster.src = url;
-    masterWrap.hidden = false;
+  /** Location sits behind. The character is chroma-keyed and drawn on top. */
+  const syncComposite = () => {
+    const hasLoc = !locImg.hidden && locImg.getAttribute("src") != null;
+    const hasChar = !charCanvas.hidden;
+    charCanvas.classList.toggle("is-overlay", hasLoc && hasChar);
+    masterWrap.hidden = !hasLoc && !hasChar;
+  };
+  const showLocation = (url: string) => {
+    locImg.src = url;
+    locImg.hidden = false;
+    syncComposite();
+  };
+  const showCharacter = async (url: string, bg: ChromaBg) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error("character image failed to load"));
+      img.src = url;
+    });
+    charCanvas.width = img.naturalWidth;
+    charCanvas.height = img.naturalHeight;
+    const ctx = charCanvas.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    ctx.clearRect(0, 0, charCanvas.width, charCanvas.height);
+    ctx.drawImage(img, 0, 0);
+    try {
+      const frame = ctx.getImageData(0, 0, charCanvas.width, charCanvas.height);
+      const rgba = { width: charCanvas.width, height: charCanvas.height, data: frame.data };
+      chromaKeyToAlpha(rgba, bg);
+      const plated = keyPlateToAlpha(rgba);
+      ctx.putImageData(frame, 0, 0);
+      if (!plated && frame.data[3] !== 0) {
+        status.textContent = "Character background stayed opaque. It was not a flat plate the key could cut.";
+      }
+    } catch {
+      status.textContent = "Character stayed opaque. ComfyUI needs --enable-cors-header \"*\" to key the background.";
+    }
+    charCanvas.hidden = false;
+    syncComposite();
   };
   const runLayer = async (layer: "location" | "character") => {
     if (layer === "location" && !posLoc.dataset.edited) {
@@ -452,10 +612,8 @@ function bindStillControls(): void {
         ? { positive: posLoc.value, negative: negLoc.value }
         : { positive: posChar.value, negative: neg.value };
     const url = await renderStill(prompt, settings, (s) => (status.textContent = s), layer);
-    showMaster(url);
-    if (layer === "character" && !settings.useRembg) {
-      status.textContent = "master ready — run tools/process_character_sprite.py (chroma → 72×128 / 144×256)";
-    }
+    if (layer === "location") showLocation(url);
+    else await showCharacter(url, resolveChromaBg({ ...charOpts(), fallback: settings.chromaBg }));
   };
   const bindMake = (sel: string, layers: ("location" | "character")[]) => {
     q(sel)?.addEventListener("click", (ev) => {
@@ -465,7 +623,7 @@ function bindStillControls(): void {
         try {
           await loadModels(true);
           for (const layer of layers) await runLayer(layer);
-          if (!status.textContent?.includes("process_character")) status.textContent = "";
+          if (!status.textContent?.includes("stayed opaque")) status.textContent = "";
         } catch (e: unknown) {
           status.textContent = e instanceof Error ? e.message : String(e);
         }
@@ -486,9 +644,10 @@ function bindAppearanceControls(): void {
     (ev.currentTarget as HTMLElement).blur();
   });
   const file = document.querySelector<HTMLInputElement>("[data-appearance-file]");
-  document.querySelector("[data-appearance-load]")?.addEventListener("click", (ev) => {
+  document.addEventListener("click", (ev) => {
+    const t = ev.target as HTMLElement | null;
+    if (!t?.closest("[data-appearance-load]")) return;
     file?.click();
-    (ev.currentTarget as HTMLElement).blur();
   });
   file?.addEventListener("change", () => {
     const f = file.files?.[0];
@@ -535,6 +694,34 @@ function chargenOverlayHtml(draft: ChargenDraft): string {
           <button type="button" class="action-btn" data-chargen-gender="herm">Herm</button>
         </div>
       </div>`;
+  }
+  const choice = (step: string, title: string, copy: string, options: { id: string; label: string }[]) => `
+      <div class="chargen" data-chargen>
+        <h2 class="chargen-title">${escapeAttr(title)}</h2>
+        <p class="chargen-copy">${escapeAttr(copy)}</p>
+        <div class="chargen-actions chargen-actions--wrap">
+          ${options
+            .map(
+              (o) =>
+                `<button type="button" class="action-btn" data-chargen-choice="${escapeAttr(step)}:${escapeAttr(o.id)}">${escapeAttr(o.label)}</button>`,
+            )
+            .join("")}
+        </div>
+      </div>`;
+  if (draft.step === "build") {
+    return choice("build", "Build", "How is your body put together?", CHARGEN_BUILDS.map((b) => ({ id: b.id, label: b.label })));
+  }
+  if (draft.step === "tone") {
+    return choice("tone", "Tone", "How hard is the muscle under that?", CHARGEN_TONES.map((t) => ({ id: t.id, label: t.label })));
+  }
+  if (draft.step === "hair") {
+    return choice("hair", "Hair", "What color is your hair?", CHARGEN_HAIR.map((c) => ({ id: c, label: c })));
+  }
+  if (draft.step === "skin") {
+    return choice("skin", "Skin", "What tone is your skin?", CHARGEN_SKIN.map((c) => ({ id: c, label: c })));
+  }
+  if (draft.step === "eyes") {
+    return choice("eyes", "Eyes", "What color are your eyes?", CHARGEN_EYES.map((c) => ({ id: c, label: c })));
   }
   if (draft.step === "endowment") {
     return `
@@ -608,7 +795,7 @@ function onChargenClick(ev: MouseEvent): void {
   const g = t.closest<HTMLElement>("[data-chargen-gender]");
   if (g?.dataset.chargenGender) {
     chargenDraft.gender = g.dataset.chargenGender as ChargenGender;
-    chargenDraft.step = "endowment";
+    chargenDraft.step = "build";
     syncChargenOverlay();
     return;
   }
@@ -622,11 +809,40 @@ function onChargenClick(ev: MouseEvent): void {
   const h = t.closest<HTMLElement>("[data-chargen-history]");
   if (h?.dataset.chargenHistory) {
     chargenDraft.history = h.dataset.chargenHistory as ChargenHistory;
-    applyChargen(state, chargenDraft);
-    chargenDraft = null;
-    syncChargenOverlay();
-    paint();
+    finishChargen();
+    return;
   }
+  const pick = t.closest<HTMLElement>("[data-chargen-choice]");
+  if (pick?.dataset.chargenChoice && chargenDraft) {
+    const [step, value] = pick.dataset.chargenChoice.split(":");
+    if (step === "build") {
+      chargenDraft.build = value as ChargenDraft["build"];
+      chargenDraft.step = "tone";
+    } else if (step === "tone") {
+      chargenDraft.tone = value as ChargenDraft["tone"];
+      chargenDraft.step = "hair";
+    } else if (step === "hair") {
+      chargenDraft.hair = value ?? "brown";
+      chargenDraft.step = "skin";
+    } else if (step === "skin") {
+      chargenDraft.skin = value ?? "light";
+      chargenDraft.step = "eyes";
+    } else if (step === "eyes") {
+      chargenDraft.eyes = value ?? "brown";
+      chargenDraft.step = "endowment";
+    }
+    syncChargenOverlay();
+  }
+}
+
+function finishChargen(): void {
+  if (!chargenDraft) return;
+  applyChargen(state, chargenDraft);
+  chargenDraft = null;
+  saveToStorage(state);
+  syncChargenOverlay();
+  setStatus("Character saved.");
+  paint();
 }
 
 syncChargenOverlay();
@@ -635,6 +851,19 @@ window.addEventListener("keydown", (ev) => {
   if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const tag = (ev.target as HTMLElement | null)?.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+  if (ev.key === "Escape") {
+    ev.preventDefault();
+    if (chargenDraft) return;
+    pauseOpen = !pauseOpen;
+    syncPause();
+    return;
+  }
+
+  if (pauseOpen) {
+    ev.preventDefault();
+    return;
+  }
 
   if (chargenDraft) {
     ev.preventDefault();
@@ -665,6 +894,23 @@ window.addEventListener("keydown", (ev) => {
       pickSceneChoice(n - 1);
     } else if (keyToDir(ev.key)) {
       ev.preventDefault(); // no walking while a scene is open
+    }
+    return;
+  }
+
+  if (state.edgeAsk) {
+    if (ev.key === "y" || ev.key === "Y") {
+      ev.preventDefault();
+      answerEdge(state, true);
+      setStatus("You enter.");
+      paint();
+    } else if (ev.key === "n" || ev.key === "N") {
+      ev.preventDefault();
+      answerEdge(state, false);
+      setStatus("You turn back.");
+      paint();
+    } else if (keyToDir(ev.key)) {
+      ev.preventDefault();
     }
     return;
   }

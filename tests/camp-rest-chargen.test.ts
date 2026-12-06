@@ -15,6 +15,7 @@ import {
   freshChargenDraft,
   type ChargenDraft,
 } from "../src/chargen";
+import { depositCamp } from "../src/camp-site";
 import { createGame, formatClock } from "../src/game";
 import { COC_START, maxHp } from "../src/defaults";
 import { PH_START_DAY, PH_START_HOUR } from "../src/placeholders";
@@ -27,6 +28,7 @@ function campGame(fatigue = 40, hp?: number) {
     stats: { fatigue, ...(hp != null ? { hp } : {}) },
   });
   state.flags["chargen.done"] = true;
+  depositCamp(state);
   return state;
 }
 
@@ -60,6 +62,22 @@ describe("camp rest / sleep", () => {
     // base hp 10, fat 4 → *1.2 = 12 / 4 (floor)
     expect(state.stats.hp).toBe(32);
     expect(state.stats.fatigue).toBe(36);
+  });
+
+  it("sleep names what changed since the last sleep", () => {
+    const state = campGame(50, 10);
+    state.sinceSleep.fights = 2;
+    state.sinceSleep.wins = 1;
+    state.sinceSleep.losses = 1;
+    state.sinceSleep.cor = state.stats.cor - 3;
+    state.stats.cor += 0;
+    expect(sleepUntilDawn(state)).toBe(true);
+    const text = state.log.map((l) => l.text).join("\n");
+    expect(text).toContain("Since you last slept:");
+    expect(text).toContain("Fights 2");
+    expect(text).toContain("Corruption +3");
+    expect(state.sinceSleep.fights).toBe(0);
+    expect(state.sinceSleep.cor).toBe(state.stats.cor);
   });
 
   it("sleepUntilDawn lands on 06:00 next day from 18:00", () => {

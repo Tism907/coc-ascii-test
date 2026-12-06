@@ -6,6 +6,7 @@ import {
   MAP_ICON_SIZE,
   chromaBackgroundTags,
   chromaKeyToAlpha,
+  keyPlateToAlpha,
   integerScaleForPanel,
   nearestNeighborScale,
   nearestPaletteColor,
@@ -112,6 +113,35 @@ describe("sprite pipeline lock", () => {
       "NovaPixelILV3.safetensors",
     ];
     expect(pickCheckpoint("missing.safetensors", list)).toBe("NovaPixelILV3.safetensors");
+  });
+
+  it("cuts a muted flat plate and keeps the figure", () => {
+    const w = 12;
+    const h = 12;
+    const buf = solid(w, h, [113, 164, 131, 255]);
+    for (let y = 4; y <= 7; y++) {
+      for (let x = 4; x <= 7; x++) {
+        const i = (y * w + x) * 4;
+        buf.data[i] = 93;
+        buf.data[i + 1] = 169;
+        buf.data[i + 2] = 153;
+        buf.data[i + 3] = 255;
+      }
+    }
+    expect(keyPlateToAlpha(buf)).toBe(true);
+    expect(buf.data[3]).toBe(0);
+    const mid = (5 * w + 5) * 4;
+    expect(buf.data[mid + 3]).toBe(255);
+    expect(buf.data[mid]).toBe(93);
+  });
+
+  it("leaves a varied border alone", () => {
+    const buf = solid(8, 8, [20, 40, 30, 255]);
+    buf.data[0] = 255;
+    buf.data[1] = 0;
+    buf.data[2] = 0;
+    expect(keyPlateToAlpha(buf)).toBe(false);
+    expect(buf.data[(4 * 8 + 4) * 4 + 3]).toBe(255);
   });
 
   it("chroma keys, NN-scales, snaps palette, reapplies alpha", () => {

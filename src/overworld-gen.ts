@@ -10,7 +10,7 @@ import type { MapEncounter, MapExit } from "./world";
 export const OVERWORLD_WIDTH = 128;
 export const OVERWORLD_HEIGHT = 64;
 
-/** Camp hearth spawn (center of the clearing). */
+/** Legacy clearing center. Arrival is the overworld spawn, beside the portal. */
 export const OVERWORLD_CAMP_SPAWN: Vec = { x: 64, y: 32 };
 
 export type DistrictId = "camp" | "forest_outer" | "lake" | "desert_outer" | "wilds";
@@ -138,8 +138,8 @@ export function districtAt(x: number, y: number): DistrictId {
 }
 
 /** Chebyshev-ish distance from camp spawn for danger scaling. */
-export function distanceFromCamp(x: number, y: number): number {
-  return Math.max(Math.abs(x - OVERWORLD_CAMP_SPAWN.x), Math.abs(y - OVERWORLD_CAMP_SPAWN.y));
+export function distanceFromCamp(x: number, y: number, origin: Vec = OVERWORLD_CAMP_SPAWN): number {
+  return Math.max(Math.abs(x - origin.x), Math.abs(y - origin.y));
 }
 
 export interface OverworldBuild {
@@ -157,20 +157,46 @@ export interface OverworldBuild {
   actors: ImpActor[];
 }
 
-/** Stamp a compact camp nest into the clearing (tent/fire/chest/portal + a few imps). */
-function stampCamp(tiles: TileId[][], actors: ImpActor[]): void {
+/** Walkable tile nearest the portal that has room for a tent and a fire. */
+function approachTile(tiles: TileId[][], portal: Vec): Vec {
+  let best: Vec | null = null;
+  let bestD = 99;
+  for (let y = 1; y < OVERWORLD_HEIGHT - 1; y++) {
+    for (let x = 1; x < OVERWORLD_WIDTH - 1; x++) {
+      const tile = tiles[y]![x]!;
+      if (tile !== "floor" && tile !== "grass") continue;
+      const d = Math.max(Math.abs(x - portal.x), Math.abs(y - portal.y));
+      if (d === 0) continue;
+      let open = 0;
+      for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]] as const) {
+        const n = tiles[y + dy]?.[x + dx];
+        if (n === "floor" || n === "grass") open += 1;
+      }
+      if (open < 2) continue;
+      const closer = d < bestD || (best != null && d === bestD && (y < best.y || (y === best.y && x < best.x)));
+      if (best == null || closer) {
+        bestD = d;
+        best = { x, y };
+      }
+    }
+  }
+  return best ?? { x: portal.x, y: Math.max(1, portal.y - 2) };
+}
+
+/** Stamp the portal nest into the clearing. Tent and fire are deposited later. */
+function stampCamp(tiles: TileId[][]): void {
   const ox = 58;
   const oy = 27;
   // Relative mini layout (~16×10) inside clearing.
   const nest = [
     "................",
-    "....A...........",
-    "...*=...........",
+    "................",
+    "................",
     "................",
     ".......@........",
     "................",
-    "..........i.....",
-    "....f...........",
+    "................",
+    "................",
     "......###.......",
     ".....#O.#.......",
     "......###.......",
@@ -185,25 +211,6 @@ function stampCamp(tiles: TileId[][], actors: ImpActor[]): void {
       const ch = line[x]!;
       if (ch === "@") {
         tiles[wy]![wx] = "floor";
-      } else if (ch === "i") {
-        tiles[wy]![wx] = "floor";
-        actors.push({
-          id: "overworld-imp-0",
-          kind: "imp",
-          pos: { x: wx, y: wy },
-          stunBeatsLeft: 0,
-          timesWon: 0,
-        });
-      } else if (ch === "f") {
-        tiles[wy]![wx] = "floor";
-        actors.push({
-          id: "overworld-feral-1",
-          kind: "feral",
-          voice: "third",
-          pos: { x: wx, y: wy },
-          stunBeatsLeft: 0,
-          timesWon: 0,
-        });
       } else if (ch === "A") tiles[wy]![wx] = "tent";
       else if (ch === "*") tiles[wy]![wx] = "fire";
       else if (ch === "=") tiles[wy]![wx] = "chest";
@@ -212,15 +219,8 @@ function stampCamp(tiles: TileId[][], actors: ImpActor[]): void {
       else if (ch === ".") tiles[wy]![wx] = "floor";
     }
   }
-  // Second feral on the far side of camp clearing.
-  actors.push({
-    id: "overworld-feral-2",
-    kind: "feral",
-    voice: "pov",
-    pos: { x: 72, y: 36 },
-    stunBeatsLeft: 0,
-    timesWon: 0,
-  });
+  // No stamped wanderers. Fights come from the district roll, Search, and sleep.
+  // The ruling that imps hunt the PC is deferred, not cancelled.
 }
 
 export function buildOverworld(seed = 907): OverworldBuild {
@@ -265,18 +265,17 @@ export function buildOverworld(seed = 907): OverworldBuild {
   }
 
   const actors: ImpActor[] = [];
-  stampCamp(tiles, actors);
+  stampCamp(tiles);
 
-  // Ensure spawn walkable.
-  tiles[OVERWORLD_CAMP_SPAWN.y]![OVERWORLD_CAMP_SPAWN.x] = "floor";
-
-  // Portal cell → enemy strip (debug gallery). Find portal.
+  // Portal cell → enemy strip (debug gallery). The player arrives beside it.
   let portal: Vec = { x: 63, y: 36 };
   for (let y = CAMP_BOUNDS.y0; y <= CAMP_BOUNDS.y1; y++) {
     for (let x = CAMP_BOUNDS.x0; x <= CAMP_BOUNDS.x1; x++) {
       if (tiles[y]![x] === "portal") portal = { x, y };
     }
   }
+  const spawn = approachTile(tiles, portal);
+  tiles[spawn.y]![spawn.x] = "floor";
 
   const exits: MapExit[] = [
     { dir: "portal", to: "strip", x: portal.x, y: portal.y, requires: [] },
@@ -296,7 +295,7 @@ export function buildOverworld(seed = 907): OverworldBuild {
     level: 0,
     width: w,
     height: h,
-    spawn: { ...OVERWORLD_CAMP_SPAWN },
+    spawn: { ...spawn },
     tiles,
     exits,
     encounters,

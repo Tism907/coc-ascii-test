@@ -1,11 +1,14 @@
 import { inBounds, isSolidTile, parseCamp } from "./camp-map";
+import { atCampSite } from "./camp-site";
+import { grantItem, rollFind } from "./finds";
+import { captureSinceSleep } from "./journal";
 import { defaultBody } from "./scenes/body";
-import { DISTRICTS, getOverworld } from "./overworld-gen";
+import { DISTRICTS, districtAt, getOverworld } from "./overworld-gen";
 import {
   availableExits,
+  currentMapId,
   encounterChanceAt,
   exitAt,
-  isAtCamp,
   pickEncounter,
   recallToCamp,
   seedWorldFlags,
@@ -21,7 +24,6 @@ import {
   BEAT_LUST_AND_FLAG,
   FERAL_GRAPPLE_START,
   IMP_BUMP_BEATS,
-  LOOK_CAMP,
   VARIANT_IDS,
   feralWinLine,
   pickFeralGrappleLine,
@@ -155,7 +157,7 @@ export function createGame(opts: CreateGameOptions = {}): {
       ...a,
       pos: { ...a.pos },
     }));
-  } else if (parsed.actors?.length) {
+  } else if (parsed.actors) {
     imps = parsed.actors;
   } else {
     const regular: ImpActor = {
@@ -191,7 +193,15 @@ export function createGame(opts: CreateGameOptions = {}): {
     stats,
     cumCoveredThighs: false,
     bumpCooldown: 0,
-    log: opts.openingLog === false ? [] : [{ text: LOOK_CAMP, kind: "system" as const }],
+    log:
+      opts.openingLog === false
+        ? []
+        : [
+            {
+              text: "The portal is where you arrived. Make camp when you want a tent, a fire, and a place to sleep.",
+              kind: "system" as const,
+            },
+          ],
     impFlashBeatsLeft: 0,
     lastVariant: null,
     lastLustGain: 0,
@@ -201,6 +211,17 @@ export function createGame(opts: CreateGameOptions = {}): {
     body: defaultBody(),
     scene: null,
     lossSim: null,
+    camp: null,
+    edgeAsk: null,
+    sinceSleep: {
+      fights: 0,
+      wins: 0,
+      losses: 0,
+      cor: stats.cor,
+      items: {},
+      cuntVirgin: true,
+      analVirgin: true,
+    },
   } as GameState;
 
   wireImpAlias(state);
@@ -217,13 +238,14 @@ export function createGame(opts: CreateGameOptions = {}): {
   }
   // Demo starter consumable so Inventory / battle Item have something to use.
   if (state.flags["item.INCUBID"] == null) state.flags["item.INCUBID"] = 1;
+  state.sinceSleep = captureSinceSleep(state);
 
   const rng = opts.rng ?? new SeededRng(opts.seed ?? 907);
   const clock = opts.clock ?? realClock;
   return { state, rng, clock };
 }
 
-function wireImpAlias(state: GameState): void {
+export function wireImpAlias(state: GameState): void {
   Object.defineProperty(state, "imp", {
     configurable: true,
     enumerable: true,
@@ -361,7 +383,8 @@ export function tryMove(
     return { ...idleTurn(), grappled: true };
   }
   // Battle subscene: WASD does not move you. Use the battle actions (1-4).
-  if (state.battle || state.lossSim) return idleTurn();
+  if (state.battle || state.lossSim || state.scene) return idleTurn();
+  if (state.edgeAsk) return idleTurn();
 
   const d = DIR_DELTA[dir];
   const nx = state.player.x + d.x;
@@ -377,6 +400,17 @@ export function tryMove(
       return { ...idleTurn(), engaged: true };
     }
     return { ok: false, reason: "imp" };
+  }
+
+  if (currentMapId(state) === "overworld") {
+    const from = districtAt(state.player.x, state.player.y);
+    const into = districtAt(nx, ny);
+    if (into !== from && (into === "forest_outer" || into === "lake" || into === "desert_outer")) {
+      state.edgeAsk = { area: into };
+      const place = into === "forest_outer" ? "the forest" : into === "lake" ? "the lake" : "the desert";
+      pushLog(state, { text: `You are at the edge of ${place}. Enter it?`, kind: "system" });
+      return idleTurn();
+    }
   }
 
   // Border exits: walking into the exit cell (even if solid rock) travels.
@@ -473,12 +507,13 @@ function maybeExploreEncounter(state: GameState, rng: Rng, force = false): boole
 export function searchHere(state: GameState, rng: Rng): boolean {
   if (state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) return false;
   const chance = encounterChanceAt(state);
-  const campOk = isAtCamp(state) && campSearchPool().length > 0;
+  const campOk = atCampSite(state) && campSearchPool().length > 0;
   if (chance <= 0 && !campOk) {
     pushLog(state, { text: "Nothing stalks this ground right now.", kind: "system" });
     return false;
   }
   advanceClock(state, 5);
+  grantItem(state, rollFind(rng));
   const enc = pickEncounter(state, rng.int(1000) / 1000);
   if (!enc) {
     pushLog(state, { text: "You search the area, but nothing answers.", kind: "system" });
@@ -496,7 +531,7 @@ export function searchHere(state: GameState, rng: Rng): boolean {
  * Call from the UI after a successful sleep.
  */
 export function maybeCampSleepInvasion(state: GameState, rng: Rng): boolean {
-  if (!isAtCamp(state) || state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) {
+  if (!atCampSite(state) || state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) {
     return false;
   }
   if (rng.int(100) >= PH_CAMP_IMP_GANG_SLEEP_PCT) return false;
@@ -537,6 +572,18 @@ export function startEncounterBattle(state: GameState, monster: string, quiet = 
   if (impContactHandler?.(state, foe)) return true;
   // Handler missing (tests without battle module): leave the foe on the map.
   return false;
+}
+
+/** Yes enters that area's map. No leaves her on the overworld tile she already stands on. */
+export function answerEdge(state: GameState, yes: boolean): boolean {
+  const ask = state.edgeAsk;
+  if (!ask) return false;
+  state.edgeAsk = null;
+  if (!yes) {
+    pushLog(state, { text: "You turn back.", kind: "system" });
+    return true;
+  }
+  return travelTo(state, ask.area);
 }
 
 /** Recall to camp hearth on the overworld (+15 min). */

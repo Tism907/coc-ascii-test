@@ -29,7 +29,7 @@
   "exits": [
     {
       "dir": "south",
-      "to": "camp",
+      "to": "overworld",
       "x": 16,
       "y": 15,
       "requires": []

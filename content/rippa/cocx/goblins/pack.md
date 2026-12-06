@@ -1,0 +1,628 @@
+<<<PACK>>>
+<<<SCENE>>>
+---
+id: "gobbo_rape_intro"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: [{"label": "Pussies", "goto": "gobbo_gets_raped_fem", "if": "((hasVagina() && (player.lust >= 33)))"}, {"label": "CorruptDick", "goto": "rape_a_goblin_corrupt_too_big", "if": "(((hasCock() && (player.lust >= 33))) && (((cockArea(biggestCockIndex()) > monster_vaginalCapacity()) && ((player.cor >= (80 - player.corruptionTolerance)) || perk.Sadist))))"}, {"label": "DickTooBig", "goto": "man_rapes_goblin_too_big", "if": "(((hasCock() && (player.lust >= 33))) && ((cockArea(biggestCockIndex()) > monster_vaginalCapacity())))"}, {"label": "Dick Fuck", "goto": "gats_goblin_boners", "if": "(((hasCock() && (player.lust >= 33))) && ((cockThatFits(monster_vaginalCapacity()) >= 0)))"}, {"label": "Jog Fuck", "goto": "gobbo_gets_raped_male_fits", "if": "(((hasCock() && (player.lust >= 33))) && ((cockThatFits(monster_vaginalCapacity()) >= 0)))"}, {"label": "Dick In Ass", "goto": "gobbo_butt_secks", "if": "(((hasCock() && (player.lust >= 33))) && (((cockThatFits(monster_analCapacity()) >= 0) && ((player.cor >= (70 - player.corruptionTolerance)) || perk.Sadist))))"}, {"label": "Web Condom", "goto": "goblin_condomed", "if": "(((hasCock() && (player.lust >= 33))) && (((player.tail.type == todo(\"Tail.SPIDER_ADBOMEN\")) && (cockThatFits(monster_vaginalCapacity()) >= 0))))"}, {"label": "Use Condom", "goto": "goblin_condomed", "if": "((((hasCock() && (player.lust >= 33))) && !(((player.tail.type == todo(\"Tail.SPIDER_ADBOMEN\")) && (cockThatFits(monster_vaginalCapacity()) >= 0)))) && ((item.CONDOM && (cockThatFits(monster_vaginalCapacity()) >= 0))))"}, {"label": "Facefuck & Piss", "goto": "facefuck_piss", "if": "(((hasCock() && (player.lust >= 33))) && (((flag.WATERSPORTS_ENABLED >= 1) && (cockThatFits(60) >= 0))))"}, {"label": "Lay Eggs", "goto": "lay_some_drider_eggs_in_gobbo_twat", "if": "(todo(\"player.canOvipositSpider()\"))"}, {"label": "Breastfeed", "goto": "give_goblin_a_milk_mustache", "if": "(status.Feeder)"}, {"label": "Goo In", "goto": "goo_in", "if": "(isGoo())"}, {"label": "Leave", "goto": "@camp"}, {"label": "Mindbreak", "goto": "mindbreak_goblin", "if": "(!(todo(\"monster is Priscilla\"))) && (!((todo(\"Mindbreaker.MindBreakerQuest\") != 2)))"}, {"label": "Convert Elf", "goto": "capture_goblin", "if": "(!(todo(\"monster is Priscilla\"))) && (!(!(todo(\"player.isWoodElf()\"))))"}, {"label": "Kill", "goto": "kill_goblin", "if": "(!(todo(\"monster is Priscilla\")))"}]
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:536"
+todo: 12
+---
+[if (todo("monster is GoblinAdventurers"))]The adventurers fall on the ground, desperately trying to regain their composure but ultimately caving into the exhaustion of defeat. The leather belt wrapped around their pillowy breasts now hangs unfastened around their waist. The syringes once adorning it are now littered around them. Several shattered needles emit a sweet-smelling vapor that soon reaches their nose, causing the goblins to blush fervently as lust quickly overcomes their senses. Still, most of them manage to run away, leaving only a single goblin that has quaffed too much of the vapor.[do stat lust += 20][else][if (todo("monster is GoblinAssassin"))]The assassin falls to her feet, desperately trying to regain her composure but ultimately caving in to the exhaustion of defeat. The leather belt that was once wrapped around her pillowy breasts now hangs unfastened around her waist, the syringes once adorning it now littered around her. A shattered needle by her side emits a sweet-smelling vapor that soon reaches her nose, causing the girl to blush furiously as lust begins to overcome her senses.[do stat lust += 20][else][if ((todo("monster is GoblinShaman") || todo("monster is Priscilla")))][if ((monster.hp < 1))]The [$ fn("goblinClass")] falls to her feet, smashing her titties against the ground while her wooden staff slips from her grasp, clattering against the ground. She looks up at you and sniffles.[else]Unable to contain her arousal anymore, the magic-wielding goblin drops onto her back and releases her grip on the staff. Her legs spread wide, displaying amazing flexibility as one hand pulls her loincloth away before diving into her cunt and the other begins twisting her pierced nipples, one at a time. The display manages to stir your loins.[do stat lust += 20][/if][else][if (todo("monster is GoblinWarriors"))][if ((monster.hp < 1))]The warriors fall to their feet, smashing titties against the confines of their breastplate. But during moment you think what to do to them or maybe.... with them, after some sort of signal of leading larger goblin all of them run into all direction leawving one pressumable weakest of them to face you. She looks up at you and sniffles.[else]Unable to contain her arousal anymore, the armor-clad goblins drop onto their backs. But during moment you think what to do to them or maybe.... with them, after some sort of signal of leading larger goblin all of them run into all direction leawving one pressumable weakest of them to face you. Her legs spread wide, displaying amazing flexibility as one hand dives into her cunt and the other begins twisting her pierced nipples, one at a time. The display manages to stir your loins.[do stat lust += 20][/if][else][if (todo("monster is GoblinWarrior"))][if ((monster.hp < 1))]The warrior falls to her feet, smashing her titties against the confines of her breastplate while her sword slips from her grasp, landing on the ground with a thud. She looks up at you and sniffles.[else]Unable to contain her arousal anymore, the armor-clad goblin drops onto her back and releases her grip on the sword. Her legs spread wide, displaying amazing flexibility as one hand dives into her cunt and the other begins twisting her pierced nipples, one at a time. The display manages to stir your loins.[do stat lust += 20][/if][else][if ((monster.hp < 1))]The goblin falls down, smashing her tits flat on the ground and crying softly from the pain.  She looks up at you and sniffles.[else]The goblin groans and drops onto her back.  Her legs spread wide, displaying amazing flexibility as one hand dives into her cunt and the other begins twisting her pierced nipples, one at a time.  The display manages to stir your loins.[do stat lust += 20][/if][/if][/if][/if][/if][/if][if ((player.lust < 33))]
+
+**You aren't horny enough to rape her.**[/if]
+<<<SCENE>>>
+---
+id: "goblin_rapes_player"
+npc: "goblin_scene"
+image: "goblin-loss-female-bimbodildo"
+gates: []
+effects: []
+choices: [{"label": "Dick", "goto": "goblin_rapes_player__dick_fit_f", "if": "((!(isAlraune())) && !(((perk.BimboBrains || perk.FutaFaculties) && hasVagina()))) && ((todo(\"player.findCock(1, -1, monster.vaginalCapacity())\") >= 0))"}, {"label": "BigDick", "goto": "goblin_rapes_player__dick_nofit_f", "if": "((!(isAlraune())) && !(((perk.BimboBrains || perk.FutaFaculties) && hasVagina()))) && ((todo(\"player.findCock(1, monster.vaginalCapacity(), -1)\") >= 0))"}, {"label": "Vagina", "goto": "goblin_rapes_player__vag_f", "if": "((!(isAlraune())) && !(((perk.BimboBrains || perk.FutaFaculties) && hasVagina()))) && (hasVagina())"}]
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:415"
+todo: 2
+---
+[if (isAlraune())][do goto goblin_rapes_alraune][else][if (((perk.BimboBrains || perk.FutaFaculties) && hasVagina()))]The goblin saunters up to you, wiggling her hips with a sensual desire. She opens a small pouch, the sight of which instantly bombards your easy mind with thoughts of your lower lips being opened similarly, and pulls out a tube of lipstick, pausing to apply it to her lips. She caps off the tube and blows you a kiss with a wet smacking sound as she steps up to your trembling form. Your breath is knocked from your body as she drops all her weight onto your middle, making her ass and well-rounded tits jiggle just like yours do when you are bouncing on a cock. She reaches up to twist her nipple-studs, grinding the wetness of her crotch up and down your belly. You can't help but envy her piercings. Like, they totally turn you on!
+
+Your body is already hot and your [nipple]s harden involuntarily in response to the tiny slut's totally understandable display of desire. Your [vag] leaks enough girl-juice to form a puddle beneath you, doing its best to show your fellow slut how ready you are. You 'subtly' (at least in your little mind) push your chest forward, making your [nipple]s easy targets for the goblin. She grabs hold of your breasts[if (hasFuckableNipples())], fingering your wet nipplecunts and pinching the now-puffy areolas tightly, sending uncontrollable waves of pleasure from your chest to your groin.[else] and slides her fingers up to your nipples, pinching and twisting them, torturing you with pain and pleasure.[/if]
+
+The goblin, almost drooling, says "*Baby, we're both horny, but fingers and tongues just aren't enough for me. Lucky for you, I've got just the thing.*"
+
+For a moment, your dumb, bimbo mind struggles to think of whatever she could, like, mean by that. Oh well, you giggle airheadedly and just let it happen.
+
+The goblin reaches into another one of her pouches and pulls out a dildo that flops about in her hand as if it were glad to be free of the pouch. Slapping you on the cheek and grinning mischeviously, she offers, "*Why don't we bury one end in each of our cunts? Just open your mouth and help me get it warmed up for us, okay?*"
+
+For a moment, you blink dumbly, trying to think why for, like, one tiny second you wanted to say 'no', but then you forget about it, let the horniness flow, and naturally pop your mouth open into a perfect-lip lined 'O', shooting her a involuntarily slutty look.
+
+She instantly plugs your sex-doll-like mouth with the bulging dildo.  It plumps up somehow, forcing your jaw open and pinning your tongue to the bottom of your mouth – this is like, so much easier than having to hold it open yourself. A trickle of fluid escapes its tip. You swallow it reflexively – oh wait, was that like cum or like what? Your little brain is confused for a moment, at least 'til the smarter slut explains it to you.
+
+"*Yummy isn't it? I made this myself. It's made of the best stuff – it reacts with fluids to puff up and fill ANY hole perfectly. Which, by the looks of you, will probably be helpful.  You look like you've taken a few in your day.*" She winks, "*Oh, and even better... it has a little tube inside full of aphrodisiacs that'll slowly leak out into your wet body!*"
+
+Saliva coats your lips and dribbles down onto your boobs when the goblin pulls the thick, soaked dong out of your mouth. The part that was stuffed down your throat is swollen up to nearly twice as wide as the half still in her hand. The goblin quickly corrects that, slurping the second half down into her throat, taking at least eight inches into her mouth with no sign of gagging. She's like, totally good at this! She pulls it out, watching it puff up. She blushes, turning her slightly-dimpled, green cheeks a shade of purple. The dildo slaps your twat cruelly as she drops part of it onto your mons. With a few practiced motions, she shoves it inside you, stuffing you full of artificial cock, bringing your mind back to all the times you'd fucked yourself just like this. Your easy, wandering mind is brought back to the present by a small slap on the dildo, which sends vibrations right into your [vag].
+
+Your green slut counterpart stands up and steps over your crotch, positioning herself perpendicular to you. The warm wetness of her dripping cunt splashes your thighs when she works the free end of the double-dong into her own slick twat. Your pussy squelches against hers wetly as they meet in the middle, your [clit] pressed on by her nether lips. The goblin twists, grinding and scissoring her thighs, the hard bud of her clit rubbing against your [clit] again and again.
+
+By now your passage feels, like, more stuffed than ever! Every motion the tiny slut makes is amplified directly into the fuck-stick plugging your drooling pussy. Judging by how wonderful it feels rubbing and twisting against your well-experienced vaginal walls, the aphrodisiac is definitely working. You moan and spread your legs wide, giving the tiny dominatrix free reign over your body in its natural position – open and ready.
+
+She wiggles against you harder, throwing her head back and running her fingers through her purple hair, shouting out encouragement all the while, "*Mmm, you like this, don't you slut? My dildo fits your slutty cunt well, doesn't it? I bet that's rare. Keep wiggling those hips – the aphrodisiac is gravity fed, and with you on the bottom you'll be blissed into unconsciousness soon. Just don't cum before me hun, I want to feel release WITH you.*"
+
+It isn't hard these days, but you lose yourself in the sweet sensations of the bloated dildo that joins your simmering groins, pleasure whisking away whatever little intelligence you have left. Rocking back and forth, scissoring relentlessly against your green mistress, you moan, drowning yourself in a sea of drug-enhanced pleasure. The goblin cries out and thrashes in sudden orgasm, twisting the fat dildo violently around inside your slut-hole. The juices of her orgasm react with the toy, stretching you to a perfect level of vaginal gape – it's sooooo rare to, like, find someone who can stretch you out! Your bodies thrash together, wracked by twin orgasms that leave you smeared with a mixture of sweat and girl-cum.
+
+Later, the wet goblin audibly pops off the dildo. She stumbles, bow-legged, before teasing your bimbo-clit and yanking her toy free of your needy pussy. Your lips gape wider than ever, but you've gotten used to your pussy getting stretched by now...[do fx cuntChange(vaginalCapacity(), true, true, false)]
+
+She plants a kiss on your lips and mutters, "*Can't forget this,*" as she puts her dildo away. You find yourself smiling and watching her strap-covered form jiggle pleasantly as she bounds away from you into the distance. Your eyelids drift closed and your lips go numb as her drugged lipstick begins to put you out.
+
+Your eyes roll up into your head, leaving you looking dumber than ever. Damn, like, that was, like, totally fucking amazing![do fx sexReward("no", "Vaginal")][do goto @camp][else]The goblin saunters up to you, wiggling her hips with a needy, sexual sway.  She opens a small pouch and pulls out a tube of lipstick, pausing to apply it to her lips.  She caps off the tube and blows you a kiss with a wet smacking sound as she steps up to your [if ((player.hp < 1))]defeated[else]trembling[/if] form.  Your breath is knocked from your body as she drops all her weight onto your middle, making her ass and well-rounded tits jiggle enticingly.   She reaches up to twist her nipple-studs, grinding the sopping wetness of her crotch up and down your belly.
+
+Your body grows hot, responding to the tiny fetish-slut's outrageous display of desire.  [if ((cockTotal() > 0))]The warmth spreads, growing larger [if ((cockLength(0) <= 7))]as your bulge begins to press between her soft ass-cheeks[else][if ((cockLength(0) <= 14))]as your bulge grows upwards between her ass-cheeks and lays against the small of her back[else]as your bulge grows up her back and creeps towards her shoulders steadily[/if][/if].  [/if][if (hasVagina())][if ((vaginalWetness(0) <= 1))]The lips of your sex engorge, becoming almost as puffy as the goblin's.  [else][if ((vaginalWetness(0) < 4))]Feminine lubricant soaks into the back of your [armor].  [else]It rapidly forms into a puddle as your [vag] does its best to show just how ready you are.  [/if][/if][/if]Your [nipple]s poke upwards, giving the goblin easy targets.  She grabs hold of them [if (hasFuckableNipples())]slipping her thumbs inside the tender cunts and pinching against them tightly[else]twisting and tweaking[/if], torturing you with pain and pleasure.
+
+
+
+Although she's not going to back off, the goblin might want to play with you. Maybe give the horny bitch a hint?[/if][/if]
+<<<SCENE>>>
+---
+id: "gobbo_gets_raped_fem"
+npc: "goblin_scene"
+image: "goblin-win-female-taur-rapedfem"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:670"
+todo: 1
+---
+[if (isTaur())]You pick up the goblin, holding her tightly against your side with your arm. You tear a piece of supple leather off of her slutty garments and use it to bind her arms behind her back, just to be sure she can't do anything. She looks up at you, her eyes wide and frightened at the thought of being at the mercy of a much larger creature. In spite of it all, she seems more than a little turned on, if the juices staining your flank are any indication. You look down at her and remark, "*So the little skank has a submissive streak huh?*"
+
+She blushes red and the flow of feminine fluid thickens as she nods. You know she'll probably enjoy whatever sexual act you could perform with her, so you may as well surprise her. A cruel idea forms in the back of your mind – getting revenge for her attempts to drug you. You easily rip the pouches from her belt and pull out a few random bottles. The goblin, understanding your intent, begins struggling to free herself, but you easily restrain the smaller woman and force the drugs into her mouth, one after the another. When she tries to spit them out, you massage her throat, triggering her instinct to swallow.
+
+By the third bottle she's given up on struggling free and is instead attempting to find some part of your body to grind against. Her mouth is open wide and her entire face is flushed reddish-purple with desire. You finish force-feeding her the remaining bottles and release her, catching her ankles just before she hits the ground. The scent of her arousal and the vapors from all the drugs and aphrodisiacs give you a bit of a 'contact high', at least in the sense that your [vag] drips with feminine moisture. Your arousal can wait. This slut needs to be punished.
+
+You flip the creature back into the crux of your arm, this time with her facing the opposite direction. *THWACK!* Your hand smacks her nicely rounded ass. You pull back, feeling drops of wetness thanks to her prominent pussy-lips. The little bitch's cunt is so inflamed with need that she's practically squirting from a simple spank. You swat her again, watching her entire body tense and feeling her fluids splatter you. "*YOU GOT ME WET, YOU CUNT!! BAD BITCH!*" you scold, slapping her even harder.
+
+The goblin squeals, though in delight or pain you can't be sure. You start spanking her harder and harder, turning her ass from green to red with the repeated abuse. Her entire body begins convulsing and squirting, splattering your arm with her honey. She got off on it! Well, after that kind of show, she's going to get you off too - or else!
+
+You drop her for real this time but don't give her the opportunity to stand, roughly shoving your [vag] on top of her. She thrashes against you, too lost to her own pleasure to realize what's going on. Her tiny fists beating weakly against your haunches feels surprisingly good, and you allow it to continue for a while until you've had enough 'foreplay' and start to roughly rub your box against her face, letting her tongue slip into your folds.
+
+You can't see what she's doing but her struggling soon stops as the flavor and scent trigger her to lick. You tremble; it feels WAY better than it should. Perhaps some of her potions have left a residue on her lips and tongue, but you don't care. You put even more of your considerable weight onto the little slut as your hind legs go weak from pleasure. She reacts by sliding her hands up and pounding on your [clit], trying to get you off of her.
+
+Her efforts are rewarded as you cum on the drugged green bitch, leaving the taste of pussy on her tongue. Her face has a strange dopey smile on it, and she looks like she's in some strange state in between consciousness and sleep. You watch as she twitches and writhes on the ground, gasping for air and orgasming repeatedly. While at first you're worried, the convulsions start to slow down; the little twat ought to be fine.
+
+You casually dress, ignoring the pants and moans from the blissed-out goblin, and prepare to leave. Taking one last look over your shoulder, you realize her fluids have made a puddle bigger than her. She'll probably have a hell of a hangover when she wakes up. You sigh and trot off, feeling a bit guilty about overdoing it.[else][if (isNaga())]You slither over to the helpless goblin, who watches you half in fear, half in curiosity. [if ((player.faceType == todo("Face.SNAKE_FANGS")))]You bare your fangs at her and the curiosity disappears. She turns to run, but your tail is faster than she is.[else]You smile at her and the fear disappears. She's still wary though, and you make sure to grab her with your tail before she changes her mind about you.[/if]
+
+You wrap yourself tightly around your struggling prey, in the process removing her slutty 'clothes'. The incapacitated goblin whimpers plaintively at you and you respond by giving her cunt a smack with your hand. Pulling your hand away, you're surprised at how wet it is. You wipe it dry on her face and bring your head down to her ear.
+
+[if ((player.cor > 60))]You hiss something incoherent to the terrified woman, who starts to quiver in your grip. Laughing, your fingers slide into her mouth and she begins to suck on them in an attempt to appease you. Her tiny tongue feels wonderful; clearly she's very experienced at this.  Using your fingers, you spread open her mouth. She's confused but can't resist as you fiddle with something beside you. She realizes what's about to happen too late, as you pull off a number of shiny flasks from her pouches. As punishment for trying to poison you, you start emptying bottle after bottle into her mouth, stroking her throat and forcing her to drink them down.
+
+[else]You ask her if she's sorry for trying to poison you as your fingers slide around her face. She nods vehemently at you, too constricted or afraid to answer. You smile pleasantly at her and feel her body relax a little in your grip.  Your fingers slide into her mouth and she sucks on them eagerly, clearly not wanting to anger you. Her tongue is talented and you enjoy the experience for a little until you decide you've toyed with her enough.
+
+Opening your fingers, you open her mouth and prevent it from closing. The confused goblin tries to see what you're doing beside her but can't. When you bring up a handful of shiny flasks from her pouches though, her body tenses again and she whimpers at you.
+
+Your pity for the creature doesn't extend quite far enough to prevent you from punishing her though, and you pick out some of the less potent looking concoctions from the bunch. While stroking her throat gently to make sure she swallows you pour in vial after vial.
+
+[/if]The effects don't take long to materialize, and soon the slut is a purplish hue and desperately trying to grind against your coils. She pants and moans in frustration as her dripping cunt can't get enough pleasure from your smooth underbelly, while you wait, enjoying the sensations.
+
+You slide your tail up to her cunt and tweak her clit with the tip. She immediately releases a gush of fluids, thoroughly coating your already slick and sticky coils in more of her cum. You waggle your finger in front of her face to tell her off; you're not done with her yet.
+
+With a smooth motion your tail slides inside her, causing her to moan in pleasure and buck her hips. You squirm about inside, stretching her so wide you suspect she'll be gaping for quite a while. The tip of your tail hits the end of her love canal and you're surprised to find her uterus is pulsating, trying to grip at something that's not there. Curious, you move your tail up to the opening, which grabs you and drags you inside her womb. You smile at the pleasure-overloaded goblin and begin stroking at the walls. She clamps down hard on you and screams out in ecstasy as her eyes roll back into her head.
+
+With no warning you pull out your entire tail, feeling a massive gush of fluids sliding out behind you. The goblin is barely conscious, so you look around inside her pouch for something to help. Nothing seems to look like it would help your cause though, and you're beginning to regret being so vicious, when you notice a particularly tiny flask at the very bottom.
+
+You pull it out and examine it. Not much more than a centimeter long, it's filled with a white fluid. There's a label, but the lettering is far too small to read. You think you can make out the word "*wake*", but aren't entirely sure.
+
+Shrugging, you dump the contents into the goblin's mouth, little more than a drop that's quickly absorbed into her tongue. For a moment nothing happens, then the tiny figure starts to shake violently. Not sure what to do, you simply stay as you are, holding her tight. The shaking stops as suddenly as it started though, and you think you might have killed her.
+
+That's proven very false in a moment though, as her eyes fly open and she yells out "*WHOOOOOO!*". You're startled at the sudden change in demeanor, but decide to roll with it, shoving your [vag] into the evidently very energetic little creature.
+
+You hear a muffled yell of "*YOU GOT IT BOSS!*" as she starts licking and gently chewing at you. The feeling is wonderful and you can't help but wonder what was in the vial, but the thought is wiped from your mind as you cum, spraying all over her.
+
+You orgasm repeatedly, the goblin not tiring and the residue of the various substances you poured into her still coating her lips and tongue, making you not feel like stopping. Eventually you grow tired, releasing the goblin from your coils. She lands on her feet, does a pirouette, runs about the clearing for a bit (all while giggling like a madwoman), then collapses face first onto her 'clothes'.
+
+Thoroughly confused about what just happened, you decide not to test fate by sticking around near the heavily drugged creature and make for camp as soon as you've grabbed your things.[else]You pick up the goblin, sitting her onto your knee and restraining both her arms behind her back with your left hand.  You tear a piece of supple leather off of her slutty garments and use it to bind her arms there.  She looks up at you, her eyes wide and frightened at the thought of being at the mercy of a larger creature.  In spite of it all, she seems more than a little turned on, if the juices staining your knee are any indication.  You look down at her and remark, "*So the little skank has a submissive streak huh?*"
+
+She blushes red and the flow of feminine fluid thickens as she nods.  You know she'll probably enjoy whatever sexual act you could perform with her, so you may as well surprise her.  A cruel idea forms in the back of your mind – getting revenge for her attempts to drug you.  You easily rip the pouches from her belt and pull out a few random bottles.  The goblin, understanding your intent, begins struggling to free herself, but you easily restrain the smaller woman and force the drugs into her mouth, one after the another.  When she tries to spit them out, you massage her throat, triggering her instinct to swallow.
+
+By the third bottle she's given up on struggling and is instead trying to grind her cunt into your knee.  Her mouth is open wide and her entire face is flushed reddish-purple with desire.  You finish force-feeding her the remaining bottles and shove her, catching her ankles to hold her over your leg with her ass in the air.  The scent of her arousal and the vapors from all the drugs and aphrodisiacs give you a bit of a 'contact high', at least in the sense that your [vag] [if ((vaginalWetness(0) < 2))]grows puffy and moist[else][if ((vaginalWetness(0) < 4))]drips with feminine moisture[else][if ((vaginalWetness(0) < 5))]slowly begins to soak your thighs[else]drools with need, puddling under you[/if][/if][/if].  Your arousal can wait.  This slut needs to be punished.
+
+***THWACK**!* Your hand smacks her nicely rounded ass.  You pull back, feeling drops of wetness thanks to her prominent pussy-lips.  The little bitch's cunt is so inflamed with need that she's practically squirting from a simple spank.  You swat her again, watching her entire body tense and feeling her fluids splatter you.
+
+"*YOU GOT ME WET, YOU CUNT!!  BAD BITCH!*" you scold, slapping her even harder.
+
+The goblin squeals, though in delight or pain you can't be sure.  You start spanking her harder and harder, turning her ass from green to red with the repeated abuse.  Her entire body begins convulsing and squirting, splattering your arm with her honey.  She got off on it!  Well, after that kind of show, she's going to get you off too - or else!
+
+You pull her off your leg and shove her face into your [vag].  She thrashes against you, too lost to her own pleasure to realize what's going on.   Forcefully you put her plump little lips on your box and grind, letting her tongue slip into your folds.  Her eyes are little white slits, her pupils rolled up out of view, but there's enough of something in there that her tongue recognizes the taste and starts licking.  You tremble; it feels WAY better than it should.  Perhaps some of her potions have left a residue on her lips and tongue, but you don't care.
+
+You cum on the drugged green bitch, [if ((vaginalWetness(0) > 4))]splattering her with your fluids[else][if ((vaginalWetness(0) > 3))]coating her face with the proof of your pleasure[else][if ((vaginalWetness(0) > 2))]leaving her sticky with your nether-juices[else]leaving the taste of pussy on her tongue[/if][/if][/if].  [if ((biggestLactation() >= 3.5))]Milk explodes from your nipples, soaking the petite slut.  [else][if ((biggestLactation() > 2))]Twin streams of milk soak the slut's hair, running down her face like white tears.  [else][if ((biggestLactation() >= 1))]Milk dribbles from your nipples, falling into the little slut's hair.  [/if][/if][/if]Her face has a strange dopey smile on it, and she looks like she's in some strange state in between consciousness and sleep.  You grab her by the hair and toss her on the ground, watching her body twitch and jump as her orgasm continues to rack her body.  It looks like it's starting to slow down, the little twat ought to be fine.
+
+You casually dress, ignoring the pants and moans from the blissed-out goblin, and prepare to leave.   Taking one last look over your shoulder, you realize her fluids have made a puddle bigger than her.  She'll probably have a hell of a hangover when she wakes up.  You [if ((player.cor > 50))]smirk[else]sigh[/if] and saunter off, feeling [if ((player.cor < 50))]a bit guilty about overdoing it.[else]thoroughly satisfied with your revenge.[/if][/if][/if][do fx sexReward("saliva", "Vaginal")][do goto @camp]
+<<<SCENE>>>
+---
+id: "rape_a_goblin_corrupt_too_big"
+npc: "goblin_scene"
+image: "goblin-win-male-corruptedfuck"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:780"
+todo: 0
+---
+You begin to remove your [armor], looking down on your helpless would-be-attacker and soon-to-be victim while licking your lips hungrily. Your [cocks][if ((cockTotal() == 1))] is[else] are all[/if] far more aware of the situation than she is as you stoop down and strip her of every scrap of her admittedly sparse clothing. While you look her over, [if ((cockTotal() > 1))]one of your [cocks] comes to rest on top of her and the fact that it's [else]your [$ desc('cock', biggestCockIndex())] comes to rest on top of her and the fact that it's [/if][if ((cockLength(0) < 20))]about as long as her entire torso[else]bigger than she is[/if] gives you a wicked idea.
+
+You have a seat, legs wide, on the ground and hold the little goblin whore with her relatively tiny slit resting at the tip of your [$ desc('cock', biggestCockIndex())]. Finally out of her stupor a look of extreme conflict crosses her face as her need for cock and cum goes to war with her survival instincts. On the brink of defeat, those instinct suddenly regroup and beat back her lust once she feels the pain of just the [cockhead] of your [$ desc('cock', biggestCockIndex())] starting to stretch out her [monster vagina]. She does all she can to resist, but with the way you're holding this is little more than flailing wildly and pushing against your [$ desc('cock', biggestCockIndex())] with her feet, practically climbing it like the tree trunk it must look like from her perspective.
+
+Both of you dripping with sweat from your respective exertions, you slowly begin to realize the combination of her furious struggling and the tightness of her [monster vagina] is going to keep you from the penetration you were so looking forward to. However, as you begin to consider finishing off in her throat, a darkness stirs and another idea crosses your mind.
+
+The goblin relaxes a little when she feels you no longer pressing her down onto your [$ desc('cock', biggestCockIndex())]. She absolutely thrills when you bring her tiny pussy to your lips and begin to have at it. Your tongue plays around both on the inside and outside of her [monster vagina] until you coax her little nub out from hiding. You wrap your lips around it and begin putting your corruption to task. As you drive the goblin slut closer and closer to orgasm, working over her clit with an expertise rarely found outside the infernal ranks, bolts of corrupt energies travel from your tongue, through her clit, and deep into her core. As she cums, screaming, you pull off of her, admiring the outward signs of your demonic handiwork. What before was an average sized love button has swollen five times its size into a proud, engorged clit... and that's not the only thing you enlarged.
+
+You reposition your fucktoy so that now she's facing away from you and again bring your [$ desc('cock', biggestCockIndex())] into contact with her [monster vagina]. Again she struggles, but after her orgasm she doesn't have the strength to put up a decent fight; all her resistance does is arouse you further, now that she's fighting the inevitable. You begin to press her down onto yourself.
+
+"*Too much...*" she says, weakly. The tip of the head pops in.
+
+"*You'll kill me...*" she pleads. The rest of the head follows.
+
+"*Stop...*" she begs. The shaft starts to sink in.
+
+"*Don't...*" More enters her small body.
+
+"*Please...*" She fills to capacity.
+
+"*Please...*" And beyond.
+
+"*... Fuck me.*"
+
+You ram home the rest of your [$ desc('cock', biggestCockIndex())] left outside of your newly christened dick jockey. It's enough to orgasm the bitch, and you haven't even gotten started. You [if ((cockLength(0) < 20))]can feel the massive bulge in her midsection[else]stretch her so much that you can see the bulge even from this angle[/if] and it drives your lust even higher. You withdraw more cock from the hole than your cum starved slut has body, causing her eyes to roll into the back of her head as her [monster vagina] clamps down on you and she cums again. Every time you pull out or hammer home brings her off to the point that by the time you've both gotten down on all fours, rutting like a pair of wild animals, she can only lie there, practically foaming at the wide open mouth[if ((biggestTitSize() >= 1))], her head resting between your [breasts][if ((biggestLactation() >= 1))] as your [nipple] [if ((biggestLactation() < 2))]occasionally drip milky tears onto her face[/if][if ((biggestLactation() < 3))]weep streams of milk onto her features[else]plaster her with gouts of fluid[/if][/if][/if]. Her hair is matted with[if ((biggestLactation() >= 1))] milk and[/if] the sweat of both of you, and the only sound she makes is an occasional gurgle of ecstasy every few orgasms.
+
+"*Alright, whore. You wanted my babies? Here. They. CUM!*" you yell. However, [if (hasVagina())]while your [vag] [if ((vaginalWetness(0) <= 3))]juices [else][if ((vaginalWetness(0) <= 4))]floods [else]explodes [/if][/if][if ((cockTotal() > 1))]and the rest of your [cocks] drench her, [/if][else][if ((cockTotal() > 1))]while your other cock[if ((cockTotal() > 2))] drench her, [else] drenches her, [/if][/if][/if]the bitch is too tight! Like a natural cock-ring! [if ((balls() >= 2))]Your [balls] are trying but, h[else]H[/if]er spasming [monster vagina] is clamping down so hard on your [$ desc('cock', biggestCockIndex())] that it can't release.
+
+The moment passes and you're left unsatisfied.  This only serves to piss you off as your cum receptacle fails in its one duty. You, however, are undaunted. In fact, you redouble your efforts. If this size queen slut wants to deny you your pay-off while getting off herself, well, you'll just have to cum her into oblivion the next go-round.
+
+For what seems like hours you almost literally screw the brains out of her little green head, working yourself back up to the brink. You consider pulling out this time, but decide against it. At least two loads worth at once; it'll work, and the bitch has it coming.
+
+"*Let's. Try. This. AGAIN!*" you shout, pulling the two of you back into a sitting position and arching both of your backs.
+
+Your [$ desc('cock', biggestCockIndex())] is pressed so firmly against her skin that you can see the cum working its way up and out of your shaft and bloating your goblin toy with only the first shot. [if ((cockTotal() > 2))]Your remaining [cocks] blast geysers into the air, coating you both in your spunk. [/if][if ((cockTotal() == 2))]Your remaining penis blasts geysers into the air, coating you both with spunk. [/if]The same tightness that prevented your cumming the first time now ensures that none of the copious amount of seed you blast into her escapes until you pull out. It's a good thing your corruption was so effective, as she is beginning to look pregnant enough to hold a beach ball.
+
+Finally you blow your last wad into this latest piece of ass, shoving her off of your [$ desc('cock', biggestCockIndex())] and letting her fall to the ground. The impact sends torrents of cum sluicing out of her.
+
+You stand and prepare to leave, looking down at the goblin slut you just finished with.
+
+"*I hope my daughters are a better fuck than their bitch mother,*" you say. "*Tell'em to find me if they want to get split like a log too.*"
+
+She absolutely will.[do fx sexReward("vaginalFluids", "Dick")][do stat cor += 1][do goto @camp]
+<<<SCENE>>>
+---
+id: "man_rapes_goblin_too_big"
+npc: "goblin_scene"
+image: "goblin-win-male-corruptedbj"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:856"
+todo: 0
+---
+You whip out your stiffening maleness, revealing its [if ((cockArea(biggestCockIndex()) < 80))]nearly [/if] absurd size to your victim.  The goblin-girl's eyes grow to the size of dinner plates in shock as she takes in the view.   Knowing you'll try regardless of the size-mismatch, she spreads her legs and settles herself more comfortably on the ground.
+
+You [if ((player.cor < 50))]shrug and guess you may as well try since she's ready[else]grin, happy to try and stretch her around yourself[/if].  The [if ((cockType(0) == "HORSE"))]flare[else]head[/if] of your [$ desc('cock', biggestCockIndex())] visibly pulses in excitement as you brush it against her already-slick folds.  She squirms under you, clearly enjoying the feeling of you pushing against her opening.  With painful slowness, you begin pushing forward, feeling her body stretch around your [if ((cockType(0) == "HORSE"))]flare[else]crown[/if], but after a moment or two of progress the tiny passage will stretch no more, and you're sure you can't force any more in without hurting her.
+
+Disgruntled with the tease, you pull out and slide it onto her torso, pinning her underneath your [$ desc('cock', biggestCockIndex())] and smearing her face and body with her juices.  Her tits squish down enough that her erect little purple nipples barely poke out on each side.  The little slut looks relieved and more than a little turned on.  She licks her lips and speaks happily, "*Thanks hun, I think you would have torn me in half!  Don't worry, I'm more than happy to get soaked with your cum,*" as she wraps her arms and legs around you[if (hasKnot(0))] hooking the heels of her feet just behind your knot[/if].
+
+"*She's good at this,*" you muse as she begins grinding underneath you, using her legs to piston her entire body up and down your length, her arms and hands rubbing and caressing you with surprising passion.  The feeling is intense – these goblins know how to please a [if ((gender() == 3))]herm[else]man[/if], that's for sure!  You start dripping with excitement, soaking the goblin's face with an errant drop.  Her smile only broadens when she blinks it away.   A trail of warm wetness licks its way up your tip as the goblin greedily begins to devour your pre, going so far as to lick it from your urethra.  Your [hips] twitch, lifting her off the ground as she clings to your member.
+
+You'd never think such an act would be so enjoyable, but it's just too good.  You lose control, blasting a load of hot seed over the goblin's face.  She sputters and tries to wipe the spunk from her eyes when your next blast hits her square in the forehead, unbalancing the sprightly woman.   She thumps down hard on the ground after losing her grip on your spasming [$ desc('cock', biggestCockIndex())].  You step back, dick bobbling in the air as your orgasm finishes, [if ((cumQ() < 75))]splattering her a few more times with potent seed.  [else][if ((cumQ() < 250))]painting her with a thick layer of seed.  [else]soaking her and leaving her in a thick puddle of seed. [/if][/if]The green slut seems to handle it pretty well, even going so far as to scoop up your spunk and rub it into her cunt as she masturbates.  She licks her lips as she watches you redress, a sultry smile on her cum-painted face, "*You tasted as good as I thought stud!  Maybe shrink that bad-boy down and come visit me for a better visit next time ok?  Hopefully by then all this baby batter I'm cramming into my box will give me a nice belly for you to rub!*"
+
+You shake your head and leave, somewhat drained and relieved by the experience.[do fx sexReward("no", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "gats_goblin_boners"
+npc: "goblin_scene"
+image: "goblin-win-male-goblinboners"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:996"
+todo: 0
+---
+The goblin lies strewn across the ground upon her stomach, exhausted from the battle. Her plump legs are unintentionally spread open while her ass pokes up into the air, giving you a clear view of her wet pussy as she tries to get herself off.  It seems as if the green-skinned slut has already forgotten about you - too many fruitless encounters might've caused her to give up hope on finding a virile specimen to pump her full of cum.
+
+Luckily for her, you have every intention of changing that.
+
+You begin to fondle your cock[if ((cockTotal() > 1))]s[/if] as you walk towards the unsuspecting goblin girl, taking in the sight of her perfectly round cheeks as they jiggle against her hurried movements, her soft thighs clenched against the eager hand between them.  Bending down, you quickly grab the goblin's ample hips, causing the girl to squeak in surprise as she turns around to catch the sight of your erect length[if ((cockTotal() > 1))]s[/if].
+
+"*W-woah!  Hey stud, whaddya think you're doing back there?*" she yelps, more surprised than scared at your sudden appearance.  Instead of answering, you decide to grab your cock[if ((cockTotal() > 1))]s[/if] and slap [if ((cockTotal() == 1))]it[else]them[/if] against the bare flesh of her ass, whilst your victim anxiously awaits your next move.  You take your time massaging the goblin's slutty ass with your bare hands before sliding your [$ desc('cock', smallestCockIndex())] in between her soft cheeks.  Your horny victim appears impatient, attempting to grind against you as she spreads her moist lips open, enthusiastic that she's found someone willing to mate with her.  You slap her ass firmly as you quicken your thrusting - seconds before finally plunging [if ((cockTotal() == 1))]your dick inside the panting whore, pushing her forwards violently as you enter her tight snatch[else][if ((cockTotal() == 2))]both of your dicks inside the panting whore, pushing her forwards violently as you enter her tight snatch and asshole[else]two of your dicks inside the panting whore, pushing her forwards violently as you enter her tight snatch and asshole - your other cock[if ((cockTotal() >= 4))]s[/if] remaining sandwiched in between her asscheeks[/if][/if].
+
+You roughly pound against the goblin girl, maintaining a firm grip on her hips while she squeals with delight.  The sound of your groin slapping against her echoes throughout the area, followed by your grunting and the goblin's moans of ecstasy.  Your victim struggles to lift herself up by her arms, only to collapse back down from the feeling of you invading her insides.
+
+Eventually you begin to feel yourself coming to a climax, your movements getting faster and faster as you build up to your release.  The goblin below you has already lost herself to the pleasure of your [$ desc('cock', smallestCockIndex())], her eyes rolled upwards and her tongue drooling out of her mouth while her slutty face rubs against the ground you're currently pounding her on.  With a final thrust, your hips lurch forward as you paint her insides with your thick spunk, relishing in the feeling of your ejaculate filling her up to the brim and plugging her entrance[if ((cockTotal() == 2))]s[/if].  You slowly release yourself from her tight body, finishing off by covering her curved back and pert rump with the rest of your seed.
+
+You pick yourself back up, jerking yourself slowly as cum dribbles from your [$ desc('cock', smallestCockIndex())] onto the collapsed body of the goblin.  It'll be awhile before she comes back to consciousness, but you're certain she'll have a better appreciation for sex when she does.[do fx sexReward("vaginalFluids", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "gobbo_gets_raped_male_fits"
+npc: "goblin_scene"
+image: "goblin-win-male-getridden"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:891"
+todo: 0
+---
+[if ((cockArea(biggestCockIndex()) > (monster_vaginalCapacity() * 0.8)))]You pick up the defeated goblin, looking her over. She crosses her arms across her chest pitifully and asks, "*What now?*" with her eyes darting down when she thinks you won't notice. A grimace temporarily crossing her face at the size of your [$ desc('cock', biggestCockIndex())]. You get the idea of giving her more cock than she can handle, and lower her down towards your [$ desc('cock', biggestCockIndex())]. The tip slips between her moist and folds, stretching her and taking some of her weight off your arms. She winces slightly, wrapping her legs as far around your [hips] as possible.
+
+You start walking, letting your movements work with gravity, allowing you to penetrate her with little difficulty. Those puffy wet walls clench you tightly as she slides down[if ((cockType(0) == "DEMON"))], rubbing painfully against your demonic nubs[else][if ((cockType(0) == "HORSE"))], feeling painfully tight around you[else][if (hasKnot(0))], stretching painfully around your knot[/if][/if][/if]. With each and every step she slides down further, stretching her to capacity, until she sits almost completely impaled on you, grabbing your [if ((biggestTitSize() >= 1))][allbreasts][else]torso[/if] to help support herself.  A steady pulse of motion massages you in time with the green girl's breathing.  You realize just how much of her body must be devoted to accommodating monstrous members, no wonder goblins are so fragile in a fight!
+
+She pants happily, her tongue rolling free from her mouth as she comments, "*So full. . .*"  Still wincing from the monster inside her, she begins to cheer you on, "*oooh go-ah-faster! I wanna bounce!*"
+
+It's all the encouragement you need, and you break into a run, feeling her lithe form bounce on your [$ desc('cock', biggestCockIndex())], drawing out a cacophony of cries ranging from happy wails and moans to slight yelps of pain.[else]You pick up the defeated goblin, looking her over.  She crosses her arms across her chest pitifully and asks, "*What now?*" with her eyes darting down when she thinks you won't notice.  You muse to yourself 'great minds think alike' and lower her down towards your [$ desc('cock', biggestCockIndex())].  The tip slips between her moist and parted folds, brushing against her entrance and taking some of her weight for you.  She goes cross-eyed and smiles happily, wrapping her legs as far around your [hips] as possible.
+
+You start walking, letting the movements work with gravity to allow you to effortlessly penetrate her.  Those puffy wet walls clench you tightly as she slides down[if ((cockType(0) == "DEMON"))], rubbing perfectly against your demonic nubs[else][if ((cockType(0) == "HORSE"))], feeling absolutely perfect around you[else][if (hasKnot(0))], stretching tightly around your knot[/if][/if][/if].  With each and every step you take, she slides down further, until she sits fully impaled on you, grabbing your [if ((biggestTitSize() >= 1))][allbreasts][else]torso[/if] to help support herself.   A steady pulse of motion massages you in time with the green girl's breathing, making you realize just how much of her body must be devoted to accommodating monstrous members.
+
+She pants happily, her tongue rolling free from her mouth as she cheers you on, "*oooh go-ah-faster!  I wanna bounce!*"
+
+It's all the encouragement you need, and you break into a run, feeling her lithe form bounce on your [$ desc('cock', biggestCockIndex())], drawing out a cacophony of happy wails and moans.[/if]  Her tiny fists dig into your [if ((biggestTitSize() >= 1))]tits[else]skin[/if] as she hangs on, clenching and smashing her ample tits against you.  You run hard, feeling her bounce and wriggle as her cunt and rapid breathing begin squeezing and milking you like never before.  You're sure if you could feel like this every time you took a jog, you'd be in great shape.
+
+"*Ooh fuck stud, bounce me! Yeah just like that,*" she moans, "*Are you gonna cum? Omigod please cum, I need you to fill me like this!*"
+
+The familiar tightness of a coming orgasm grows in your groin, tightening as you near release.  You pick the pace, full out sprinting, letting the girl bounce and jiggle as she clings to you, supported entirely by your [$ desc('cock', biggestCockIndex())].  [if (hasBalls())]Your [balls] tighten, releasing the seed of your orgasm.  [/if]The howl of a powerful orgasm fills your ears as your cumming sets off the little green cock-sleeve.  One of her hands lets go, and starts rubbing her belly while she kisses and licks your belly-button.[if ((cumQ() >= 250))]  Your enhanced body easily stuffs her full of cream, pudging her belly out slightly and dripping down your [if (hasBalls())][balls][else]legs[/if].[/if][if ((cumQ() >= 500))]  The orgasm is so potent that by the time you wind down, she looks heavily pregnant and your cum squirts out of any gap it can find between her walls and your [$ desc('cock', biggestCockIndex())].[/if]
+
+You pant and stop, pulling the stuffed goblin off you and setting her on the ground, smiling in satisfaction as your cum [if ((cumQ() >= 250))]pours out in a river[else]leaks[/if] from her now-gaping twat.  She rubs her belly and blows you a kiss, still trying to catch her breath.  You smirk and begin redressing.  Once finished, you start walking away, but she calls out one last time to you, "*Ummm I hope you don't mind if I find you again.  I need more of your baby batter so I can give you lots of beautiful sluts to fuck!*"
+
+[if ((player.cor > 50))]Chuckling[else]Shuddering[/if], you make your way back to camp, satisfied.[do fx sexReward("vaginalFluids", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "gobbo_butt_secks"
+npc: "goblin_scene"
+image: "goblin-win-male-buttsex"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:645"
+todo: 0
+---
+As usual, you easily defeat another slutty goblin. Was there any doubt you could? Knowing what's about to happen, the goblin braces herself for the inevitable. Her face is flushed from arousal as she licks her lips. To goad you even further, she spreads her legs, revealing more of her sopping cunt.
+
+"*Fuck me, stud!*" she begs. Though defeated, she has to gall to make demands. "*Pump me full of your baby batter!*" Her defeat doesn't seem to do much to silence her tongue.
+
+You're insulted. Who emerged victorious from the prior battle? You could have left her there to wallow in a pool of her own juices if you weren't so damn horny yourself. So what do you do? After some silent pondering, you get a deliciously wicked idea.
+
+After quickly removing your [armor], you tear off what little clothing the green-skinned woman is wearing.  With ease, you lift her off the ground and position her over your [$ desc('cock', 0)]. The little goblin whore is so enthralled with you that her body quivers from excitement.
+
+With a sneer, you take the crown of your [$ desc('cock', 0)] and press it not against her drenched pussy lips, but her asshole!
+
+"*Not there!*" she begs, her lips trembling and eyes watering. "*I need your spunk to make my own tribe!*" she explains.
+
+You say nothing to the trembling woman in your grasp. No words could describe the joy you feel from crushing her dreams. By the elders, this world has truly corrupted you, and you love it!
+
+Without any reservations, you slam the goblin whore onto your [$ desc('cock', 0)], virtually impaling her! The immediate tightness of her asshole nearly drives you over the edge! The more she squirms, the tighter her ass muscles squeeze you. You stand frozen in ecstasy for a moment, your tongue drooping out of your mouth and eyes rolling into the back of your head.
+
+Protesting, the goblin squirms more, even going as far as to beat her fists into your chest; she's so feeble at the moment that her strikes actually tickle. Her puny assault is enough to knock you out of your carnal daze. You grin manically as you grasp her tiny waist and hammer her! Your [$ desc('cock', 0)] quickly adjusts to her stretching asshole as you thrust harder and deeper!
+
+"*This isn't what I wanted!*" she cries, "*This isn't what I wanted!*" If your [$ desc('cock', 0)] expanding her ass wasn't enough, she can feel your [if (hasBalls())][sack][else][hips][/if] smacking her plump rump with each thrust, as if to tease her.
+
+The tight confines of the goblin's asshole prove too much for you. Your body convulses wildly as you unload a massive load in her. Spent, you throw the little whore onto the ground; you have no further use for her at the moment.
+
+As you pick up your [armor] and begin to get dressed, you glance at the goblin. Her hands began to dig in her now stretched out anus, desperately trying to gather the cum you deposited in her. Smirking, you walk away nonchalantly, quite pleased with yourself.[do goto @camp][do fx sexReward("no", "Dick")]
+<<<SCENE>>>
+---
+id: "goblin_condomed"
+npc: "goblin_scene"
+image: "goblin-win-male-goblincondomed"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:953"
+todo: 1
+---
+Defeated, the goblin girl's knees give out and she sinks backward, lying on her back with her emerald ankles suspended above her head. "Use me," she begs, "humiliate, degrade, and debase me! Just, whatever you do, fill me!" As you strip off your [armor], she spreads her legs as wide as she can, the wanton girl presenting her drooling pussy to you, puffy green lips already dripping with beads of anxious sweat and eager lubrication. She wiggles in the dirt, gripping her plump rear with both hands and lifting her ass into the air for you, hopefully. You can practically feel the heat pouring off the small slut's cum-hungry cunt, her breeding-fever leaving her eyes glassy and unfocused. Standing over her, it's clear that the only things she's even aware of are the pulsing pussy between her legs and your burgeoning erection.
+
+Impatiently, she thrusts her legs out and hooks her toes around your lower body, trying to pull you closer while still keeping her needy hole accessible. Her olive feet clench around your flesh, her soles firm and muscular on your [$ todo("player.skinFurScales()")] as she slides up and down the outsides of your [hips]. Dragging her heels across your thighs, the goblin pushes her feet together on either side of your [$ desc('cock', cockThatFits(monster_vaginalCapacity()))], the balls of her jade skin pressing against [if (hasBalls())]your throbbing sack[else]the base of your shaft[/if] while her digits curl around your member like thick fingers. Stroking you slowly at first, the lime-hued girl picks up her tempo and alternates to the soft embrace of the silken skin between her instep and her calf, using the firmness of her ankles to massage your dick to full-mast. Quivering between her feet, blobs of pre-cum begin to leak from your tip, nearly transparent globules rolling down your glans. The goblin uses her big toes to gather up the warm fluid reverently, letting it flow between each digit gleefully before spreading it back onto your shaft with firm caresses, kneading the seedless ejaculate into your flesh like oil, her feet glistening like sea-green beryl with your fluid.
+
+By now, a widening lake of over-stimulated honey has pooled under the lascivious girl. Moaning lewdly, her fingers still digging into her ass cheeks, you realize the goblin is cumming just from giving you a footjob. She needs your dick so badly that it's almost pathetic and a wicked idea crosses your mind.  Taking hold of her pre-cum slick feet, you run your fingers along her ejaculate-softened skin, tickling and rubbing her soles until the girl squeals in ecstasy, clenching her eyes shut as her panting desire becomes too much for her to keep her hands away from her cunt any longer. With a warm splash of overflowing honey, she digs the fingers of her right hand into her verdant slit, her left hand rubbing her jade clit in widening circles so quickly the vibrations jiggle her butt in the mud she's made of the forest floor. While she's distracted, [if ((0 == 0))]you work your spinnerets, the delicate organ weaving a long, thin sheath of finely meshed spider silk, taking care to leave the sticky strands between the inert layers of the flexible condom. Sliding it over your [$ desc('cock', cockThatFits(monster_vaginalCapacity()))], you marvel at how light it is! You can even feel the wind's breeze through the silken covering.[else][do fx destroyItems("CONDOM", 1)]you tear open the packet and slide the latex condom over your [$ desc('cock', cockThatFits(monster_vaginalCapacity()))], marveling at how transparent and shiny it is. You don't think the goblin will be able to notice that until it's too late![/if] Time to give the goblin what she asked for, if not what she wanted.
+
+Still holding her wriggling feet, you bend down and pull her legs apart as far as you can, muscles stretching almost wider and wider as her inner thighs clench against the tugging. The added pressure along with her own frantic jilling crests the girl into another orgasm, this time her gushing lube squirting upwards in crystal streams of depraved lust that patter against your abdomen warmly. Her arms fall at her sides, palms up and fingers twitching, clearing the path for your [$ desc('cock', cockThatFits(monster_vaginalCapacity()))] to the quivering green pussy she has so kindly prepared for you. Pushing against her engorged lips, you find she's so wet that you practically slip right in, her climax-racked muscles spasming irregularly as you fill her with your stiff manhood. "Oh yesss, you finally found your cock" she pants, drool bubbling in her mouth. "Pump me like you hate me, you fucker" she demands and you haul her upward by the ankles, pulling her further onto your pulsing dick, her dribbling cunny sucking at your shaft as her deep green inner folds part before your thrusting length. "I'm not a glass doll, you pussy, just fucking jam it in!" she screams, fingers clawing at the ground as she bucks upward to get more of you inside her.
+
+The mouthy bitch apparently forgot who lost the fight, it seems, so you decide to remind her. Using her legs like a lever, you twist her around on your dick, spinning her 180 degrees, leaving her lying on her tits, her ass jutting up as you slam your cock the rest of the way into the olive-skinned nympho. She grunts and starts to say something else, but you push forward and grind her face into the mud before she can get it out, her mouth filling with her own lubrication-soaked dirt with an ecstatic gurgle. Her legs fight against your grip, jerking this way and that, her slick feet nearly slipping out of your hands. You grit your teeth and begin screwing her slavering twat as hard as you can, eager to tame the thrashing cunt of a girl. Slamming her sweat-soaked thighs against your [hips], your thrusts become almost savage, bringing a deep flush to her backside as you slap her snatch against your groin, the secret condom working perfectly, as thin as skin on your [$ desc('cock', cockThatFits(monster_vaginalCapacity()))].
+
+As you feel the tickling heat of your orgasm worming its way into your veins, you lean down, putting your weight into every uterus-filling movement while the goblin sputters and screeches her approval, toes curling in your hands. You release her legs to grab the goblin slut's thin waist with both hands and slam against her jutting ass one last time before liquid heat pours from your [$ desc('cock', cockThatFits(monster_vaginalCapacity()))] in thick streams of potent seed. At the cresting grunt, she wraps her legs around your [butt], locking her ankles and using her sore legs to pull your gushing prick as deeply into her fertile loins as possible and keep you there. Rocking against her, you rub her head and breasts through the mud one last time as your loads fill her tummy with the ejaculate she so craved, her narrow belly bulging at the weight of your jizz. You take a moment longer to enjoy the clenching, pulsing depths of the cum dumpster before sliding out an inch and taking hold of the [if ((0 == 0))]loose strand you left in your secret cock-shawl. Pulling carefully, you unravel the delicate outer layer, leaving only the sticky strands covering the inner, juice-filled sheath. With a short bark of laughter, you pull out of the whorish girl, the spider silk condom sealing as your tip slides out. [else]rim of your latex cock-sheath. Pulling carefully, you slowly remove your used condom and tie the open end shut. You look at it and you can see your cum inside the condom. [/if]Then, wresting her feet apart, you unceremoniously dump her to the ground.
+
+Squirming right-side up, covered in sweat and mud, the emerald girl's face screws into an expression of confusion as she pokes at the bulge of her abdomen. "What... that doesn't feel right," she mumbles, pushing at her skin with both hands. Checking her cunny with a long, middle finger, she pulls it out clean, devoid of the ivory cream she expected. "The fuck? A condom?" she screeches. "You bastard!" Pushing at her belly with increasingly frantic motions, her mouth gapes when the seed-loaded balloon bounces right back, still intact. "Why won't it burst?" she demands. [if ((0 == 0))]You politely inform her that spider silk is terribly strong and oh so sticky. Reaching her fingers into her slit, she tries to pull it out and gasps at the feeling of her inner walls being pulled by the clinging webbing. Despite her best effort, the silk bubble stays right where you left it, snugly glued in place by your binding webbing. You laugh and wish her luck trying to get it out as you gather your clothes and walk away. So full of cum and yet unable to get any of it into her womb, the goblin girl moans helplessly, fingering herself in desperation, as if her orgasm could dislodge the treasure you've left inside of her.[else]You politely inform her that latex is strong and effective at preventing pregnancy. You laugh and wish her luck trying to get it out as you gather your clothes and walk away. So full of cum and yet unable to get any of it into her womb, the goblin girl moans helplessly, fingering herself in desperation, as if her orgasm could dislodge the treasure you've left inside her.[/if][do fx sexReward("no", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "facefuck_piss"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:1083"
+todo: 0
+---
+The goblin, depleted from the fight, drops down to her knees. A sheen of sweat glimmers on her green skin. She's panting rapidly, and each inhale presses the flesh of her breasts tight against the leather straps of her outfit. She turns away from you and lowers her head to the forest floor, presenting herself to you. She waits a moment, her head cocked to the side, with a wide eye cast toward you in surruptitious hope that you'll come to claim your prize. Her thighs quiver as little beads of moisture collect around the outer lips of her well-used pussy.
+
+After a few moments, the goblin grows impatient. She growls and turns toward you. Still weary from the fight, she stumbles a few steps toward you, her eyes locked on the package between your legs. She licks her lips hungrily as she reaches you, catching herself around one of your [legs].
+
+You smirk to yourself and grab the girl by her hair, pulling her to the side by her head. Mumbling feebly in protest, her footing begins to give way as you hold her upright. You loosen the clasp on your [armor] and allow your [cock] to swing free. The goblin's expression brightens and she lets out an intemperate moan as she begins to paw down your thighs, as if to encourage you to drop her into the mud and slake her thirst for your seed.
+The urge to fuck the little goblin grows within you, but a lecherous grin crosses your face; she won't be getting what she wants right away.
+
+Your right hand still grasps the girl's short purple hair. You give it a forceful tug and bring her face to meet your half-erect [cock]. She takes the hint and goes to work with her hands, working her palms up and down your shaft. A bead of precum forms at the tip of your cock, which she greedily laps up with an outstretched tongue. She runs her slavering mouth over your dick, and little rivulets of her spit send a tingling sensation as they travel toward your [balls]. Her hands slow down as her head begins to bob rhythmically down your manhood, the tip moving further down the bitch's throat with each repetition. Fully erect now, you place your hands over each of her pointed ears and begin to rock your hips, increasing the pace of the face-fucking: before long, she's taking the full length of your [cock], her lips brushing against your pelvis.
+
+Spittle runs down your ballsack and collects on the goblin's chin as she sputters for breath at every opportunity. Your heart rate, still heightened from the battle, quickens as the lust builds in you, and your [skinfurscales] shines in the light as you pound your cock down the green slut's throat. You feel contractions on the head of your member as the goblin's attempts to breathe and cough contort her neck muscles around you.[if ((player.tallness >= 80))] Attempting to keep the voracious pace of your thrusting, you readjust your footing. In doing so, you raise up the goblin girl until her feet are off the ground entirely, her bodly limply swinging back and forth in the air by your knees as she half-consciously receives your abuse.[/if]
+
+Soon, you reach your peak and your balls begin to tighten. You let out a low groan as thick cum spurts from your shaft and down the goblin girl's throat. Your grip loosens from the goblin's head, and she slips about two-thirds of your length from her insides, but greedily swallows each spurt of seed. As your orgasm subsides, you feel her tongue lazily swirl around your tip as your shaft begins to relax.
+
+Your sexual urge dims down, but you feel another urge as your bladder presses against your pelvis. A wicked grin crosses your face once more, and you place your hands around her head again, forcing your cock down the goblin's well-fucked throat once more. You feel a hum as she protests, her hands pressing weakly against your thighs in an attempt to push you back. The opposition slows as you begin to relieve yourself, warm urine flowing from your [cock] and into the goblin. Once again you feel her throat muscles contract as she attempts to swallow your piss. She sputters, and a few spurts of the salty liquid leak from around her lips and nose, spattering your legs and her face with piss. The stimulation to your still-sensitive cock overwhelms you and your knees begin to shake.
+As the last of your bladder empties into the green cock-sleeve, you collapse back into a patch of lush grass, pulling the goblin girl down with you. Your hands fall to your sides and the goblin's lips pop free of your dick. Unconscious from the rough treatment, her mouth hangs open as a crude mixture of cum, piss and spit flows out and clings to a patch of grasses.
+
+You catch your breath for a bit. Feeling utterly satisfied and relieved, you gather your equipment and redress. As you move to leave, you see the goblin girl's tongue lewdly lapping at a few of the blades of grass.[do fx sexReward("saliva", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "lay_some_drider_eggs_in_gobbo_twat"
+npc: "goblin_scene"
+image: "goblin-win-drider-egged"
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:1037"
+todo: 0
+---
+The pitiful struggling of the little green-skinned creature as she tries to scramble away from you gives you a rather generous view of her drooling box.  While you feel yourself [if (hasCock())]harden[else][if (hasVagina())]moisten[else]twitch[/if][/if] slightly,  you can't help but register the growing weight of your spider half.  Looking down at the goblin again, you decide that maybe you can both get something... *similar* to what you want.
+
+You quickly undress and skitter over to the sniffling slut, reaching down to pull her up and turning her to face you as you do.  Looping one arm under her armpits, you prod at her soft stomach with your free hand, inquiring about the state of her children.[if ((player.femininity > 50))]
+
+"*W-what?  You- I haven't got any, you stupid bitch!  This your idea of fun, jackass?  Kicking people when they're down?!*"[else]
+
+"*W-what?  You- I haven't got any, you stupid bastard!  This your idea of fun, jackass?  Kicking people when they're down?!*"[/if]  She lashes out with her feet, but there's no strength behind it, and her pout deepens as tears begin to gather at the corners of her eyes.
+
+"*Lemme go, lemme go!*"  She squirms around, and you slip your other hand under her arm to help restrain her.  You hold her out further from you as you begin to curl your spider abdomen underneath yourself.  Already, you can see your egg-chute poking free of your carapace, twitching in time with your heartbeat, drooling green lube all over your undercarriage.
+
+Your goblin plaything has fallen silent, staring at the thickening rod between your many legs.
+
+"*What?  What is that?  What's it for?*"  Her nervous tone does nothing to conceal the interest sliding down her thighs.  You pull her closer, holding her just above your ovipositor, and kiss her on her forehead, promising her all the children she could ever dream of.  Her conflicted smile and heavy panting makes your heart beat just a little faster, and any reply is cut off as you impale the purpled-haired woman on your slippery shaft.
+
+Stifled gasps and grunts escape her lips as you work her up and down like a living sex toy, stuffing as much of yourself into as you can.  A deep blush spreads across your goblin whore's face; one of her hands twists and pulls at her nipple as she bites down on her lip while her free hand massages excitedly at the bulge you make with every thrust.  Your carapace is slick with a mixture of her juices and the slow leak of your arachnid egg lube.
+
+You finally bottom out, working the green cum-sleeve all the way down as you feel your thickness brush against her cervix.  You slide your hands out from under her arms and reposition them on her shoulders, pinning her in place for what's about to come.  Her stomach pushes out slightly when the first wave of lube forces its way inside her and she gasps in bliss, rubbing her hands across her 'pregnancy'.  Your own smile grows wider as you feel your bottom half clench and shiver, as the first of many eggs forces its way up your ovipositor.
+
+You feel its slow path up into the goblin, your egg-tube flaring out around it, until it stops just short of her womb's entrance.  She looks up from her stomach, her wide-eyed stare meeting yours for only a second before a powerful spasm forces the egg past her clenched cervix.  The miniature whore convulses, her eyes rolling back, tongue lolling as she cums hard, a torrent of girlcum spraying across your chitin.[if (hasCock())]  Your own orgasm is just as strong, [eachCock] spraying powerfully across your torso[if (hasVagina())]and y[/if][else][if (hasVagina())]  Y[/if][/if][if (hasVagina())]our [vagina] clenching in time with hers as your copious fluids drench your spider half.[/if]
+
+Then the next egg rolls forward, and the next, and the next...
+
+You keep her pinned against your body as you fill her up, one orb at a time, each sphere bloating her stretched stomach a little further, until she's so full you can feel your eggs through the taut skin of her belly.  The goblin is nearly unconscious, insensibly gurgling as the pleasure of her instant pregnancy numbs her mind.  You pull her off with a loud wet plop, her twitching snatch leaking an unending stream of her own clear fluids as well as a sticky string of your green egg-mucus.
+
+Laying her down in the shade, you put your clothes back on, glad to be free of the extra weight and ready to continue your adventure.[do fx dumpEggs()][do fx orgasm("Ovi")][do goto @camp]
+<<<SCENE>>>
+---
+id: "give_goblin_a_milk_mustache"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:630"
+todo: 1
+---
+You slowly walk up to the downed goblin, gently telling her that everything will be all right now. She looks at you a bit incredulously and spreads her legs, obviously hoping that you will satisfy the urges that she has. You shake your head at her and instead cup your hands under your [breasts] and tell her that it's feeding time. The goblin looks at you annoyed and says, "*I don't want your breasts! I want your naughty bits!*" You laugh at her and grab her arms, pulling them behind her head.
+
+She struggles against your grip, trying to get something, anything inside her needy pussy while yelling "*Come on [if (gender() != 2)]slut[else]stud[/if], you know you want to - mmph!*"  You cut her off by shoving her mouth onto your [nipple]. She gasps involuntarily, filling her mouth with your milk. In an instant she freezes, then slowly swallows the milk in her mouth. She relaxes in your arms a moment later, gently suckling at your nipple. Her old lust-filled self is gone, replaced with a pliant girl who now wants nothing but your milk. You slowly lower your hand and start rubbing at her still-slick pussy. In response, she puts her hand on your other [nipple], playing with it and teasing you.
+
+After a while, you feel the goblin fall asleep in your arms. Even then, she still continues suckling gently on your [nipple]. You smile, satisfied, and gently lift the goblin off your chest. You pat her shoulder softly, and she stirs awake again. She gives you a bit of a dazed look before you give her a gentle push, and she starts walking away with a vacant, drooling stare.[do stat lib += 0.2][do stat lust += -(50)][do fx addStatusValue("Feeder", 1, 1)][do fx changeStatusValue("Feeder", 2, 0)][do goto @camp]
+<<<SCENE>>>
+---
+id: "goo_in"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:1140"
+todo: 0
+---
+You consider the goblin on the ground, her eyes staring up at you waiting for what you are going to do with her. Leather straps torn and revealing the curves of her body to the world, visible moisture permeates the delta of her thighs. This little slut was turned on by getting beaten! 
+
+Sliding over the ground you inspect the little harlot, tossing her weapons and alchemical concoctions so she is fully displayed for you. A ripple in your form draws the goblins eyes, growing wider as you produce a large dick from your slimy surface. Her pink tongue dragging over those plush soft cock-pillowy lips. Sliding the length over her body as you lean forward to press your lips to her with a hunger. Tingling suddenly you pull away, a coy grin plastered on the gobbos sluts face as she looks up at you.
+
+“*I don’t expect to get knocked up by you but I want to be fucked stupid!*” She declares as the trail connecting your lips shines the same color as her lipstick. The tingling of your lips travels down to your core causing your entire body to throb and shake nearly losing cohesion, the source all known to you as she had just drugged you with her lips!
+
+The pulsing in your core surges into your self-made goo dick, pushing over your stomach and into her cleavage, forcing through the goblins mouth to fill her throat. A yelp from her quickly silences as her tight mouth and throat fill to the brim with you. The flexing of her mons and the arching of her back are all the tells you need that she wants it. As if drugging you wasn’t enough of a tell, her thick thighs part to reveal that drenched, emerald pussy, just aching to be fucked.
+
+Catching you briefly by surprise her legs splay out completely and wrap around to try and pull you over her. An annoyed grunt from her as her legs sink through your slime body causing a shudder to rip through you. Your eyes narrowed into slits as you glare down at her. She wasn’t going to control this so before her legs fully pass through you, you trapped them within your body. Your [skin color] rippling once more as you impale the goblin on a second goo cock. Molding it perfectly to the shape that gets the most ecstatic reaction. Her body goes rigid for a second before arching painfully and clenching down nearly enough to crush you. If you weren't a slime it might have been painful.
+
+The goblins eyes are rolled back long before you started to fuck her, pumping into both her mouth and pussy with reckless abandon. Climax after climax takes the goblin as she tries to draw you in deeper. At one point you even started making your molecules inside the dick trapped in her pussy to vibrate and heat up her womb causing her to squirt like a fire hose splattering the ground with femcum, her mind now most likely broken by all the pleasure you just forced through her mind.
+
+Goo dicks now pump roughly into her as your own climax finally hits, her legs finally released from your waist, you lose your cohesion. Drawing out of her, your chest heaving and panting trying to catch your breath. The small green woman now completely passed out and unmoving. You think she will wake up before someone comes along to use her again.
+
+Collecting your belongings before taking a few gems from her, you move along back to camp, feeling rather sated even if somewhat tingly from the drugs.
+[do fx sexReward("vaginalFluids", "Default")][do goto @camp]
+<<<SCENE>>>
+---
+id: "mindbreak_goblin"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:1101"
+todo: 5
+---
+[if (flag.SILLY_MODE_ENABLE_FLAG)]**ASSUMING DIRECT CONTROL**
+
+[/if]You muse about what you will do to the annoying little wretch when you remember your sister Kaerb-Dnim's wishes and grin. You approach the defeated slut, your mind already going wild with excitement as you grab her and proceed to fuck her in a way she would have never predicted. You insert your tentacles and prod for the part of her brain which processes reasoning. The sensation of fucking her mind is very pleasurable to you. Your tentacles tingle as you grope and violate the goblin. You cum from the constant assault of stimuli passing through your brain, your snatch producing light green fluid as you ride this cerebral orgasm. However, you have better things to do than just enjoy yourself.
+
+"*Ah what are you ding-dong! Stop soaping my carrot spider soup augh...uuuh..ahh…*"
+
+You give an amused smile. This is just like you when Kaerb-Dnim was helping you to become perfect. The goblin cums several times as you toy with the nerves which process pleasure and pain, sending shocks through her small body as it is wracked with several consecutive orgasms. Her mouth drooling with the tell-tale sign of complete mental breakdown only serves to put you even more in the mood. You're going to make the girl live in a state of constant dependence on your tentacles, producing in her the latent desire to abandon herself to every man and woman she encounters until she is a proper slut. Then… maybe you will consider rewarding her. The goblin babbles incoherently and laughs as her cunt constantly drips with fluid. You insert your finger in and playfully pinch her clitoris watching in amazement as the ground is instantly drenched with the girl cum of the broken girl. Satisfied with what you saw, you lock an image of Kaerb-Dnim's cave within her mind and let her go, knowing full well she will head there at the first opportunity.[if ((todo("Mindbreaker.MindBreakerConvert") >= todo("Mindbreaker.MindBreakerConvertGoal")))]
+
+As you finish converting this new recruit to the sisterhood you are suddenly rocked to the core by a spike of pleasure, your mind expanding with new psychic powers. Your body convulses, spontaneously splashing the ground beneath you green with eldritch slime. Fully overcome by desire you order your newest disciple to kneel in front of you as you begin to fiercely masturbate, cumming over and over again and covering the convert with so much fluid one might mistake them for a slime monster. All the while, your newest disciple smiles in awe and pleasure. You baptise your newest adept with your blighted juices, their eyes rolling back in ecstasy. The psychic feedback overwhelms it's addled brain, and they convulse, spraying the floor with their love-juices. In need of more you firmly shove your[if (hasCock())] cock[/if][if (hasVagina())] cunt[/if] into the adept mouth, letting your new pet do wonders with its tongue and flooding its throat with green sludge.
+
+Only as you reach your tenth orgasm do you relent, ordering your dazed toy to head to the cave where Kaerb Dnim will provide it with further training. 
+
+Your overloaded brain seems to have changed, improved as your thoughts are now more lewd, more obscene, more perfect. You are getting closer to the truth. [if (!(perk.MindbreakerBrain1toX))]**You acquired the Perk Mindbreaker Brain**.[do fx createPerk("MindbreakerBrain1toX", 1, 0, 0, 0)][else]**Your psionic powers have expanded!**.[do fx setPerkValue("MindbreakerBrain1toX", 1, (perkv('MindbreakerBrain1toX', 1) + 1))][/if]
+
+Thoroughly satisfied by this new change you head back to camp.[else]
+
+You drop the unconscious goblin on the ground heading back to your camp, still giggling at your new acquisition.[/if][do fx sexReward("no")][do goto @camp]
+<<<SCENE>>>
+---
+id: "kill_goblin"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: "@camp"
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:1127"
+todo: 0
+---
+[do flag GOBLINS_KILLED += 1]You slowly stalk towards your defeated foe. The goblin looks at you, lust filling her eyes as she believes you're going to use her. That lust quickly changes to fear as you pull a small knife out of its holster, the blade gleaming dangerously.
+
+The goblin tries to run, but in her tired state, only manages to stumble around as you draw closer. You grab her by the hair and hoist her up, placing the sharp edge of the knife against her ear. The goblin wails in pain as you cut her ear off, blood spurting out as you quickly slit her throat to put the thing out of its misery. [if ((player.cor < 25))][do stat cor += -(0.5)][/if][if (((enemiesKillCount() >= 10) && !(perk.KillingIntent)))]Kill upon kill, corpse after corpse... Ashes... to ashes... Your fingers itch, your blood boils, there's still more to kill, more fiends to slay. The fire burning inside is but another weapon of murder. **(You have gained the Killing Intent perk!)** [do fx createPerk("KillingIntent", 0, 0, 0, 0)][/if][do fx takeItem("GOBOEAR")]
+<<<SCENE>>>
+---
+id: "goblin_rapes_player__dick_fit_f"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:489"
+todo: 0
+---
+The goblin-girl doesn't waste time with any more foreplay, she just arches her back like a cat about to get the cream, and slides her plush ass towards your [cock smallest] with deliberate slowness.  Her eyes watch you with an intent expression as the slightly parted lips of her sex brush against your [if ((cockType(0) == "HORSE"))]flare[else]cock-head[/if], spreading around you ever-so-slowly as she sinks further and further down.  She licks her glossy lips and blows you a kiss as she violently pushes the rest of the way down, impaling herself on every inch of your length.
+
+She arches her back further, proudly displaying the bulge your manhood has made in her tight little tummy.  She coos while fiddling with her clit, "*Mmmm I'm so glad that fit.  The last mate I found was too big to stuff my greedy hole, and that's never as fun.*"  She looks wistful for a moment as her hips begin grinding up and down, "*He did fill me fit to burst though.  Can you do that for me?  Can you fuck me pregnant?*" she asks.
+
+You're too turned on to do anything besides groan and nod, imprisoned by desire and her tight wet pussy.  You can feel it rippling around you, squeezing and milking in rhythmic motions as if it's trying to drain you dry.  Girlish giggles erupt from the goblin when your hips start grinding back against her, bouncing her up and down and making her leather-wrapped tits jiggle for you.  Light reflects off her piercings with hypnotic intensity as they bounce to and fro.
+
+The sultry slut pulls out a flask from somewhere behind her and uncorks it, releasing a puff of red smoke that smells of cherries.
+
+"*Drink your medicine for me stud, I need to make sure you've got a full load for me,*" she orders, stretching to press the flask to your lips.  [if ((player.cor < 50))]You shake your head, trying to get away from the sweet-smelling drug, but she tilts it up, pouring most of it into your throat.[else]You lick your lips and open your mouth, happily taking in the cherry-flavored drug.[/if]  A sensation of dizziness flows through you, along with relaxing waves of gentle warmth that make it easy to relax and let that cute green whore take your shaft.
+
+She reaches down to [if (hasBalls())]cup your [balls] in one hand, squeezing gently as the drug begins to affect them[else]squeeze your taint in her hand, giggling as your prostate suddenly begins to swell from the drug[/if]. In no time your crotch is feeling tight and full.  You feel fit to burst, and you're surely dripping pre into the goblin's hungry cunt.  She pats your chest knowingly, rocking back and forth slowly and sighing contentedly.  "*Feel that hun?  That's my special alchemical creation, designed to put your body into an incredibly potent rut.  In a few seconds you'll have too much jizz to hold in, and you'll have to cum for me.  Are you ready baby?  Don't hold back now, my cunt's waiting,*" she coos.
+
+Your dick obeys happily, thickening slightly as your abdominal muscles clench with the force of your orgasm.  The goblin's pupils shrink and her eyes roll back as the first torrent of cum splatters against her cervix.  She quivers when the pressure builds up and begins to fill her womb.  You clench again, this time pressing against her as the drug's effects begin wearing off.  Her belly stretches out slightly from all the cum packed inside her, but you know you aren't done.   She drools, her tongue hanging lewdly from her mouth as you pump load after load into her fertile womb, but like all good things, it does come to an end.
+
+The goblin regains consciousness, and flops off of you, grabbing her belly and smiling blissfully, before staggering up to her feet.  She thanks you, "*Mmmm, good job stud.  I'll have to let my daughters know how to find you once they're born.  I think you've got what it takes for me to start my own tribe!*"  Patting your still-dripping member, the pregnant goblin leans down and gives you a wet kiss with her glossy lips.  You smile contentedly and close your eyes, barely realizing her lipstick was drugged before you pass out.[do fx sexReward("vaginalFluids", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "goblin_rapes_player__dick_nofit_f"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:461"
+todo: 1
+---
+She lifts her body up high, grabbing your [cock biggest] with both her petite hands.  Your mind somehow makes note of the shiny black of her fingernails as she struggles to part her dripping wet womanhood around your massive member.  Though her body stretches to an absurd degree, she just can't get you inside. She pouts and drops your tool back onto you, promising you, "*I'll find a way to get every ounce of your cum inside me, don't you worry.*"
+
+The little slut jumps back onto you, wrapping her arms and legs tightly around your member.  Her tongue slithers over [if (hasBalls())]your [balls][else]the base of your [$ desc('cock', 0)][/if] before she buries it deep into your [$ todo("player.assholeOrPussy()")].  Her thighs, breasts, and body surround you with a shroud of warm green flesh that wriggles and twists around you with feverish lust.  The lips of her still-partially stretched cunt do their best to devour your member's head when the flexible little minx curves her hips back down to grind on it.
+
+The lewd little creature body-fucking your titanic tool is just so passionate and sensual that you can't hold the budding pressure in your loins.  You're sure you must be leaking pre-cum, but the squishing wet cunt wrapped around your cock-tip has you so slathered in fuck-juice you'd never be able to tell.  You tremble, struggling to hold back and [if ((player.cor > 50))]prolong your pleasure[else]prevent the monstrous girl from getting what she wants[/if].  The goblin looks back over her shoulder, narrows her eyes, and pulls back to say, "*Don't even think about holding back stud.*"
+
+She works her fingers into the void her tongue left behind, [if (hasVagina())]caressing your [clit][else]pressing tightly against your prostate[/if] as she whispers, "*Go ahead, make my twat a swollen cum-dump.  I NEED you to FILL me with ALL of your cream.  Stuff me full of your fuck-juice and I promise I'll give you a dozen slutty daughters to fill with jizz every night.*"
+
+Her fingers and words have the desired effect, drawing out a tremendously pleasurable orgasm.  Your hips rock and buck against her lithe body, forcing her to cling on to your spasming form as globules of cum force their way up your massive urethra.  You can feel them explode into the tiny girl's sopping tunnel, immediately soaking into her womb.[if ((cumQ() > 100))]  Your loads keep coming, until the jism begins to backwash out of her love tunnel to soak her body and your midsection.[/if][if ((cumQ() >= 250))]  Her belly distorts visibly as her uterus is packed full of cum, making her look heavily pregnant already.  She coos in delight at the sight of her swollen abdomen.[/if]  Satisfied, your orgasm tapers off into tiny dribbles.  The goblin slips off you, looking a bit bowlegged, but utterly pleased.
+
+She waves, "*Thanks for the spunk hun!  It [if ((cumQ() < 100))]wasn't much, but I'll make do[else][if ((cumQ() < 250))]should be plenty to make a few new wet-behind-the-ears sluts for you to fuck[else]was better than I could have dreamed.  I'm going to find you again stud[/if][/if]!*"
+
+She giggles again and leans over to kiss you on the lips, smearing her thick bubbly lips across your own and leaving you tasting the bubble-gum of her lipstick.  You find yourself smiling dreamily and slipping into unconsciousness... there must have been something in that lipstick![do fx sexReward("no", "Dick")][do goto @camp]
+<<<SCENE>>>
+---
+id: "goblin_rapes_player__vag_f"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:511"
+todo: 1
+---
+The goblin says, "*Baby we're both horny, but fingers and tongues just aren't enough for me. Lucky for you, I've got just the thing.*"
+
+She reaches into a tiny bulging pouch on her hip and pulls out a dildo that flops about in her hand as if was glad to be free.  Slapping you on the cheek and grinning impishly, she offers, "*Why don't we bury one end in each of our cunts?  Just open your mouth and help me get it warmed up for us, OK?*"
+
+[if ((player.cor < 33))]You shake your head violently, clearly indicating 'No', but when you open your mouth to vocalize your complaint, your lips are swiftly plugged with bulging sex-toy.[else][if ((player.cor < 66))]You open your mouth to stammer out your concerns, but she plugs the hole with the floppy artificial dong, turning your speech into surprised muffles.[else]You lick your lips coyly then open your mouth into a welcoming 'O'.  The sex-toy slips straight into the hole, muffling the sounds of your happiness with the arrangement.[/if][/if]  It 'plumps' up somehow - perhaps in reaction to your spit - forcing your jaw open and pinning your tongue to the bottom of your mouth.  A trickle of fluid escapes its tip, nearly gagging you before your throat reflexively drinks it down.  What did you just swallow?
+
+"*Yummy yummy isn't it?  I made this myself.  It's made up of the best stuff – it reacts with fluids to puff up and fill ANY hole perfectly.  Even better, it has a reservoir stuffed with aphrodisiacs that'll slowly leak out.  Do you feel warm yet hun?*" she asks.
+
+You sputter a bit when she pulls the thick spit-soaked dong out of your mouth.  The part that was stuffed down your throat is swollen up nearly twice as wide as the half in her hand.  The goblin slurps the other half into her throat, taking at least eight inches into her mouth with no sign of discomfort.  She pulls it out, watching it begin to puff up and blushing, turning her slightly-dimpled cheeks purple.   The dildo slaps your twat cruelly as she drops part of it onto your mons.  With a few expert motions, she shoves it inside you, stuffing you full of artificial cock.  The goblin giggles again and slaps the outer half of the dong, making it flop about and sending vibrations directly to your core.
+
+The green slut stands up and steps over your crotch, positioning herself at a ninety degree angle to you.   The warm wetness of her readiness splashes your thighs when she works the free end of the double-dong into her own aching twat.  She slides down its length, easily taking the remaining length up her juicy cunt.  Your [vag] squelches against hers wetly as they meet in the middle.  The goblin twists, grinding and scissoring her thighs, the hard bud of her clit rubbing back and forth over your [clit].
+
+[if ((player.clitLength >= 7))]Of course, the sheer size of your clit makes it difficult for the goblin to handle in the normal way - it keeps slipping between up her breasts.  The tiny green tart's eyes light up with a devilish idea.  She pulls out a vial of pink slime and dumps it over her breasts, pushing them around your clit and smothering them in slippery flesh.   You cry out in delight, overwhelmed by the feelings radiating from your over-sized pleasure-buzzer as it is mercilessly worked by the tiny woman.
+
+[/if]By now your passage feels as stuffed as it ever has been, crammed totally full of the squishy expanded double-dong.  Every motion the tiny slut makes is amplified directly into the fuck-stick plugging your [vag].  Judging by how wonderful it feels rubbing and twisting against your sensitive walls, the aphrodisiac is definitely having an effect.  You moan and spread your legs wide, giving the tiny dominatrix free rein over your body.  She wiggles against you harder, throwing her head back and running her fingers through her [$ todo("monster.hairColor")] hair, shouting out encouragement all the while, "*Mmmm, you like this, don't you slut?  Doesn't my dildo just fill you up perfectly?  Keep wiggling those hips – the aphrodisiac is gravity fed, and with you on the bottom you'll be blissed into unconsciousness soon.  Just don't cum before me hun, I want to feel release with you.*"
+
+You lose yourself to the sweet sensations of the bloated dildo that joins your simmering groins.  Rocking back and forth, scissoring relentlessly against your green mistress, you moan, drowning yourself in a sea of drug-enhanced pleasure. The goblin cries out and thrashes in sudden orgasm, twisting the fat dildo violently around inside your [vag].   The juices of her orgasm react with the toy, stretching you almost painfully and pushing you past the point of no return.  Your bodies thrash together, wracked by twin orgasms that leave you smeared with a mixture of sweat and girl-cum.
+
+Later, the wet goblin audibly pops off the dildo.  She stumbles, bow-legged, before teasing your [clit] and yanking her toy free.  Your lips [if ((vaginalLooseness(0) <= 3))]gape apart momentarily[else]gape wider than ever, but only for a moment[/if].
+
+She plants a kiss on your lips and mutters, "*Can't forget this,*" as she puts her dildo away.  You find yourself smiling and watching her strap-covered form jiggle pleasantly as she bounds away from you into the distance.  Your eyelids drift closed and your lips go numb as her drugged lipstick puts you out.  [do fx cuntChange(vaginalCapacity(), true)][do fx sexReward("vaginalFluids", "Vaginal")][do goto @camp]
+<<<SCENE>>>
+---
+id: "goblin_rapes_alraune"
+npc: "goblin_scene"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Scenes/Monsters/GoblinScene.as:296"
+todo: 0
+---
+The goblin saunters up to you, wiggling her hips with a needy, sexual sway. She opens a small pouch and pulls out a tube of lipstick, pausing to apply it to her lips. She caps off the tube and blows you a kiss with a wet smacking sound as she steps up to your lusty form. She leaps in the nectar bath without any hesitation, making her ass and well-rounded tits jiggle as she splashes in.  She reaches up to twist her nipple-studs, grinding the sopping wetness of her crotch up and down your belly.[if (isLiliraune())]Your twin can’t help but comment.
+
+"*What an eager slut, I think we might as well give her exactly what she wants.*"
+
+"*I tend to agree with that. Kind of wish all females were so willing.*"
+
+[/if]It is only natural that the next step would be to pull your bulges to press between her soft ass-cheeks. Your nipples already poke upwards, giving the goblin easy targets. She grabs hold of them twisting and tweaking, granting you pain and pleasure.
+
+The goblin says, "*Baby we’re both horny, but fingers and tongues just aren’t enough for me. Lucky for you, I’ve got just the thing*[if (isLiliraune())]*even for a triple girl party*[/if]."
+
+She reaches into a tiny bulging pouch on her hip and pulls out a [if (isLiliraune())]triple ended[else]doubled ended[/if] dildo that flops about in her hand as if it was glad to be free. Slapping you on the cheek with it and grinning impishly, she offers, "*Why don’t we bury one end in each of our cunts? Just open your mouth and help me get it warmed up for us, OK?*."
+
+You[if (isLiliraune())]*even for a triple girl party*[/if][if (isLiliraune())]both [/if]shake your head eagerly and swiftly get to lubing the dildo, your lips swiftly plugged with the bulging sex-toy. It 'plumps' up somehow - perhaps in reaction to your spit - forcing your jaw open and pinning your tongue to the bottom of your mouth. A trickle of fluid escapes its tip, nearly gagging you before your throat reflexively drinks it down. What did you just swallow?
+
+"*Yummy-yummy, isn’t it? I made this myself. It’s made up of the best stuff – it reacts with fluids to puff up and fill ANY hole perfectly. Even better, it has a reservoir stuffed with aphrodisiacs that’ll slowly leak out. Do you feel warm yet hun?*" she asks.
+
+You sputter a bit when she pulls the thick spit-soaked dong out of your [if (isLiliraune())]mouths[else]mouth[/if]. The part that was stuffed down your [if (isLiliraune())]throats[else]throat[/if] is swollen up nearly twice as wide as the half in her hand. The goblin slurps the other free half into her throat, taking at least eight inches into her mouth with no sign of discomfort. She pulls it out, watches it puffing up and blushes, turning her slightly-dimpled cheeks purple.  The dildo slaps your twat cruelly as she drops part of it onto your mons. With a few expert motions, she shoves it inside you, stuffing you [if (isLiliraune())]both[/if] full of artificial cock. The goblin giggles again and slaps the outer half of the dong, making it flop about and sending vibrations directly to your [if (isLiliraune())]communal [/if]core.
+
+The green slut stands up, positioning herself in front of you as the warm wetness of her readiness splashes in your nectar when she works the free end of the [if (isLiliraune())]triple[else]double[/if]-dong into her own aching twat. She slides its length in, easily taking the remaining length up her juicy cunt. Your [if (isLiliraune())]two[/if]eager nectar drooling muff[if (isLiliraune())]s[/if] squelches against hers wetly as they meet in the middle. The goblin twists, making the toy quake and transfer all the nice vibrations so the[if (isLiliraune())]three[else]both[/if] can enjoy it.
+
+By now your passage[if (isLiliraune())]s[/if] feel[if (isLiliraune())]s[/if] as stuffed as [if (isLiliraune())]they[else]it[/if] ever [if (isLiliraune())]have[else]has[/if] been, crammed totally full of the squishy expanded [if (isLiliraune())]triple[else]double[/if]-dong. Every motion the tiny slut makes is amplified directly into the fuck-stick plugging your [if (isLiliraune())]two[/if] slavering pussy. Judging by how wonderful it feels rubbing and twisting against your sensitive walls, the aphrodisiac is definitely having an effect. You moan and spread your legs wide, trying to insert more in. The goblin wiggles against you harder, throwing her head back and running her fingers through her purple hair, shouting out encouragement all the while, "*Mmmm, you like this, don’t you slut*[if (isLiliraune())]*s*[/if]*? Doesn’t my dildo just fill you up perfectly? Just don’t cum before me hun, I want to feel release with you.*."
+
+You lose yourself to the sweet sensations of the bloated dildo that joins your simmering groins. Rocking back and forth, scissoring relentlessly against your green mistress, you moan, drowning yourself in a sea of drug-enhanced pleasure. The goblin cries out and thrashes in sudden orgasm.  The juices of her orgasm react with the toy, stretching you almost painfully and pushing you past the point of no return. Your bodies thrash together, wracked by [if (isLiliraune())]a pair of[/if] orgasms that leave you smeared with a mixture of sweat, nectar, and girl-cum.
+
+Later, the wet goblin audibly pops off the dildo. She stumbles, bow-legged, before teasing your pleasure-buzzer and yanking her toy free. Your lips gape apart momentarily.
+
+She plants a kiss on your lips and mutters, "*Can’t forget this.*" as she puts her dildo away. You find yourself smiling, watching her strap-covered form jiggle pleasantly as she bounds away from you into the distance. Your eyelids drift close and your lips go numb as her drugged lipstick puts you out.[do fx sexReward("vaginalFluids", "Vaginal")][if (isLiliraune())][do fx sexReward("vaginalFluids", "Vaginal")][/if][do goto @camp]
+<<<SCENE>>>
+---
+id: "capture_goblin"
+npc: "goblins"
+image: null
+gates: []
+effects: []
+choices: [{"label": "Back to camp", "goto": "@camp"}]
+next: null
+source: "alpha stub: wood_elves.capture_goblin is not in the bundled rip"
+todo: 0
+---
+The wood-elf path is not in this camp yet. You let the goblin go.

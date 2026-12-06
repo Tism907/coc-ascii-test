@@ -184,11 +184,17 @@ export function playerTags(state: GameState): string[] {
   const hips = num("hips");
   if (hips >= 10) tags.push("wide hips");
   if (num("butt") >= 10) tags.push("large ass");
+  const cor = state.stats.cor;
+  if (cor >= 80) tags.push("heavily corrupted");
+  else if (cor >= 40) tags.push("corrupted");
   const naked = Boolean(b.fields.coc_naked);
   if (naked) {
     tags.push("nude");
     if (b.genital1.kind === "cock" || b.genital2.kind === "cock") tags.push("penis", ...(num("balls") > 0 ? ["testicles"] : []));
-    if (b.genital1.kind === "cunt" || b.genital2.kind === "cunt") tags.push("pussy");
+    if (b.genital1.kind === "cunt" || b.genital2.kind === "cunt") {
+      const virgin = b.vaginas.length ? b.vaginas.every((v) => v.virgin) : (b.genital1.kind === "cunt" ? b.genital1.virgin : b.genital2.virgin);
+      tags.push(virgin ? "virgin, pussy" : "pussy");
+    }
   } else {
     tags.push(str("armorName"));
   }

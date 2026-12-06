@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import "../src/battle"; // register contact → battle + encounter scenes
 import {
+  answerEdge,
   beginMapEncounter,
   createGame,
+  doRecallToCamp,
   maybeCampSleepInvasion,
   searchHere,
   tryMove,
 } from "../src/game";
+import { canCampRest } from "../src/camp-rest";
+import { depositCamp } from "../src/camp-site";
 import { DISTRICTS } from "../src/overworld-gen";
 import {
   districtAt,
@@ -19,6 +23,11 @@ import {
   syncDistrict,
 } from "../src/world";
 import { SeededRng } from "../src/rng";
+import type { GameState } from "../src/types";
+
+function edgeArea(state: GameState): string {
+  return state.edgeAsk?.area ?? "";
+}
 import { library } from "../src/scenes/library";
 
 describe("overworld scale spike", () => {
@@ -28,14 +37,19 @@ describe("overworld scale spike", () => {
     expect(o.height).toBe(OVERWORLD_HEIGHT);
     expect(o.tiles.length).toBe(OVERWORLD_HEIGHT);
     expect(o.tiles[0]!.length).toBe(OVERWORLD_WIDTH);
-    expect(o.actors.length).toBeGreaterThanOrEqual(2);
+    expect(o.actors.length).toBe(0);
     expect(districtAt(o.spawn.x, o.spawn.y)).toBe("camp");
   });
 
-  it("createGame starts on overworld at camp", () => {
+  it("createGame starts beside the portal, with no camp down", () => {
     const { state } = createGame({ openingLog: false, rng: new SeededRng(1) });
+    const world = getOverworld();
     expect(state.flags["world.map"]).toBe("overworld");
     expect(state.width).toBe(OVERWORLD_WIDTH);
+    expect(state.player).toEqual(world.spawn);
+    expect(state.camp).toBeNull();
+    expect(state.tiles.some((row) => row.includes("portal"))).toBe(true);
+    expect(state.tiles.some((row) => row.includes("tent"))).toBe(false);
     expect(isAtCamp(state)).toBe(true);
     expect(encounterChanceAt(state)).toBe(0);
   });
@@ -61,21 +75,33 @@ describe("overworld scale spike", () => {
     expect(state.imps.some((i) => i.ephemeral)).toBe(true);
   });
 
-  it("walk steps sync district and may engage", () => {
+  it("the forest, lake, and desert edges ask, and No leaves her outside", () => {
     const { state, rng } = createGame({ openingLog: false, rng: new SeededRng(7) });
-    // Place on walkable forest floor-ish: clear a path north of camp.
-    state.player = { x: 64, y: 22 };
-    for (let y = 12; y <= 22; y++) state.tiles[y]![64] = "floor";
-    syncDistrict(state);
-    let engaged = false;
-    for (let i = 0; i < 80 && !state.battle; i++) {
-      const r = tryMove(state, rng, "N");
-      if ("engaged" in r && r.engaged) engaged = true;
-      if (state.battle) break;
-    }
-    expect(["forest_outer", "camp", "wilds"]).toContain(districtAt(state.player.x, state.player.y));
-    // With seed 7 + forest chance, a fight should fire within ~80 steps.
-    expect(engaged || state.battle != null).toBe(true);
+    const cross = (x: number, y: number, dir: "N" | "S" | "E", area: string) => {
+      state.player = { x, y };
+      state.edgeAsk = null;
+      syncDistrict(state);
+      const r = tryMove(state, rng, dir);
+      expect(r.ok).toBe(true);
+      expect(state.player).toEqual({ x, y });
+      expect(edgeArea(state)).toBe(area);
+      expect(state.battle).toBeNull();
+      answerEdge(state, false);
+      expect(state.edgeAsk).toBeNull();
+      expect(state.flags["world.map"]).toBe("overworld");
+      expect(state.player).toEqual({ x, y });
+    };
+    state.tiles[20]![64] = "floor";
+    cross(64, 21, "N", "forest_outer");
+    state.tiles[32]![100] = "floor";
+    cross(99, 32, "E", "lake");
+    state.tiles[46]![30] = "floor";
+    cross(30, 45, "S", "desert_outer");
+
+    state.player = { x: 64, y: 21 };
+    tryMove(state, rng, "N");
+    expect(answerEdge(state, true)).toBe(true);
+    expect(state.flags["world.map"]).toBe("forest_outer");
   });
 
   it("deterministic walk encounter: always-hit rng starts combat off-camp", () => {
@@ -136,7 +162,7 @@ describe("overworld scale spike", () => {
 
   it("camp Search opens ImpGang night-raid scene path", () => {
     const { state, rng } = createGame({ openingLog: false, rng: new SeededRng(3) });
-    expect(isAtCamp(state)).toBe(true);
+    expect(depositCamp(state)).toBe(true);
     expect(searchHere(state, rng)).toBe(true);
     // Gangabanga either starts ImpGang combat or shows the lust-loss choice menu.
     expect(state.battle != null || state.scene?.id === "imp_gangabanga_explosions").toBe(true);
@@ -150,7 +176,35 @@ describe("overworld scale spike", () => {
       intInclusive: (min: number) => min,
       pick: <T,>(items: T[]) => items[0]!,
     };
+    expect(depositCamp(state)).toBe(true);
     expect(maybeCampSleepInvasion(state, always)).toBe(true);
     expect(state.battle != null || state.scene != null).toBe(true);
+  });
+
+  it("depositing camp places the tent and the fire, and rest follows them", () => {
+    const { state } = createGame({ openingLog: false });
+    expect(canCampRest(state)).toBe(false);
+    expect(depositCamp(state)).toBe(true);
+    const tent = state.camp!.tent;
+    const fire = state.camp!.fire;
+    expect(state.tiles[tent.y]![tent.x]).toBe("tent");
+    expect(state.tiles[fire.y]![fire.x]).toBe("fire");
+    expect(canCampRest(state)).toBe(true);
+
+    const stand = { ...state.camp!.stand };
+    state.player = { x: 20, y: 30 };
+    syncDistrict(state);
+    expect(canCampRest(state)).toBe(false);
+    expect(doRecallToCamp(state)).toBe(true);
+    expect(state.player).toEqual(stand);
+    expect(canCampRest(state)).toBe(true);
+
+    state.player = { x: 40, y: 30 };
+    for (let y = 28; y <= 32; y++) state.tiles[y]![40] = "floor";
+    expect(depositCamp(state)).toBe(true);
+    expect(state.tiles[tent.y]![tent.x]).not.toBe("tent");
+    expect(state.tiles[fire.y]![fire.x]).not.toBe("fire");
+    expect(state.tiles[state.camp!.tent.y]![state.camp!.tent.x]).toBe("tent");
+    expect(canCampRest(state)).toBe(true);
   });
 });

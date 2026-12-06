@@ -147,8 +147,15 @@ describe("imp loss sim", () => {
 
   it("a feral loss stays on the scene runner", () => {
     const { state, rng, clock } = fresh();
-    const feral = state.imps.find((i) => i.kind === "feral")!;
-    feral.pos = { x: state.player.x + 1, y: state.player.y };
+    const feral = {
+      id: "test-feral",
+      kind: "feral",
+      voice: "third" as const,
+      pos: { x: state.player.x + 1, y: state.player.y },
+      stunBeatsLeft: 0,
+      timesWon: 0,
+    };
+    state.imps.push(feral);
     expect(startBattle(state, feral)).toBe(true);
     for (let i = 0; i < 40 && state.battle; i++) {
       state.stats.hp = 1;
@@ -160,5 +167,30 @@ describe("imp loss sim", () => {
     expect(state.battle).toBeNull();
     expect(state.lossSim).toBeNull();
     expect(state.scene).not.toBeNull();
+  });
+
+  it("max fatigue loses the fight after the entry turn, and the first attack still lands", () => {
+    const { state, rng, clock } = fresh();
+    state.stats.fatigue = state.stats.fatigueMax;
+    state.stats.hp = 500;
+    state.stats.hpMax = 500;
+    const imp = {
+      id: "test-imp",
+      kind: "imp",
+      pos: { x: state.player.x + 1, y: state.player.y },
+      stunBeatsLeft: 0,
+      timesWon: 0,
+    };
+    state.imps.push(imp);
+    expect(startBattle(state, imp)).toBe(true);
+    state.battle!.enemyHp = 9999;
+    const first = battleAction(state, rng, "attack", clock.now());
+    expect(first.acted).toBe(true);
+    expect(first.ended).toBeNull();
+    expect(state.battle).not.toBeNull();
+    const second = battleAction(state, rng, "attack", clock.now());
+    expect(second.ended).toBe("loss");
+    expect(state.lossSim).not.toBeNull();
+    expect(state.log.some((l) => l.text.includes("too exhausted"))).toBe(true);
   });
 });

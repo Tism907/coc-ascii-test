@@ -1,7 +1,8 @@
 /**
- * Paper-doll compositor (end-goal path). Layers live under public/doll/.
- * Bust step is chosen from the largest breast-row cup rating (1..16).
- * Nipple overlay picks flat/C/big/G from anima NIPPLE_BEST copies.
+ * Paper-doll compositor. Layers live under public/doll/.
+ * The slot hookup is base, bust step (1..16), and a nipple overlay.
+ * Mannequin v5 is not in this repo: its sheet and slot names are unnamed,
+ * so this doll stays until that path is named.
  * If assets fail to load, callers keep using stills as the visual fallback.
  */
 import type { GameState } from "./types";

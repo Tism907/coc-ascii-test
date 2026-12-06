@@ -17,8 +17,8 @@ import {
   districtDisplayName,
   exitDestinationName,
   exitDirLabel,
-  isAtCamp,
 } from "./world";
+import { atCampSite } from "./camp-site";
 import { PC_KIND_ID, appearanceVersion, getAppearance, usableBattleImage, usableSprite, type AppearanceEntry } from "./appearance";
 import { SPRITE_1X, SPRITE_2X, integerScaleForPanel } from "./sprite-pipeline";
 import { BATTLE_ACTIONS, type BattleAction } from "./battle";
@@ -57,6 +57,8 @@ export function actionButtonsMarkup(
   canRest = false,
   canSearch = false,
   canRecall = false,
+  canMakeCamp = false,
+  campDown = false,
 ): string {
   const btn = (action: string, label: string, enabled: boolean, title: string) =>
     `<button type="button" class="action-btn" data-camp-action="${escapeHtml(action)}"${
@@ -70,7 +72,13 @@ export function actionButtonsMarkup(
       ${btn("sleep", "Sleep", canRest, "Sleep until dawn (camp only)")}
       ${btn("wait", "Wait", canRest, "Pass time with no recovery (camp only)")}
       ${btn("rest-till-dawn", "Rest till dawn", canRest, "Rest until 06:00 (camp only)")}
-      ${btn("recall", "Recall camp", canRecall, "Return to the camp hearth (+15 min)")}
+      ${btn(
+        "make-camp",
+        campDown ? "Move camp" : "Make camp",
+        canMakeCamp,
+        "Put down the tent and the fire. Rest and sleep happen here.",
+      )}
+      ${btn("recall", campDown ? "Recall camp" : "Recall portal", canRecall, campDown ? "Return to your camp (+15 min)" : "Return to the portal (+15 min)")}
       <button type="button" class="action-btn" disabled title="[PLACEHOLDER] not in test scope">Masturbate</button>
       <button type="button" class="action-btn" disabled title="[PLACEHOLDER] not in test scope">Stats</button>
       <button type="button" class="action-btn" disabled title="[PLACEHOLDER] not in test scope">Debug: Contrive</button>
@@ -91,8 +99,8 @@ function leavePickerMarkup(state: GameState): string {
     return `<button type="button" class="action-btn" data-leave-dir="${escapeHtml(e.dir)}">${escapeHtml(dir)} — ${escapeHtml(name)}</button>`;
   });
   const recall =
-    currentMapId(state) === "overworld" && !isAtCamp(state)
-      ? `<button type="button" class="action-btn" data-camp-action="recall">Camp — hearth (+15 min)</button>`
+    !atCampSite(state)
+      ? `<button type="button" class="action-btn" data-camp-action="recall">${state.camp ? "Camp — your tent (+15 min)" : "Portal — where you arrived (+15 min)"}</button>`
       : "";
   return `
     <div class="action-grid">
@@ -100,7 +108,7 @@ function leavePickerMarkup(state: GameState): string {
       ${recall}
       <button type="button" class="action-btn" data-camp-action="leave-cancel">Cancel</button>
     </div>
-    <div class="action-hint">Portal goes to the enemy strip. On the overworld, walk into Forest/Lake/Desert districts freely.</div>
+    <div class="action-hint">Portal goes to the enemy strip. Forest, lake, and desert ask before you enter.</div>
   `;
 }
 
@@ -145,14 +153,13 @@ export function mountApp(root: HTMLElement): RenderHandles {
             <div class="clock-readout" data-clock></div>
             <div class="weather-placeholder">[PLACEHOLDER] Dawn · Clear</div>
             <div class="time-actions">
-              <button type="button" class="ui-btn" disabled>Save</button>
-              <button type="button" class="ui-btn" disabled>Load</button>
-              <button type="button" class="ui-btn" disabled>Menu</button>
+              <button type="button" class="ui-btn" data-save>Save</button>
+              <button type="button" class="ui-btn" data-load>Load</button>
+              <button type="button" class="ui-btn" data-menu>Menu</button>
               <button type="button" class="ui-btn" disabled>A+</button>
               <button type="button" class="ui-btn" disabled>A-</button>
               <button type="button" class="ui-btn" data-mute title="Mute or unmute sounds">Mute</button>
               <button type="button" class="ui-btn" data-appearance-reload title="Reload appearance.json (key: R)">Reload look</button>
-              <button type="button" class="ui-btn" data-appearance-load title="Pick an appearance JSON file (works from a double-clicked file)">Load JSON</button>
               <input type="file" accept=".json,application/json" data-appearance-file hidden />
               <input type="range" class="volume-slider" data-volume min="0" max="100" step="1" title="Volume" />
             </div>
@@ -176,11 +183,14 @@ export function mountApp(root: HTMLElement): RenderHandles {
           <div class="panel-body">
             <div class="location-name">Camp</div>
             <div class="location-art" data-still>
-              <div class="still-stack" data-still-stack-panel>
+              <div class="still-stack" data-still-stack-panel hidden>
                 <img data-still-sprite alt="" hidden />
               </div>
               <div class="still-master-preview" data-still-master-preview hidden>
-                <img data-still-master alt="" />
+                <div class="still-composite">
+                  <img data-still-loc alt="" hidden />
+                  <canvas data-still-char hidden></canvas>
+                </div>
               </div>
               <div class="still-actions">
                 <button type="button" class="btn" data-still-make>Make both</button>
@@ -331,6 +341,9 @@ export type CampAction =
   | "wait-cancel"
   | "search"
   | "recall"
+  | "make-camp"
+  | "edge-yes"
+  | "edge-no"
   | { leaveDir: string }
   | { restHours: number }
   | { waitHours: number };
@@ -592,7 +605,10 @@ function bindBattleButtons(root: HTMLElement): void {
         a === "wait" ||
         a === "wait-cancel" ||
         a === "search" ||
-        a === "recall"
+        a === "recall" ||
+        a === "make-camp" ||
+        a === "edge-yes" ||
+        a === "edge-no"
       ) {
         campActionHandler?.(a);
       }
@@ -693,8 +709,10 @@ function renderLocationSprite(root: HTMLElement, state: GameState): void {
   if (!path) {
     img.hidden = true;
     img.removeAttribute("src");
+    panel.hidden = true;
     return;
   }
+  panel.hidden = false;
   const native = prefer2x ? SPRITE_2X : SPRITE_1X;
   const scale = integerScaleForPanel(native.h, panelH, native.w, panel.clientWidth || Infinity);
   img.src = path;
@@ -720,7 +738,7 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   if (!body) return;
   const inB = state.battle != null;
   const grappled = isGrappled(state);
-  const inScene = state.scene != null || lossSimOpen(state);
+  const inScene = state.scene != null || lossSimOpen(state) || state.edgeAsk != null;
   if (inB || inScene || grappled) {
     leavePickerOpen = false;
     restPickerOpen = false;
@@ -728,12 +746,14 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   }
   const exits = !inB && !inScene ? availableExits(state) : [];
   const canLeave = (exits.length > 0 || currentMapId(state) === "overworld") && !grappled;
-  const canRest = !inB && !inScene && !grappled && isAtCamp(state);
+  const canRest = !inB && !inScene && !grappled && atCampSite(state);
+  const canMakeCamp = !inB && !inScene && !grappled && currentMapId(state) === "overworld";
   // Camp Search rolls the ImpGang pool; strip has no encounters.
   const canSearch = !inB && !inScene && !grappled && currentMapId(state) !== "strip";
-  const canRecall =
-    !inB && !inScene && !grappled && currentMapId(state) === "overworld" && !isAtCamp(state);
-  const mode = lossSimOpen(state)
+  const canRecall = !inB && !inScene && !grappled && !atCampSite(state);
+  const mode = state.edgeAsk
+    ? `edge:${state.edgeAsk.area}`
+    : lossSimOpen(state)
     ? "loss"
     : inB
     ? grappled
@@ -745,7 +765,7 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
         ? "rest"
         : waitPickerOpen
           ? "wait"
-          : `normal:${canLeave ? "leave" : "noleave"}:${canRest ? "rest" : "norest"}:${canSearch ? "search" : "nosearch"}:${canRecall ? "recall" : "norecall"}`;
+          : `normal:${canLeave ? "leave" : "noleave"}:${canRest ? "rest" : "norest"}:${canSearch ? "search" : "nosearch"}:${canRecall ? "recall" : "norecall"}:${canMakeCamp ? "makecamp" : "nomake"}:${state.camp ? "down" : "up"}`;
   if (inB && !wasInBattle) {
     const active = root.querySelector<HTMLElement>(".tab-btn.active");
     tabBeforeBattle = active?.dataset.tab ?? "character";
@@ -756,6 +776,17 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   wasInBattle = inB;
   if (mode === lastActionsKey) return;
   lastActionsKey = mode;
+  if (state.edgeAsk) {
+    const place =
+      state.edgeAsk.area === "forest_outer" ? "the forest" : state.edgeAsk.area === "lake" ? "the lake" : "the desert";
+    body.innerHTML = `
+      <div class="action-grid">
+        <button type="button" class="action-btn" data-camp-action="edge-yes">Yes</button>
+        <button type="button" class="action-btn" data-camp-action="edge-no">No</button>
+      </div>
+      <div class="action-hint">Enter ${place}? No leaves you where you stand.</div>`;
+    return;
+  }
   if (lossSimOpen(state)) {
     body.innerHTML = `<p class="slot-empty">Choose in the scene.</p>`;
     return;
@@ -767,7 +798,7 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
         ? restPickerMarkup()
         : waitPickerOpen
           ? waitPickerMarkup()
-          : actionButtonsMarkup(canLeave, canRest, canSearch, canRecall);
+          : actionButtonsMarkup(canLeave, canRest, canSearch, canRecall, canMakeCamp, state.camp != null);
     return;
   }
   body.innerHTML = `

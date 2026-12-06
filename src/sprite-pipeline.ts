@@ -121,6 +121,91 @@ export function chromaKeyToAlpha(buf: RgbaBuffer, bg: ChromaBg, tolerance = 48):
   }
 }
 
+function chebyshev(r: number, g: number, b: number, key: readonly [number, number, number]): number {
+  return Math.max(Math.abs(r - key[0]), Math.abs(g - key[1]), Math.abs(b - key[2]));
+}
+
+/**
+ * Cut a flat backdrop that touches the image edge.
+ * Generated plates are often a muted color, not pure chroma green, so a fixed
+ * key misses them. Samples the border, and flood-fills pixels close to that
+ * color. A varied border (a real scene) is left alone.
+ * Returns true when any pixel was cleared.
+ */
+export function keyPlateToAlpha(buf: RgbaBuffer, pad = 16, maxSpread = 40): boolean {
+  const { width, height, data } = buf;
+  if (width < 2 || height < 2) return false;
+  const rs: number[] = [];
+  const gs: number[] = [];
+  const bs: number[] = [];
+  const take = (x: number, y: number) => {
+    const i = (y * width + x) * 4;
+    if (data[i + 3]! < 16) return;
+    rs.push(data[i]!);
+    gs.push(data[i + 1]!);
+    bs.push(data[i + 2]!);
+  };
+  for (let x = 0; x < width; x++) {
+    take(x, 0);
+    take(x, height - 1);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    take(0, y);
+    take(width - 1, y);
+  }
+  if (rs.length < 8) return false;
+  const median = (arr: number[]) => {
+    const s = [...arr].sort((a, b) => a - b);
+    return s[s.length >> 1]!;
+  };
+  const key: [number, number, number] = [median(rs), median(gs), median(bs)];
+  let spread = 0;
+  for (let i = 0; i < rs.length; i++) {
+    const d = chebyshev(rs[i]!, gs[i]!, bs[i]!, key);
+    if (d > spread) spread = d;
+  }
+  if (spread > maxSpread) return false;
+  const tol = spread + pad;
+  const seen = new Uint8Array(width * height);
+  const q = new Int32Array(width * height);
+  let qh = 0;
+  let qt = 0;
+  const tryPush = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    const p = y * width + x;
+    if (seen[p]) return;
+    const i = p * 4;
+    if (chebyshev(data[i]!, data[i + 1]!, data[i + 2]!, key) > tol) return;
+    seen[p] = 1;
+    q[qt++] = p;
+  };
+  for (let x = 0; x < width; x++) {
+    tryPush(x, 0);
+    tryPush(x, height - 1);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    tryPush(0, y);
+    tryPush(width - 1, y);
+  }
+  const limit = Math.floor(width * height * 0.92);
+  if (qt > limit) return false;
+  while (qh < qt) {
+    const p = q[qh++]!;
+    const x = p % width;
+    const y = (p - x) / width;
+    data[p * 4 + 3] = 0;
+    tryPush(x - 1, y);
+    tryPush(x + 1, y);
+    tryPush(x, y - 1);
+    tryPush(x, y + 1);
+    if (qt > limit) {
+      for (let i = 0; i < qh; i++) data[q[i]! * 4 + 3] = 255;
+      return false;
+    }
+  }
+  return qt > 0;
+}
+
 /** Nearest-neighbor resize (preserves alpha). */
 export function nearestNeighborScale(src: RgbaBuffer, dw: number, dh: number): RgbaBuffer {
   const out = new Uint8ClampedArray(dw * dh * 4);

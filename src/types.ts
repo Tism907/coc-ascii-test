@@ -3,6 +3,7 @@ import type { VariantId } from "./log-lines";
 import type { PlayerBody } from "./scenes/body";
 import type { SceneView } from "./scenes/runner";
 import type { LossSimState } from "./loss-sim";
+import type { CampSite } from "./camp-site";
 
 export type Vec = { x: number; y: number };
 
@@ -151,6 +152,29 @@ export interface GameState {
   scene: SceneView | null;
   /** Imp-loss position sim, or null. Blocks the map the same way a scene does. */
   lossSim: LossSimState | null;
+  /** Deposited tent and fire, or null until you make camp. The portal is not this. */
+  camp: CampSite | null;
+  /** Yes/no before stepping off the overworld into forest, desert, or lake. */
+  edgeAsk: EdgeAsk | null;
+  /** What changed since the last sleep. Kept on the save. */
+  sinceSleep: SinceSleep;
+}
+
+export type EdgeArea = "forest_outer" | "lake" | "desert_outer";
+
+export interface EdgeAsk {
+  area: EdgeArea;
+}
+
+/** Snapshot taken at the last sleep. The next sleep prints the difference. */
+export interface SinceSleep {
+  fights: number;
+  wins: number;
+  losses: number;
+  cor: number;
+  items: Record<string, number>;
+  cuntVirgin: boolean;
+  analVirgin: boolean;
 }
 
 export type TurnResult = {

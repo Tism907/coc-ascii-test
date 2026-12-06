@@ -4,7 +4,7 @@
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink an Incubi draft.
-[do fx todo('item_use:INCUBID')]
+[do fx stepItem('INCUBID')]
 [do fx consumeItem('INCUBID', 1)]
 
 <<<SCENE>>>
@@ -12,7 +12,7 @@ You drink an Incubi draft.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink a bottle of Succubi milk.
-[do fx todo('item_use:SUCMILK')]
+[do fx stepItem('SUCMILK')]
 [do fx consumeItem('SUCMILK', 1)]
 
 <<<SCENE>>>
@@ -20,7 +20,7 @@ You drink a bottle of Succubi milk.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink a bottle of 'Succubi's Delight'.
-[do fx todo('item_use:SDELITE')]
+[do fx stepItem('SDELITE')]
 [do fx consumeItem('SDELITE', 1)]
 
 <<<SCENE>>>
@@ -28,7 +28,7 @@ You drink a bottle of 'Succubi's Delight'.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink an untainted Incubi draft.
-[do fx todo('item_use:P_DRAFT')]
+[do fx stepItem('P_DRAFT')]
 [do fx consumeItem('P_DRAFT', 1)]
 
 <<<SCENE>>>
@@ -36,7 +36,7 @@ You drink an untainted Incubi draft.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink an untainted bottle of Succubi milk.
-[do fx todo('item_use:P_S_MLK')]
+[do fx stepItem('P_S_MLK')]
 [do fx consumeItem('P_S_MLK', 1)]
 
 <<<SCENE>>>
@@ -44,7 +44,7 @@ You drink an untainted bottle of Succubi milk.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink a vial of roiling bubble-gum pink fluid.
-[do fx todo('item_use:L_DRAFT')]
+[do fx stepItem('L_DRAFT')]
 [do fx consumeItem('L_DRAFT', 1)]
 
 <<<SCENE>>>
@@ -52,7 +52,7 @@ You drink a vial of roiling bubble-gum pink fluid.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink OVIELIX.
-[do fx todo('item_use:OVIELIX')]
+[do fx stepItem('OVIELIX')]
 [do fx consumeItem('OVIELIX', 1)]
 
 <<<SCENE>>>
@@ -60,6 +60,6 @@ You drink OVIELIX.
 {"choices":[{"label":"Back","goto":"@camp"}]}
 
 You drink REDUCTO.
-[do fx todo('item_use:REDUCTO')]
+[do fx stepItem('REDUCTO')]
 [do fx consumeItem('REDUCTO', 1)]
 

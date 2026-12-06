@@ -3,7 +3,8 @@
  * Full follower/cabin/hunger branches deferred (see docs/world-map-camp-plan.md).
  */
 import { maxHp } from "./defaults";
-import { isAtCamp } from "./world";
+import { atCampSite } from "./camp-site";
+import { sleepRecap } from "./journal";
 import type { GameState } from "./types";
 
 const DAWN_HOUR = 6;
@@ -51,7 +52,7 @@ export function advanceMinutes(state: GameState, minutes: number): void {
 
 export function canCampRest(state: GameState): boolean {
   if (state.battle || state.scene || state.lossSim || state.grapple || state.pendingBeat != null) return false;
-  return isAtCamp(state);
+  return atCampSite(state);
 }
 
 /**
@@ -96,6 +97,7 @@ export function sleepUntilDawn(state: GameState): boolean {
     state,
     `You sleep until dawn. (+${hpGain} HP, −${fatLoss} fatigue)`,
   );
+  sleepRecap(state);
   return true;
 }
 

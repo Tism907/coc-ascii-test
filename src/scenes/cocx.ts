@@ -275,10 +275,55 @@ export function cocxGet(state: GameState, path: string[]): Value {
 
 type Fx = (state: GameState, args: Value[]) => boolean | void;
 
+/** One sip moves the body a little. A single use is not a full transformation. */
+export function applyItemStep(state: GameState, key: string): string {
+  const b = state.body;
+  const cock = b.cocks[0];
+  switch (key) {
+    case "INCUBID":
+      if (cock) cock.length = Math.round((cock.length + 0.5) * 10) / 10;
+      state.stats.cor = Math.min(100, state.stats.cor + 1);
+      return cock ? "It lengthens a little. Corruption +1." : "It warms you. Corruption +1.";
+    case "P_DRAFT":
+      if (cock && cock.length > 1) cock.length = Math.round((cock.length - 0.3) * 10) / 10;
+      state.stats.cor = Math.max(0, state.stats.cor - 1);
+      return "The heat eases a little.";
+    case "SUCMILK":
+      if (b.breasts.length) b.breasts[0]!.rating = Math.min(30, b.breasts[0]!.rating + 1);
+      else b.breastRows[0] = Math.min(30, (b.breastRows[0] ?? 0) + 1);
+      if (b.breasts.length) b.breastRows = b.breasts.map((r) => r.rating);
+      return "Your chest swells by a cup.";
+    case "P_S_MLK":
+      if (b.breasts.length && b.breasts[0]!.rating > 0) b.breasts[0]!.rating -= 1;
+      else if ((b.breastRows[0] ?? 0) > 0) b.breastRows[0] = (b.breastRows[0] ?? 0) - 1;
+      if (b.breasts.length) b.breastRows = b.breasts.map((r) => r.rating);
+      return "Your chest eases by a cup.";
+    case "SDELITE":
+      state.stats.lib = Math.min(100, state.stats.lib + 1);
+      state.stats.sens = Math.min(100, state.stats.sens + 1);
+      return "Libido +1. Sensitivity +1.";
+    case "L_DRAFT":
+      b.fields.coc_lactation = Number(b.fields.coc_lactation ?? 0) + 1;
+      return "Your chest feels a little heavier.";
+    case "REDUCTO":
+      if (b.breasts.length && b.breasts[0]!.rating > 0) {
+        b.breasts[0]!.rating -= 1;
+        b.breastRows = b.breasts.map((r) => r.rating);
+      } else if (cock && cock.length > 1) cock.length = Math.round((cock.length - 0.5) * 10) / 10;
+      return "Something shrinks, just a little.";
+    case "OVIELIX":
+      state.flags["item.ovielixSips"] = Number(state.flags["item.ovielixSips"] || 0) + 1;
+      return "Your belly feels a little heavier.";
+    default:
+      return "You feel a faint tingle, and nothing more.";
+  }
+}
+
 function setVirgin(state: GameState, kind: "cock" | "cunt"): void {
   const b = state.body;
   if (b.genital1.kind === kind) b.genital1.virgin = false;
   if (b.genital2.kind === kind) b.genital2.virgin = false;
+  if (kind === "cunt") for (const v of b.vaginas) v.virgin = false;
 }
 
 /** Side effects. Return false when the effect is only partly modelled (reported as unresolved). */
@@ -368,12 +413,15 @@ export const COCX_FX: Record<string, Fx> = {
     }
   },
   todo: () => false,
+  stepItem: (st, a) => {
+    applyItemStep(st, String(a[0] ?? ""));
+  },
   useItem: (st, a) => {
     const key = String(a[0] ?? "");
     st.flags["item.last"] = key;
+    applyItemStep(st, key);
     const fk = `item.${key}`;
     st.flags[fk] = Math.max(0, num(st.flags[fk]) - num(a[1], 1));
-    return false; // TF body not modelled yet — unresolved until item scenes fill in
   },
   // Flavour-only in the proto: recorded as resolved no-ops.
   purifyDemonBonus: () => {},
