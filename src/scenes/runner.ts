@@ -19,7 +19,7 @@ import { startEncounterBattle } from "../game";
 import { snapshotMonster } from "./cocx";
 import { monsterRuntime } from "./cocx_data";
 import { library as defaultLibrary, type SceneLibrary } from "./library";
-import { COCX_FX, cocxGet, cocxHelper } from "./cocx";
+import { COCX_FX, cocxGet, cocxHelper, memoRoll, resetSceneFxMemo } from "./cocx";
 import { HELPERS } from "./cocx_data";
 
 export const CAMP = "@camp";
@@ -135,7 +135,7 @@ function makeEnv(state: GameState, rng: Rng): ExprEnv {
     call(name, args): Value {
       if (name === "roll") {
         const n = Math.max(1, Math.floor(Number(args[1] ?? 2)));
-        return rng.int(n);
+        return memoRoll(String(args[0] ?? ""), () => rng.int(n));
       }
       if (name === "fn") return callHelper(env, args, depth);
       if (name === "todo") {
@@ -568,6 +568,7 @@ export type SceneRun = SceneView & { startCombat?: string | null };
 
 /** Build the view for one scene, or null if its gates fail. Mutates state (effects). */
 export function runScene(state: GameState, rng: Rng, scene: Scene): SceneRun | null {
+  resetSceneFxMemo();
   const env = makeEnv(state, rng);
   const ctx: Ctx = { state, rng, scene, env, portrait: scene.image, gotoNext: null, startCombat: null };
   if (!scene.gates.every((g) => test(g, env))) return null;

@@ -1,65 +1,212 @@
 <<<PACK>>>
 <<<SCENE>>>
-{"id":"item_use_incubid","npc":"items","source":"ConsumableLib.INCUBID"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink an Incubi draft.
-[do fx stepItem('INCUBID')]
-[do fx consumeItem('INCUBID', 1)]
-
+---
+id: "item_use_p_draft"
+npc: "mutations"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Mutations.as:963"
+todo: 52
+---
+[do fx consumeItem('P_DRAFT', 1)][do fx slimeFeed()]The draft is slick and sticky, [if ((player.cor <= 33))]just swallowing it makes you feel unclean.[/if][if (((player.cor > 33) && (player.cor <= 66)))]reminding you of something you just can't place.[/if][if ((player.cor > 66))]deliciously sinful in all the right ways.[/if][if ((player.cor >= 90))]  You're sure it must be distilled from the cum of an incubus.[/if][if (!(todo("player.blockingBodyTransformations()")))][if (((roll("incubi_draft__False#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) < 50))][if ((cockTotal() == 1))][if ((cockType(0) != "DEMON"))][pg]Your [cock] becomes shockingly hard.  It turns a shiny inhuman purple and spasms, dribbling hot demon-like cum as it begins to grow.[else][pg]Your [cock] becomes shockingly hard.  It dribbles hot demon-like cum as it begins to grow.[/if][if ((roll("incubi_draft__False#2:1", 4) == 0))][do fx growCock(0, 3)][else][do fx growCock(0, 1)][/if][do stat lust += (5 + (lastGrow() * 3))][do stat cor += (false ? 1 : 0)][do fx addCurse("sens", 1, 1)][if ((lastGrow() < 0.5))]  It stops almost as soon as it starts, growing only a tiny bit longer.[/if][if (((lastGrow() >= 0.5) && (lastGrow() < 1)))]  It grows slowly, stopping after roughly half an inch of growth.[/if][if (((lastGrow() >= 1) && (lastGrow() <= 2)))]  The sensation is incredible as more than an inch of lengthened dick-flesh grows in.[/if][if ((lastGrow() > 2))]  You smile and idly stroke your lengthening [cock] as a few more inches sprout.[/if][do stat lust += (5 + (lastGrow() * 3))][do fx addCurse("sens", 1, 1)][if ((cockType(0) != "DEMON"))]  With the transformation complete, your [cock] returns to its normal coloration.[else]  With the transformation complete, your [cock] throbs in an almost happy way as it goes flaccid once more.[/if][/if][if ((cockTotal() > 1))][if ((todo("int(Math.random() * 4)") == 0))][do fx growCock(todo("player.shortestCockIndex()"), 3)][else][do fx growCock(todo("player.shortestCockIndex()"), 1)][/if][do stat lust += (5 + (cockTotal() * 3))][do fx addCurse("sens", 1, 1)][if ((cockTotal() == 2))][pg]Both of your [cocks] become shockingly hard, swollen and twitching as they turn a shiny inhuman purple in color.  They spasm, dripping thick ropes of hot demon-like pre-cum along their lengths as your shortest [$ desc('cock', todo("player.shortestCockIndex()"))] begins to grow.[else][pg]All of your [cocks] become shockingly hard, swollen and twitching as they turn a shiny inhuman purple in color.  They spasm, dripping thick ropes of hot demon-like pre-cum along their lengths as your shortest [$ desc('cock', todo("player.shortestCockIndex()"))] begins to grow.[/if][if ((lastGrow() < 0.5))]  It stops almost as soon as it starts, growing only a tiny bit longer.[/if][if (((lastGrow() >= 0.5) && (lastGrow() < 1)))]  It grows slowly, stopping after roughly half an inch of growth.[/if][if (((lastGrow() >= 1) && (lastGrow() <= 2)))]  The sensation is incredible as more than an inch of lengthened dick-flesh grows in.[/if][if ((lastGrow() > 2))]  You smile and idly stroke your lengthening [$ desc('cock', todo("player.shortestCockIndex()"))] as a few more inches sprout.[/if]  With the transformation complete, your [cocks] return to their normal coloration.[/if][if ((cockTotal() == 0))][do stat lust += 10][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  In time, it fades to a more normal coloration and human-like texture.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if]In a few minutes, your cocks return to a more humanoid coloration.  [/if][do fx orgasm("Dick")][/if][/if][if ((((roll("incubi_draft__False#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) >= 50) && ((roll("incubi_draft__False#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) < 93)))][if ((cockTotal() == 0))][do stat lust += 10][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  In time, it fades to a more normal coloration and human-like texture.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if]In a few minutes, your cocks return to a more humanoid coloration.  [/if][do fx orgasm("Dick")][else][if ((cockTotal() >= 1))][if ((cockTotal() == 1))][pg]Your cock fills to its normal size and begins growing... [else][pg]Your cocks fill to full-size... and begin growing obscenely.  [/if][if ((lastGrow() >= 1))][if ((cockTotal() == 1))][pg]Your cock spreads rapidly, swelling an inch or more in girth, making it feel fat and floppy.[else][pg]Your cocks spread rapidly, swelling as they grow an inch or more in girth, making them feel fat and floppy.[/if][/if][if ((lastGrow() <= 0.5))][if ((cockTotal() > 1))][pg]Your cocks feel swollen and heavy. With a firm, but gentle, squeeze, you confirm your suspicions. They are definitely thicker.[else][pg]Your cock feels swollen and heavy. With a firm, but gentle, squeeze, you confirm your suspicions. It is definitely thicker.[/if][/if][if (((lastGrow() > 0.5) && (todo("player.shortestCockIndex()") < 1)))][if ((cockTotal() == 1))][pg]Your cock seems to swell up, feeling heavier. You look down and watch it growing fatter as it thickens.[/if][if ((cockTotal() > 1))][pg]Your cocks seem to swell up, feeling heavier. You look down and watch them growing fatter as they thicken.[/if][/if][do stat lust += 10][do fx addCurse("sens", 5, 1)][/if][/if][/if][if (((roll("incubi_draft__False#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) >= 93))][if ((cockTotal() < 10))][if ((todo("int(Math.random() * 10)") < todo("int(player.cor / 25 + player.corruptionTolerance)")))][pg][do stat lust += 10][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  In time, it fades to a more normal coloration and human-like texture.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if]In a few minutes, your cocks return to a more humanoid coloration.  [/if][do fx orgasm("Dick")][else][do stat lust += 10][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  In time, it fades to a more normal coloration and human-like texture.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if]In a few minutes, your cocks return to a more humanoid coloration.  [/if][do fx orgasm("Dick")][/if][/if][if ((!(todo("InCollection(player.skinColor1, DemonRace.DemonSkinColors)")) && !(todo("InCollection(player.skinColor2, DemonRace.DemonSkin2Colors)"))))][pg]A tingling sensation runs across your skin in waves, growing stronger as **your skin's tone slowly shifts, darkening to become [skin color] in color.**[do stat cor += 0][/if][/if][/if][do fx refillHunger(10)]
 <<<SCENE>>>
-{"id":"item_use_sucmilk","npc":"items","source":"ConsumableLib.SUCMILK"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink a bottle of Succubi milk.
-[do fx stepItem('SUCMILK')]
-[do fx consumeItem('SUCMILK', 1)]
-
+---
+id: "item_use_incubid"
+npc: "mutations"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Mutations.as:963"
+todo: 134
+---
+[do fx consumeItem('INCUBID', 1)][do fx slimeFeed()]The draft is slick and sticky, [if ((player.cor <= 33))]just swallowing it makes you feel unclean.[/if][if (((player.cor > 33) && (player.cor <= 66)))]reminding you of something you just can't place.[/if][if ((player.cor > 66))]deliciously sinful in all the right ways.[/if][if ((player.cor >= 90))]  You're sure it must be distilled from the cum of an incubus.[/if][if (!(todo("player.blockingBodyTransformations()")))][if (((roll("incubi_draft__True#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) < 50))][if ((cockTotal() == 1))][if ((cockType(0) != "DEMON"))][pg]Your [cock] becomes shockingly hard.  It turns a shiny inhuman purple and spasms, dribbling hot demon-like cum as it begins to grow.[else][pg]Your [cock] becomes shockingly hard.  It dribbles hot demon-like cum as it begins to grow.[/if][if ((roll("incubi_draft__True#2:1", 4) == 0))][do fx growCock(0, 3)][else][do fx growCock(0, 1)][/if][do stat lust += (5 + (lastGrow() * 3))][do stat cor += (true ? 1 : 0)][do fx addCurse("sens", 1, 1)][if ((lastGrow() < 0.5))]  It stops almost as soon as it starts, growing only a tiny bit longer.[/if][if (((lastGrow() >= 0.5) && (lastGrow() < 1)))]  It grows slowly, stopping after roughly half an inch of growth.[/if][if (((lastGrow() >= 1) && (lastGrow() <= 2)))]  The sensation is incredible as more than an inch of lengthened dick-flesh grows in.[/if][if ((lastGrow() > 2))]  You smile and idly stroke your lengthening [cock] as a few more inches sprout.[/if][do stat lust += (5 + (lastGrow() * 3))][do stat cor += 1][do fx addCurse("sens", 1, 1)][if ((cockType(0) != "DEMON"))]  With the transformation complete, your [cock] returns to its normal coloration.[else]  With the transformation complete, your [cock] throbs in an almost happy way as it goes flaccid once more.[/if][/if][if ((cockTotal() > 1))][if ((todo("int(Math.random() * 4)") == 0))][do fx growCock(todo("player.shortestCockIndex()"), 3)][else][do fx growCock(todo("player.shortestCockIndex()"), 1)][/if][do stat lust += (5 + (cockTotal() * 3))][do stat cor += 1][do fx addCurse("sens", 1, 1)][if ((cockTotal() == 2))][pg]Both of your [cocks] become shockingly hard, swollen and twitching as they turn a shiny inhuman purple in color.  They spasm, dripping thick ropes of hot demon-like pre-cum along their lengths as your shortest [$ desc('cock', todo("player.shortestCockIndex()"))] begins to grow.[else][pg]All of your [cocks] become shockingly hard, swollen and twitching as they turn a shiny inhuman purple in color.  They spasm, dripping thick ropes of hot demon-like pre-cum along their lengths as your shortest [$ desc('cock', todo("player.shortestCockIndex()"))] begins to grow.[/if][if ((lastGrow() < 0.5))]  It stops almost as soon as it starts, growing only a tiny bit longer.[/if][if (((lastGrow() >= 0.5) && (lastGrow() < 1)))]  It grows slowly, stopping after roughly half an inch of growth.[/if][if (((lastGrow() >= 1) && (lastGrow() <= 2)))]  The sensation is incredible as more than an inch of lengthened dick-flesh grows in.[/if][if ((lastGrow() > 2))]  You smile and idly stroke your lengthening [$ desc('cock', todo("player.shortestCockIndex()"))] as a few more inches sprout.[/if]  With the transformation complete, your [cocks] return to their normal coloration.[/if][if ((cockTotal() == 0))][do stat lust += 10][do stat cor += 5][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if][/if][do fx orgasm("Dick")][/if][/if][if ((((roll("incubi_draft__True#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) >= 50) && ((roll("incubi_draft__True#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) < 93)))][if ((cockTotal() == 0))][do stat lust += 10][do stat cor += 5][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if][/if][do fx orgasm("Dick")][else][if ((cockTotal() >= 1))][if ((cockTotal() == 1))][pg]Your cock fills to its normal size and begins growing... [else][pg]Your cocks fill to full-size... and begin growing obscenely.  [/if][if ((lastGrow() >= 1))][if ((cockTotal() == 1))][pg]Your cock spreads rapidly, swelling an inch or more in girth, making it feel fat and floppy.[else][pg]Your cocks spread rapidly, swelling as they grow an inch or more in girth, making them feel fat and floppy.[/if][/if][if ((lastGrow() <= 0.5))][if ((cockTotal() > 1))][pg]Your cocks feel swollen and heavy. With a firm, but gentle, squeeze, you confirm your suspicions. They are definitely thicker.[else][pg]Your cock feels swollen and heavy. With a firm, but gentle, squeeze, you confirm your suspicions. It is definitely thicker.[/if][/if][if (((lastGrow() > 0.5) && (todo("player.shortestCockIndex()") < 1)))][if ((cockTotal() == 1))][pg]Your cock seems to swell up, feeling heavier. You look down and watch it growing fatter as it thickens.[/if][if ((cockTotal() > 1))][pg]Your cocks seem to swell up, feeling heavier. You look down and watch them growing fatter as they thicken.[/if][/if][do stat lust += 10][do stat cor += 3][do fx addCurse("sens", 5, 1)][/if][/if][/if][if (((roll("incubi_draft__True#0:0", 100) + (10 * todo("player.additionalTransformationChances"))) >= 93))][if ((cockTotal() < 10))][if ((todo("int(Math.random() * 10)") < todo("int(player.cor / 25 + player.corruptionTolerance)")))][pg][do stat lust += 10][do stat cor += 5][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if][/if][do fx orgasm("Dick")][else][do stat lust += 10][do stat cor += 5][do fx addCurse("sens", 5, 1)][pg]You shudder as a pressure builds in your crotch, peaking painfully as a large bulge begins to push out from your body.  [if ((0 == 1))]The skin seems to fold back as a fully formed demon-cock bursts forth from your loins, drizzling hot cum everywhere as it orgasms.  [else]The skin bulges obscenely, darkening and splitting around [$ 0] of your new dicks.  For an instant they turn a demonic purple and dribble in thick spasms of scalding demon-cum.  [if ((0 > 4))]Your tender bundle of new cocks feels deliciously sensitive, and you cannot stop yourself from wrapping your hands around the slick demonic bundle and pleasuring them.[pg]Nearly an hour later, you finally pull your slick body away from the puddle you left on the ground.  When you look back, you notice it has already been devoured by the hungry earth.  [/if][/if][do fx orgasm("Dick")][/if][/if][if ((!(todo("InCollection(player.skinColor1, DemonRace.DemonSkinColors)")) && !(todo("InCollection(player.skinColor2, DemonRace.DemonSkin2Colors)"))))][pg]A tingling sensation runs across your skin in waves, growing stronger as **your skin's tone slowly shifts, darkening to become [skin color] in color.**[do stat cor += 1][/if][/if][if (((roll("incubi_draft__True#45:5", 40) + ((player.cor + player.corruptionTolerance) / 2)) > 40))][if (((todo("player.tailType") != todo("Tail.DEMONIC")) && (todo("player.horns.count") > 0)))][pg][do stat cor += 4][do flag TIMES_TRANSFORMED += 1][/if][if (((todo("player.horns.count") == 0) || (((roll("incubi_draft__True#51:6", (todo("player.horns.count") + 3)) == 0) && (todo("player.horns.count") < 12)) && (todo("player.horns.type") != todo("Horns.ORCHID")))))][pg][do stat cor += 3][do flag TIMES_TRANSFORMED += 1][/if][if ((status.BlackNipples && (roll("incubi_draft__True#55:7", 2) == 0)))][pg]Something invisible brushes against your [nipple], making you twitch.  Undoing your clothes, you take a look at your chest and find that your nipples have turned back to their natural flesh colour.[do fx removeStatusEffect("BlackNipples")][do flag TIMES_TRANSFORMED += 1][/if][if ((!(todo("player.hasPlainSkinOnly()")) && (roll("incubi_draft__True#56:8", 2) == 0)))][pg][if (todo("player.isFurCovered()"))]Your skin suddenly feels itchy as your fur begins falling out in clumps, **revealing inhumanly smooth skin** underneath.[/if][if (todo("player.isScaleCovered()"))]Your scales begin to itch as they begin falling out in droves, **revealing your inhumanly smooth [$ todo("player.skinColor")] skin** underneath.[/if][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("player.faceType") != todo("Face.HUMAN")) && (todo("player.faceType") != todo("Face.DEMON"))) && (roll("incubi_draft__True#64:9", 2) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if (((todo("player.faceType") == todo("Face.HUMAN")) && (roll("incubi_draft__True#67:10", 2) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if (((todo("player.tongue.type") != todo("Tongue.DEMONIC")) && (roll("incubi_draft__True#70:11", 2) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("changes") < todo("changeLimit")) && !(todo("InCollection(player.arms.type, Arms.HUMAN)"))) && (roll("incubi_draft__True#87:13", 4) == 0)))][pg][/if][if ((((todo("player.hasPlainSkinOnly()") && (todo("player.arms.type") == todo("Arms.HUMAN"))) && (todo("player.arms.type") != todo("Arms.DEMON"))) && (roll("incubi_draft__True#94:14", 3) == 0)))][pg][/if][if ((todo("player.hasPlainSkinOnly()") && (roll("incubi_draft__True#97:15", 3) == 0)))][if (((gender() <= 1) || ((gender() == 3) && (todo("player.mf('m', 'f')") == "m"))))][if ((todo("player.lowerBody") != todo("LowerBody.DEMONIC_CLAWS")))][pg][/if][else][if (((todo("player.lowerBody") != todo("LowerBody.DEMONIC_HIGH_HEELS")) && (todo("player.lowerBody") != todo("LowerBody.DEMONIC_GRACEFUL_FEET"))))][pg][/if][/if][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("InCollection(player.wings.type, Wings.DRACONIC_LARGE, Wings.") && (player.cor >= (50 - player.corruptionTolerance))) || ((todo("player.wings.type") == todo("Wings.BAT_LIKE_TINY")) && (player.cor >= (75 - player.corruptionTolerance)))) && (roll("incubi_draft__True#115:17", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if (((((((todo("player.wings.type") == todo("Wings.DRACONIC_SMALL")) || (todo("player.wings.type") == todo("Wings.BEE_SMALL"))) || (todo("player.wings.type") == todo("Wings.MANTIS_SMALL"))) || (todo("player.wings.type") == todo("Wings.MANTICORE_SMALL"))) && (player.cor >= (50 - player.corruptionTolerance))) && (roll("incubi_draft__True#124:18", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("player.wings.type") == todo("Wings.NONE")) && (player.cor >= (50 - player.corruptionTolerance))) && (roll("incubi_draft__True#127:19", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if ((!(todo("InCollection(player.wings.type, (...))")) && (roll("incubi_draft__True#131:20", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][/if][/if][if ((roll("incubi_draft__True#132:21", 4) == 0))][$ todo("player.modFem(5, 2)")][/if][if ((roll("incubi_draft__True#133:22", 4) == 0))][$ todo("player.modThickness(30, 2)")][/if][do fx refillHunger(10)]
 <<<SCENE>>>
-{"id":"item_use_sdelite","npc":"items","source":"ConsumableLib.SDELITE"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink a bottle of 'Succubi's Delight'.
-[do fx stepItem('SDELITE')]
-[do fx consumeItem('SDELITE', 1)]
-
+---
+id: "item_use_l_draft"
+npc: "mutations"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Mutations.as:3950"
+todo: 2
+---
+[do fx consumeItem('L_DRAFT', 1)][do fx slimeFeed()]You drink the pink potion, and its unnatural warmth immediately flows to your groin.[do stat lust += (30 + roll("lust_draft__False#0:0", (player.lib / 10)))][if (((player.lust >= maxOverLust()) && !(combat.active)))][pg]The arousal from the potion overwhelms your senses and causes you to spontaneously orgasm.  You rip off your [armor] and look down as your [if ((cockTotal() > 0))][cocks] erupts in front of you, liberally spraying the ground around you[/if][if (((cockTotal() > 0) && (vaginaCount() > 0)))]. At the same time your [/if][if ((vaginaCount() > 0))][vag] soaks your thighs[/if][if ((gender() == 0))]body begins to quiver with orgasmic bliss[/if][if ((perk.ElectrifiedDesire || status.RaijuLightningStatus))] with charged, glowing, plasma[/if].  Once you've had a chance to calm down, you notice that the explosion of pleasure you just experienced has rocked you to your core.  You are a little hornier than you were before.[do fx orgasm()][do fx addCurse("sen", 1, 1)][/if][if ((player.lust > maxOverLust()))][do stat lust = maxOverLust()][/if][pg][do fx refillHunger(5)]
 <<<SCENE>>>
-{"id":"item_use_p_draft","npc":"items","source":"ConsumableLib.P_DRAFT"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink an untainted Incubi draft.
-[do fx stepItem('P_DRAFT')]
-[do fx consumeItem('P_DRAFT', 1)]
-
+---
+id: "item_use_p_s_mlk"
+npc: "mutations"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Mutations.as:1232"
+todo: 43
+---
+[do fx consumeItem('P_S_MLK', 1)][do fx slimeFeed()][if ((player.cor < 35))]You wonder why in the gods' names you would drink such a thing, but you have to admit, it is the best thing you have ever tasted.[else][if (((player.cor >= 35) && (player.cor < 70)))]You savor the incredible flavor as you greedily gulp it down.[if (((gender() == 2) || (gender() == 3)))]  The taste alone makes your [vagina] feel [if ((vaginalWetness(0) == 0))]tingly.[/if][if ((vaginalWetness(0) == 1))]wet.[/if][if ((vaginalWetness(0) == 2))]sloppy and wet.[/if][if ((vaginalWetness(0) == 3))]sopping and juicy.[/if][if ((vaginalWetness(0) >= 4))]dripping wet.[/if][else][if (hasCock())]  You feel a building arousal, but it doesn't affect your cock.[/if][/if][/if][/if][if ((player.cor >= 70))]You pour the milk down your throat, chugging the stuff as fast as you can.  You want more.[if (((gender() == 2) || (gender() == 3)))]  Your [vag][if ((vaginaCount() > 1))] quiver in orgasm, [/if][if ((vaginaCount() == 1))] quivers in orgasm, [/if][if ((vaginalWetness(0) == 0))]becoming slightly sticky.[/if][if ((vaginalWetness(0) == 1))]leaving your undergarments sticky.[/if][if ((vaginalWetness(0) == 2))]wet with girlcum.[/if][if ((vaginalWetness(0) == 3))]staining your undergarments with cum.[/if][if ((vaginalWetness(0) == 4))]leaving cunt-juice trickling down your leg.[/if][if ((vaginalWetness(0) >= 5))]spraying your undergarments liberally with slick girl-cum.[/if][do fx orgasm()][else][if ((gender() != 0))][if ((cockTotal() == 1))]  You feel a strange sexual pleasure, but your [cocks] remains unaffected.[else]  You feel a strange sexual pleasure, but your [cocks] remain unaffected.[/if][/if][/if][/if][do stat lust += 3][if (!(todo("player.blockingBodyTransformations()")))][if ((((todo("Math.random()") * 100) - 10) <= (75 - (5 * todo("player.additionalTransformationChances")))))][pg][do fx growTits(((((1 + roll("succubi_milk__False#5:0", 3)) + 1) + 1) + 1), breastRows(), true, 3)][if ((breastRows() == 0))]
+[/if][if (!(flag.HYPER_HAPPY))][if ((cockTotal() > 0))][if (((cockLength(0) < 6) && (cockLength(0) >= 2.9)))][do fx growCock(0, -(0.5))][/if][pg][if ((cockLength(0) < 2))]  [/if][/if][/if][/if][if (((vaginaCount() == 0) && ((roll("succubi_milk__False#12:5", 3) == 0) || ((((todo("Math.random()") * 100) - 10) > (75 - (5 * todo("player.additionalTransformationChances")))) && (((todo("Math.random()") * 100) - 10) < 90)))))][pg]An itching starts in your crotch and spreads vertically.  You reach down and discover an opening.  You have grown a **new [vagina]**![else][if (((((todo("Math.random()") * 100) - 10) > (75 - (5 * todo("player.additionalTransformationChances")))) && (((todo("Math.random()") * 100) - 10) < 90)))][if (((cockTotal() > 0) && !(flag.HYPER_HAPPY)))][pg][if (((cockLength(0) < 6) && (cockLength(0) >= 2.9)))][do fx growCock(0, -(0.5))][/if][do fx growCock(0, (-(1) * (roll("succubi_milk__False#16:6", 3) + 1)))][if ((cockLength(0) < 3))]  [/if][/if][if ((vaginaCount() > 0))][pg][if ((vaginalWetness(0) == 5))][if ((vaginaCount() == 1))]Your [vagina] gushes fluids down your leg as you spontaneously orgasm.[else]Your [vagina]s gush fluids down your legs as you spontaneously orgasm, leaving a thick puddle of pussy-juice on the ground.  It is rapidly absorbed by the earth.[/if][do fx orgasm()][/if][if ((vaginalWetness(0) == 4))][if ((vaginaCount() == 1))]Your pussy feels hot and juicy, aroused and tender.  You cannot resist as your hands dive into your [vagina].  You quickly orgasm, squirting fluids everywhere.  **You are now a squirter**.[/if][if ((vaginaCount() > 1))]Your pussies feel hot and juicy, aroused and tender.  You cannot resist plunging your hands inside your [vagina]s.  You quiver around your fingers, squirting copious fluids over yourself and the ground.  The fluids quickly disappear into the dirt.[/if][do fx orgasm()][/if][if ((vaginalWetness(0) == 3))][if ((vaginaCount() == 1))]You feel a sudden trickle of fluid down your leg.  You smell it and realize it's your pussy-juice.  Your [vagina] now drools lubricant constantly down your leg.[/if][if ((vaginaCount() > 1))]You feel sudden trickles of fluids down your leg.  You smell the stuff and realize it's your pussies-juices.  They seem to drool lubricant constantly down your legs.[/if][/if][if ((vaginalWetness(0) == 2))]You flush in sexual arousal as you realize how moist your cunt-lips have become.  Once you've calmed down a bit you realize they're still slick and ready to fuck, and always will be.[/if][if ((vaginalWetness(0) == 1))][if ((vaginaCount() == 1))]A feeling of intense arousal passes through you, causing you to masturbate furiously.  You realize afterwards that your [vagina] felt much wetter than normal.[else]A feeling of intense arousal passes through you, causing you to masturbate furiously.  You realize afterwards that your [vagina] were much wetter than normal.[/if][/if][if ((vaginalWetness(0) == 0))]You feel a tingling in your crotch, but cannot identify it.[/if][/if][/if][/if][if (((((todo("Math.random()") * 100) - 10) >= (90 - (5 * todo("player.additionalTransformationChances")))) && (todo("changeLimit") != 0)))][if ((todo("InCollection(player.skinColor1, DemonRace.DemonSkinColors)") && todo("InCollection(player.skinColor2, DemonRace.DemonSkin2Colors)")))][if (hasVagina())][pg]Your heart begins beating harder and harder as heat floods to your groin.  You feel your clit peeking out from under its hood, growing larger and longer as it takes in more and more blood.[if (((player.clitLength > 3) && !(perk.BigClit)))]  After some time it shrinks, returning to its normal aroused size.  You guess it can't get any bigger.[/if][if (((player.clitLength > 5) && perk.BigClit))]  Eventually it shrinks back down to its normal (but still HUGE) size.  You guess it can't get any bigger.[/if][do stat lust += 8][do fx addCurse("sens", 3, 1)][/if][else][pg]A tingling sensation runs across your skin in waves, growing stronger as **your skin's tone slowly shifts, darkening to become [skin color] in color.**[do stat cor += 0][/if][/if][$ todo("player.modFem(90, 1)")][if ((roll("succubi_milk__False#40:9", 3) == 0))][$ todo("player.modTone(20, 2)")][/if][/if][do fx refillHunger(20)]
 <<<SCENE>>>
-{"id":"item_use_p_s_mlk","npc":"items","source":"ConsumableLib.P_S_MLK"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink an untainted bottle of Succubi milk.
-[do fx stepItem('P_S_MLK')]
-[do fx consumeItem('P_S_MLK', 1)]
-
+---
+id: "item_use_sucmilk"
+npc: "mutations"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Mutations.as:1232"
+todo: 129
+---
+[do fx consumeItem('SUCMILK', 1)][do fx slimeFeed()][if ((player.cor < 35))]You wonder why in the gods' names you would drink such a thing, but you have to admit, it is the best thing you have ever tasted.[else][if (((player.cor >= 35) && (player.cor < 70)))]You savor the incredible flavor as you greedily gulp it down.[if (((gender() == 2) || (gender() == 3)))]  The taste alone makes your [vagina] feel [if ((vaginalWetness(0) == 0))]tingly.[/if][if ((vaginalWetness(0) == 1))]wet.[/if][if ((vaginalWetness(0) == 2))]sloppy and wet.[/if][if ((vaginalWetness(0) == 3))]sopping and juicy.[/if][if ((vaginalWetness(0) >= 4))]dripping wet.[/if][else][if (hasCock())]  You feel a building arousal, but it doesn't affect your cock.[/if][/if][/if][/if][if ((player.cor >= 70))]You pour the milk down your throat, chugging the stuff as fast as you can.  You want more.[if (((gender() == 2) || (gender() == 3)))]  Your [vag][if ((vaginaCount() > 1))] quiver in orgasm, [/if][if ((vaginaCount() == 1))] quivers in orgasm, [/if][if ((vaginalWetness(0) == 0))]becoming slightly sticky.[/if][if ((vaginalWetness(0) == 1))]leaving your undergarments sticky.[/if][if ((vaginalWetness(0) == 2))]wet with girlcum.[/if][if ((vaginalWetness(0) == 3))]staining your undergarments with cum.[/if][if ((vaginalWetness(0) == 4))]leaving cunt-juice trickling down your leg.[/if][if ((vaginalWetness(0) >= 5))]spraying your undergarments liberally with slick girl-cum.[/if][do fx orgasm()][else][if ((gender() != 0))][if ((cockTotal() == 1))]  You feel a strange sexual pleasure, but your [cocks] remains unaffected.[else]  You feel a strange sexual pleasure, but your [cocks] remain unaffected.[/if][/if][/if][/if][do stat lust += 3][do stat cor += 1][if (!(todo("player.blockingBodyTransformations()")))][if (((todo("Math.random()") * 100) <= (75 - (5 * todo("player.additionalTransformationChances")))))][pg][do fx growTits(((((1 + roll("succubi_milk__True#4:0", 3)) + 1) + 1) + 1), breastRows(), true, 3)][if ((breastRows() == 0))]
+[/if][if (!(flag.HYPER_HAPPY))][if ((cockTotal() > 0))][if (((cockLength(0) < 6) && (cockLength(0) >= 2.9)))][do fx growCock(0, -(0.5))][/if][pg][if ((cockLength(0) < 2))]  [/if][/if][/if][/if][if (((vaginaCount() == 0) && ((roll("succubi_milk__True#11:5", 3) == 0) || (((todo("Math.random()") * 100) > (75 - (5 * todo("player.additionalTransformationChances")))) && ((todo("Math.random()") * 100) < 90)))))][pg]An itching starts in your crotch and spreads vertically.  You reach down and discover an opening.  You have grown a **new [vagina]**![else][if ((((todo("Math.random()") * 100) > (75 - (5 * todo("player.additionalTransformationChances")))) && ((todo("Math.random()") * 100) < 90)))][if (((cockTotal() > 0) && !(flag.HYPER_HAPPY)))][pg][if (((cockLength(0) < 6) && (cockLength(0) >= 2.9)))][do fx growCock(0, -(0.5))][/if][do fx growCock(0, (-(1) * (roll("succubi_milk__True#15:6", 3) + 1)))][if ((cockLength(0) < 3))]  [/if][/if][if ((vaginaCount() > 0))][pg][if ((vaginalWetness(0) == 5))][if ((vaginaCount() == 1))]Your [vagina] gushes fluids down your leg as you spontaneously orgasm.[else]Your [vagina]s gush fluids down your legs as you spontaneously orgasm, leaving a thick puddle of pussy-juice on the ground.  It is rapidly absorbed by the earth.[/if][do fx orgasm()][do stat cor += 1][/if][if ((vaginalWetness(0) == 4))][if ((vaginaCount() == 1))]Your pussy feels hot and juicy, aroused and tender.  You cannot resist as your hands dive into your [vagina].  You quickly orgasm, squirting fluids everywhere.  **You are now a squirter**.[/if][if ((vaginaCount() > 1))]Your pussies feel hot and juicy, aroused and tender.  You cannot resist plunging your hands inside your [vagina]s.  You quiver around your fingers, squirting copious fluids over yourself and the ground.  The fluids quickly disappear into the dirt.[/if][do fx orgasm()][do stat cor += 1][/if][if ((vaginalWetness(0) == 3))][if ((vaginaCount() == 1))]You feel a sudden trickle of fluid down your leg.  You smell it and realize it's your pussy-juice.  Your [vagina] now drools lubricant constantly down your leg.[/if][if ((vaginaCount() > 1))]You feel sudden trickles of fluids down your leg.  You smell the stuff and realize it's your pussies-juices.  They seem to drool lubricant constantly down your legs.[/if][/if][if ((vaginalWetness(0) == 2))]You flush in sexual arousal as you realize how moist your cunt-lips have become.  Once you've calmed down a bit you realize they're still slick and ready to fuck, and always will be.[/if][if ((vaginalWetness(0) == 1))][if ((vaginaCount() == 1))]A feeling of intense arousal passes through you, causing you to masturbate furiously.  You realize afterwards that your [vagina] felt much wetter than normal.[else]A feeling of intense arousal passes through you, causing you to masturbate furiously.  You realize afterwards that your [vagina] were much wetter than normal.[/if][/if][if ((vaginalWetness(0) == 0))]You feel a tingling in your crotch, but cannot identify it.[/if][/if][/if][/if][if ((((todo("Math.random()") * 100) >= (90 - (5 * todo("player.additionalTransformationChances")))) && (todo("changeLimit") != 0)))][if ((todo("InCollection(player.skinColor1, DemonRace.DemonSkinColors)") && todo("InCollection(player.skinColor2, DemonRace.DemonSkin2Colors)")))][if (hasVagina())][pg]Your heart begins beating harder and harder as heat floods to your groin.  You feel your clit peeking out from under its hood, growing larger and longer as it takes in more and more blood.[if (((player.clitLength > 3) && !(perk.BigClit)))]  After some time it shrinks, returning to its normal aroused size.  You guess it can't get any bigger.[/if][if (((player.clitLength > 5) && perk.BigClit))]  Eventually it shrinks back down to its normal (but still HUGE) size.  You guess it can't get any bigger.[/if][do stat lust += 8][do fx addCurse("sens", 3, 1)][/if][else][pg]A tingling sensation runs across your skin in waves, growing stronger as **your skin's tone slowly shifts, darkening to become [skin color] in color.**[do stat cor += 1][/if][/if][if ((((roll("succubi_milk__True#37:8", 40) + ((player.cor + player.corruptionTolerance) / 2)) > 40) && (todo("changeLimit") != 0)))][if (((todo("player.tailType") != todo("Tail.DEMONIC")) && (todo("player.horns.count") > 0)))][pg][do stat cor += 4][do flag TIMES_TRANSFORMED += 1][/if][if (((todo("player.horns.count") == 0) || (((roll("succubi_milk__True#44:9", (todo("player.horns.count") + 3)) == 0) && (todo("player.horns.count") < 12)) && (todo("player.horns.type") != todo("Horns.ORCHID")))))][pg][do stat cor += 3][do flag TIMES_TRANSFORMED += 1][/if][if ((status.BlackNipples && (roll("succubi_milk__True#48:10", 2) == 0)))][pg]Something invisible brushes against your [nipple], making you twitch.  Undoing your clothes, you take a look at your chest and find that your nipples have turned back to their natural flesh colour.[do fx removeStatusEffect("BlackNipples")][do flag TIMES_TRANSFORMED += 1][/if][if ((!(todo("player.hasPlainSkinOnly()")) && (roll("succubi_milk__True#49:11", 2) == 0)))][pg][if (todo("player.isFurCovered()"))]Your skin suddenly feels itchy as your fur begins falling out in clumps, **revealing inhumanly smooth skin** underneath.[/if][if (todo("player.isScaleCovered()"))]Your scales begin to itch as they begin falling out in droves, **revealing your inhumanly smooth [$ todo("player.skinColor")] skin** underneath.[/if][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("player.faceType") != todo("Face.HUMAN")) && (todo("player.faceType") != todo("Face.DEMON"))) && (roll("succubi_milk__True#57:12", 2) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if (((todo("player.faceType") == todo("Face.HUMAN")) && (roll("succubi_milk__True#60:13", 2) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if (((todo("player.tongue.type") != todo("Tongue.DEMONIC")) && (roll("succubi_milk__True#63:14", 2) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("changes") < todo("changeLimit")) && !(todo("InCollection(player.arms.type, Arms.HUMAN)"))) && (roll("succubi_milk__True#80:16", 4) == 0)))][pg][/if][if ((((todo("player.hasPlainSkinOnly()") && (todo("player.arms.type") == todo("Arms.HUMAN"))) && (todo("player.arms.type") != todo("Arms.DEMON"))) && (roll("succubi_milk__True#87:17", 3) == 0)))][pg][/if][if ((todo("player.hasPlainSkinOnly()") && (roll("succubi_milk__True#90:18", 3) == 0)))][if (((gender() <= 1) || ((gender() == 3) && (todo("player.mf('m', 'f')") == "m"))))][if ((todo("player.lowerBody") != todo("LowerBody.DEMONIC_CLAWS")))][pg][/if][else][if (((todo("player.lowerBody") != todo("LowerBody.DEMONIC_HIGH_HEELS")) && (todo("player.lowerBody") != todo("LowerBody.DEMONIC_GRACEFUL_FEET"))))][pg][/if][/if][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("InCollection(player.wings.type, Wings.DRACONIC_LARGE, Wings.") && (player.cor >= (50 - player.corruptionTolerance))) || ((todo("player.wings.type") == todo("Wings.BAT_LIKE_TINY")) && (player.cor >= (75 - player.corruptionTolerance)))) && (roll("succubi_milk__True#108:20", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if (((((((todo("player.wings.type") == todo("Wings.DRACONIC_SMALL")) || (todo("player.wings.type") == todo("Wings.BEE_SMALL"))) || (todo("player.wings.type") == todo("Wings.MANTIS_SMALL"))) || (todo("player.wings.type") == todo("Wings.MANTICORE_SMALL"))) && (player.cor >= (50 - player.corruptionTolerance))) && (roll("succubi_milk__True#117:21", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if ((((todo("player.wings.type") == todo("Wings.NONE")) && (player.cor >= (50 - player.corruptionTolerance))) && (roll("succubi_milk__True#120:22", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][if ((!(todo("InCollection(player.wings.type, (...))")) && (roll("succubi_milk__True#124:23", 3) == 0)))][pg][do flag TIMES_TRANSFORMED += 1][/if][/if][$ todo("player.modFem(100, 2)")][if ((roll("succubi_milk__True#126:24", 3) == 0))][$ todo("player.modTone(15, 2)")][/if][/if][do fx refillHunger(20)]
 <<<SCENE>>>
-{"id":"item_use_l_draft","npc":"items","source":"ConsumableLib.L_DRAFT"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink a vial of roiling bubble-gum pink fluid.
-[do fx stepItem('L_DRAFT')]
-[do fx consumeItem('L_DRAFT', 1)]
-
+---
+id: "item_use_sdelite"
+npc: "mutations"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Mutations.as:2996"
+todo: 13
+---
+[do fx consumeItem('SDELITE', 1)][do fx slimeFeed()]You uncork the bottle and drink down the strange substance, struggling to down the thick liquid.[if ((player.cor < 33))]  This stuff is gross, why are you drinking it?[/if][if ((player.cor >= 66))]  You lick your lips, marvelling at how thick and sticky it is.[/if][if (((player.cor < 50) || roll("succubis_delight__True#1:4", 2)))][pg]The drink makes you feel... dirty.[do stat cor += 0.5][/if][if ((((roll("succubis_delight__True#2:5", 1.5) == 0) && ((0 + 1) < 0)) && hasBalls()))][do stat ballSize += 1][if ((player.ballSize > 10))][do stat ballSize -= 0.5][/if][if ((player.ballSize <= 2))][pg]A flash of warmth passes through you and a sudden weight develops in your groin.  You pause to examine the changes and your roving fingers discover your [$ todo("simpleBallsDescript()")] have grown larger than a human's.[/if][if ((player.ballSize > 2))][pg]A sudden onset of heat envelops your groin, focusing on your [sack].  Walking becomes difficult as you discover your [$ todo("simpleBallsDescript()")] have enlarged again.[/if][do stat lust += 3][/if][if (((((((0 + 1) + 1) + 1) < 0) && (roll("succubis_delight__True#7:7", 2) == 0)) && (cockTotal() > 0)))][if ((((todo("player.cumMultiplier") < 6) && (roll("succubis_delight__True#8:8", 2) == 0)) && ((((0 + 1) + 1) + 1) < 0)))][if ((6 < (todo("player.cumMultiplier") + (0.4 * (1 + (roll("succubis_delight__True#0:1", 2) + 1))))))][else][if ((balls() == 0))][pg]You feel a churning inside your body as something inside you changes.[/if][if (hasBalls())][pg]You feel a churning in your [balls].  It quickly settles, leaving them feeling somewhat more dense.[/if][if (((1 + (roll("succubis_delight__True#0:1", 2) + 1)) > 1))]  A bit of milky pre dribbles from your [cocks], pushed out by the change.[/if][/if][/if][/if][if (((((((0 + 1) + 1) + 1) - 1) + 1) == 0))][pg]Your groin tingles, making it feel as if you haven't cum in a long time.[/if][if ((hasBalls() && (roll("succubis_delight__True#12:9", 3) == 0)))][$ todo("player.modFem(12, 3)")][/if][do fx refillHunger(10)]
 <<<SCENE>>>
-{"id":"item_use_ovielix","npc":"items","source":"ConsumableLib.OVIELIX"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
-
-You drink OVIELIX.
-[do fx stepItem('OVIELIX')]
-[do fx consumeItem('OVIELIX', 1)]
-
+---
+id: "pick_doses"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:217"
+todo: 4
+---
+[if (((todo("player.itemCount(game.consumables.REDUCTO)") + 1) == 0))][else]How many doses would you like to use?[/if]
 <<<SCENE>>>
-{"id":"item_use_reducto","npc":"items","source":"ConsumableLib.REDUCTO"}
-{"choices":[{"label":"Back","goto":"@camp"}]}
+---
+id: "reducto_breasts"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:64"
+todo: 7
+---
+[do fx consumeItem('REDUCTO', 1)][do fx growTits(-1)][if ((breastRows() == 1))][if (((todo("player.itemCount(game.consumables.REDUCTO)") + 1) == 0))][else]How many doses would you like to use?[/if][else]Which breast row would you want to use Reducto on?[/if]
+<<<SCENE>>>
+---
+id: "reducto_cancel"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:211"
+todo: 0
+---
+You put the salve away.
 
-You drink REDUCTO.
-[do fx stepItem('REDUCTO')]
-[do fx consumeItem('REDUCTO', 1)]
+[do goto @ext:SceneLib.inventory.returnItemToInventory]
+<<<SCENE>>>
+---
+id: "reducto_cock"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:124"
+todo: 1
+---
+[do fx consumeItem('REDUCTO', 1)][if ((cockTotal() == 1))][do goto reducto_cock__pick_place__1][else]Which dick would you want to use Reducto on?[/if]
+<<<SCENE>>>
+---
+id: "reducto_cock__pick_place__1"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: [{"label": "Tip(-Len)", "goto": "pick_doses", "if": "(!((cockType((1 - 1)) == \"BEE\")))"}, {"label": "Side(-Thick)", "goto": "pick_doses", "if": "(!((cockType((1 - 1)) == \"BEE\")))"}, {"label": "Whole(+Both)", "goto": "pick_doses", "if": "(!((cockType((1 - 1)) == \"BEE\")))"}, {"label": "Back", "goto": "item_use_reducto", "if": "(!((cockType((1 - 1)) == \"BEE\")))"}]
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:134"
+todo: 1
+---
+[do fx consumeItem('REDUCTO', 1)][if ((cockType((1 - 1)) == "BEE"))]The gel produces an odd effect when you rub it into your [cock [$ 1]].  It actually seems to calm the need that usually fills you.  In fact, as your [cock [$ 1]] shrinks, its skin tone changes to be more in line with yours and the bee hair that covered it falls out.  **You now have a human cock!**[do stat sens += -(2)][do stat lust += -(10)][do goto @ext:SceneLib.inventory.itemGoNext][else]Where would you like to apply the paste?[/if]
+<<<SCENE>>>
+---
+id: "shrink_horns"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:204"
+todo: 1
+---
+[do fx consumeItem('REDUCTO', 1)]You doubt if the reducto is going to work but you apply the foul-smelling paste all over your horns anyways.
 
+Incredibly, it works and you can feel your horns receding by an inch.[do goto @ext:SceneLib.inventory.itemGoNext]
+<<<SCENE>>>
+---
+id: "item_use_reducto"
+npc: "reducto"
+image: null
+gates: []
+effects: []
+choices: [{"label": "Cock", "goto": "reducto_cock", "if": "(hasCock()) && (!(((longestCockLength() <= 2) && (thickestCockThickness() <= 0.5))))"}, {"label": "Balls", "goto": "pick_doses", "if": "(hasBalls()) && (!((player.ballSize == 1)))"}, {"label": "Breasts", "goto": "reducto_breasts", "if": "((biggestTitSize() > 0))"}, {"label": "Nipples", "goto": "pick_doses", "if": "(!((todo(\"player.nippleLength\") <= 0.25)))"}, {"label": "Clit", "goto": "pick_doses", "if": "(hasVagina()) && (!((player.clitLength <= 0.25)))"}, {"label": "Butt", "goto": "pick_doses", "if": "(!((todo(\"player.butt.type\") <= 1)))"}, {"label": "Hips", "goto": "pick_doses", "if": "(!((todo(\"player.hips.type\") <= 2)))"}, {"label": "Horns", "goto": "shrink_horns", "if": "((todo(\"player.horns.count\") > 2))"}, {"label": "Never mind", "goto": "reducto_cancel"}]
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/Reducto.as:24"
+todo: 4
+---
+You ponder the paste in your hand and wonder what part of your body you would like to shrink.  What will you use it on?
+<<<SCENE>>>
+---
+id: "ovi_drink"
+npc: "ovi"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/OvipositionElixir.as:34"
+todo: 2
+---
+[do fx slimeFeed()]You pop the cork and gulp down the thick greenish fluid.  The taste is unusual and unlike anything you've tasted before.[if ((flag.preg.type == "PREGNANCY_GOO_STUFFED"))]
+
+For a moment you feel even more bloated than you already are.  That feeling is soon replaced by a dull throbbing pain.  It seems that with Valeria's goo filling your womb the ovielixir is unable to work its magic on you.[else][if ((flag.preg.type == "PREGNANCY_WORM_STUFFED"))]
+
+For a moment you feel even more bloated than you already are.  That feeling is soon replaced by a dull throbbing pain.  It seems that with the worms filling your womb the ovielixir is unable to work its magic on you.[else][if (!(isPregnant()))]
+
+The elixir has an immediate effect on your belly, causing it to swell out slightly as if pregnant.  You guess you'll be laying eggs sometime soon![do fx knockUp("PREGNANCY_OVIELIXIR_EGGS", "INCUBATION_OVIELIXIR_EGGS", 1, 1)][do fx createStatusEffect("Eggs", roll("use_item#0:0", 6), 0, (roll("use_item#0:1", 3) + 5), 0)][else][if (((flag.preg.type == "PREGNANCY_OVIELIXIR_EGGS") || (flag.preg2.type == "PREGNANCY_OVIELIXIR_EGGS")))][if (status.Eggs)][if ((todo("game.player.statusEffectv2(StatusEffects.Eggs)") == 0))][if ((roll("use_item#1:2", 3) == 0))]
+
+Your pregnant belly suddenly feels heavier and more bloated than before.  You wonder what the elixir just did.[/if][/if][if ((roll("use_item#1:3", 2) == 0))]
+
+A rumble radiates from your uterus as it shifts uncomfortably and your belly gets a bit larger.[/if][/if][/if][/if][/if][/if]
+<<<SCENE>>>
+---
+id: "item_use_ovielix"
+npc: "ovi"
+image: null
+gates: []
+effects: []
+choices: []
+next: null
+source: "CoCX-0.8.62:classes/classes/Items/Consumables/OvipositionElixir.as:canUse"
+todo: 0
+---
+[if (!hasVagina())]You pop the cork and prepare to drink the stuff, but the smell nearly makes you gag. You cork it hastily.[else][do fx consumeItem('OVIELIX', 1)][do goto ovi_drink][/if]

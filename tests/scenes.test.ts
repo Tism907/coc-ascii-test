@@ -34,8 +34,13 @@ describe("expression language", () => {
 describe("ripped scene library", () => {
   it("parses every ripped file with no errors", () => {
     expect(library.errors).toEqual([]);
-    expect(library.scenes.size).toBe(90);
-    for (const id of ["imp_victory", "imp_victory2", "imp_rapes_you", "kill_imp", "kill_feral_imp", "gobbo_rape_intro", "goblin_rapes_player"]) {
+    expect(library.scenes.size).toBe(105);
+    for (const id of [
+      "imp_victory", "imp_victory2", "imp_rapes_you", "kill_imp", "kill_feral_imp",
+      "gobbo_rape_intro", "goblin_rapes_player",
+      "item_use_incubid", "item_use_p_draft", "item_use_sucmilk", "item_use_p_s_mlk",
+      "item_use_sdelite", "item_use_l_draft", "item_use_reducto", "item_use_ovielix",
+    ]) {
       expect(library.scenes.has(id)).toBe(true);
     }
   });
@@ -68,11 +73,19 @@ describe("ripped scene library", () => {
       for (const c of s.choices) if (c.if) conds.push(c.if);
       for (const m of s.body.matchAll(/\[(?:else)?if \(/g)) {
         let depth = 0;
+        let q: string | null = null;
         let i = m.index! + m[0].length - 1;
         const start = i;
         for (; i < s.body.length; i++) {
-          if (s.body[i] === "(") depth++;
-          else if (s.body[i] === ")" && --depth === 0) break;
+          const ch = s.body[i];
+          if (q) {
+            if (ch === "\\") i++;
+            else if (ch === q) q = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") q = ch;
+          else if (ch === "(") depth++;
+          else if (ch === ")" && --depth === 0) break;
         }
         conds.push(s.body.slice(start + 1, i));
       }

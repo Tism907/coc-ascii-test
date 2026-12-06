@@ -168,6 +168,12 @@ export function cocxHelper(state: GameState, name: string, args: Value[]): Value
       return Math.floor(num(args[0]));
     case "round":
       return Math.round(num(args[0]));
+    case "growCock":
+      return applyGrowCock(state, num(args[0]), num(args[1]));
+    case "lastGrow":
+      return lastGrowAmt;
+    case "longestCockLength":
+      return b.cocks.reduce((m, c) => Math.max(m, c.length), 0);
     case "min":
       return Math.min(...args.map((a) => num(a)));
     case "max":
@@ -326,6 +332,44 @@ function setVirgin(state: GameState, kind: "cock" | "cunt"): void {
   if (kind === "cunt") for (const v of b.vaginas) v.virgin = false;
 }
 
+/** One scene render applies each growCock(index, delta) once; later reads return that amount. */
+let growMemo = new Map<string, number>();
+let lastGrowAmt = 0;
+/** Same roll id is one inlined CoC local, so every read in the scene returns the first result. */
+let rollMemo = new Map<string, number>();
+
+export function resetSceneFxMemo(): void {
+  growMemo = new Map();
+  lastGrowAmt = 0;
+  rollMemo = new Map();
+}
+
+export function memoRoll(id: string, roll: () => number): number {
+  if (!id) return roll();
+  const hit = rollMemo.get(id);
+  if (hit !== undefined) return hit;
+  const v = roll();
+  rollMemo.set(id, v);
+  return v;
+}
+
+function applyGrowCock(state: GameState, index: number, delta: number): number {
+  const key = `${index}:${delta}`;
+  const hit = growMemo.get(key);
+  if (hit !== undefined) return hit;
+  const cock = state.body.cocks[Math.max(0, Math.floor(index))];
+  if (!cock || !delta) {
+    growMemo.set(key, 0);
+    lastGrowAmt = 0;
+    return 0;
+  }
+  const grown = Math.round(delta * 10) / 10;
+  cock.length = Math.max(0.5, Math.round((cock.length + grown) * 10) / 10);
+  growMemo.set(key, grown);
+  lastGrowAmt = grown;
+  return grown;
+}
+
 /** Side effects. Return false when the effect is only partly modelled (reported as unresolved). */
 export const COCX_FX: Record<string, Fx> = {
   sexReward: (st) => {
@@ -411,6 +455,21 @@ export const COCX_FX: Record<string, Fx> = {
     } else if (st.body.breastRows.length) {
       st.body.breastRows[0] = Math.max(0, (st.body.breastRows[0] ?? 0) + delta);
     }
+  },
+  growCock: (st, a) => {
+    applyGrowCock(st, num(a[0]), num(a[1]));
+  },
+  looseness: (st, a) => {
+    const delta = num(a[1], 1);
+    if (String(a[0]) === "ass") {
+      st.body.ass.analLooseness = Math.max(0, st.body.ass.analLooseness + delta);
+      st.body.fields.coc_analLooseness = st.body.ass.analLooseness;
+      return;
+    }
+    if (st.body.vaginas[0]) {
+      st.body.vaginas[0].looseness = Math.max(0, st.body.vaginas[0].looseness + delta);
+    }
+    st.body.fields.coc_vaginalLooseness = Math.max(0, num(st.body.fields.coc_vaginalLooseness) + delta);
   },
   todo: () => false,
   stepItem: (st, a) => {

@@ -5,8 +5,9 @@ Handles the common CoCX patterns:
   public const KEY: Type = new Type("id", "short", ..., value, ...)
   public const KEY: Type = new SubClass();   # id/name from key only
 
-Writes a small pack of consumable use-effect stub scenes (not every item —
-full TF rip comes later). Each stub is `[do fx todo('item_use:KEY')]`.
+Does not write use scenes. The eight loop items live in
+content/rippa/cocx/items/item_uses.md (tools/pack_item_uses.py). Pass
+--stubs to overwrite that pack with one-line placeholders.
 
 Usage:
   python tools/rip_items.py "A:\\Claude x Grok\\CoCX\\CoCX-master" --out content/cocx_data
@@ -146,7 +147,8 @@ def main() -> None:
     ap.add_argument("cocx_root")
     ap.add_argument("--out", default="content/cocx_data")
     ap.add_argument("--scenes", default="content/rippa/cocx/items")
-    ap.add_argument("--no-scenes", action="store_true")
+    ap.add_argument("--no-scenes", action="store_true", help="kept so older calls stay valid")
+    ap.add_argument("--stubs", action="store_true", help="overwrite item_uses.md with one-line placeholders")
     a = ap.parse_args()
     items_dir = os.path.join(a.cocx_root, "classes", "classes", "Items")
     all_items = OrderedDict()
@@ -164,7 +166,7 @@ def main() -> None:
     payload = {"source": "CoCX Item *Lib.as", "counts": counts, "items": all_items}
     outp = os.path.join(a.out, "items.json")
     json.dump(payload, open(outp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    stubs = 0 if a.no_scenes else write_example_pack(all_items, a.scenes)
+    stubs = write_example_pack(all_items, a.scenes) if a.stubs else 0
     print(f"wrote {outp} total={len(all_items)} example_scenes={stubs} {counts}")
 
 

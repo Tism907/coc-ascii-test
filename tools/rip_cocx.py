@@ -523,6 +523,7 @@ PLAYER_METHODS = {
     "hasVisiblePregnancy", "canGetPregnant", "isPregnant", "vaginalCapacity", "analCapacity",
     "cockTotal", "biggestLactation", "lactationQ", "thickestCockThickness", "biggestCockIndex",
     "smallestCockIndex", "hasKnot", "hasBreasts", "totalNipples", "maxLust", "maxOverLust", "maxHP",
+    "growCock", "longestCockLength", "lastGrow",
     "corruptionTolerance", "enemiesKillCount", "countCocksWithType", "findCockWithType", "bRows",
     "isLactating", "hasSheath", "isBiped", "hasTail", "isFemale", "isMale", "isHerm", "isGenderless",
     "cockArea", "cockLength", "cockThickness", "hasPartialCoat", "corruptionTolerance", "isGoo",
@@ -534,7 +535,7 @@ PLAYER_FX = {
     "createStatusEffect", "removeStatusEffect", "refillHunger", "boostLactation", "growTits",
     "slimeFeed", "milked", "takePhysDamage", "takeLustDamage", "HPChange", "addPerkValue",
     "purifyDemonBonus", "QueenOfTheForestDemonBonus", "addCurse", "destroyItems", "consumeItem",
-    "dumpEggs", "addStatusValue", "changeStatusValue",
+    "dumpEggs", "addStatusValue", "changeStatusValue", "growCock",
 }
 DYN_STATS = {"str": "str", "tou": "tou", "spe": "spe", "int": "inte", "inte": "inte", "wis": "wis",
              "lib": "lib", "sen": "sens", "sens": "sens", "lus": "lust", "lust": "lust", "cor": "cor"}
@@ -586,11 +587,15 @@ def snake(name):
 def dotted(e):
     """'a.b.c' for ('mem',('mem',('name','a'),'b'),'c'), else None."""
     if e[0] == "name":
-        return e[1]
-    if e[0] == "mem":
-        d = dotted(e[1])
-        return d and f"{d}.{e[2]}"
-    return None
+        d = e[1]
+    elif e[0] == "mem":
+        base = dotted(e[1])
+        d = base and f"{base}.{e[2]}"
+    else:
+        return None
+    if d and d.startswith("game.player."):
+        return "player." + d[len("game.player."):]
+    return d
 
 
 def js(v):
@@ -666,9 +671,15 @@ class Ripper:
         return sid
 
     # ------------------------------------------------ driver
-    def rip(s, roots):
+    def rip(s, roots, binds=None):
+        binds = binds or {}
         for r in roots:
-            s.request(r)
+            specs = binds.get(r)
+            if specs:
+                for b in specs:
+                    s.request(r, b)
+            else:
+                s.request(r)
         while s.pending:
             sid, fname, bindings, parent, decl = s.pending.pop(0)
             func = decl or s.funcs.get(fname)
@@ -766,6 +777,10 @@ class Ripper:
             if st[2] is not None:
                 if st[2][0] == "func":
                     c.local_funcs[st[1]] = st[2][1]
+                elif st[2][0] == "call" and dotted(st[2][1]) == "player.growCock":
+                    args = ", ".join(s.cond(c, a) for a in st[2][2])
+                    eff.append(f"fx growCock({args})")
+                    c.locals[st[1]] = "lastGrow()"
                 else:
                     c.locals[st[1]] = s.cond(c, st[2])
         elif k == "func":
@@ -876,20 +891,21 @@ class Ripper:
                     pass
                 node = node[1][1]
             inner_d = dotted(node[1]) or ""
-            if inner_d in ("addButton", "addButtonIfTrue") and len(node[2]) >= 3:
+            inner_name = inner_d.split(".")[-1]
+            if inner_name in ("addButton", "addButtonIfTrue") and len(node[2]) >= 3:
                 extra = None
                 for de in disable:
                     neg = ("un", "!", de)
                     extra = neg if extra is None else ("bin", "&&", extra, neg)
                 if extra is not None:
                     a = list(node[2])
-                    if inner_d == "addButtonIfTrue" and len(a) >= 5:
+                    if inner_name == "addButtonIfTrue" and len(a) >= 5:
                         a[4] = ("bin", "&&", a[4], extra)
-                        s.button(c, inner_d, a, cond)
+                        s.button(c, inner_name, a, cond)
                     else:
                         s.button(c, "addButtonIfTrue", [a[0], a[1], a[2], ("str", ""), extra], cond)
                 else:
-                    s.button(c, inner_d, node[2], cond)
+                    s.button(c, inner_name, node[2], cond)
                 return
         d = dotted(fe) or ""
         name = d.split(".")[-1]
@@ -902,8 +918,8 @@ class Ripper:
                     return
                 text.extend(s.text_expr(c, args[0]))
             return
-        if d in ("addButton", "addButtonIfTrue", "addButtonDisabled", "button"):
-            s.button(c, d, args, cond)
+        if name in ("addButton", "addButtonIfTrue", "addButtonDisabled", "button"):
+            s.button(c, name, args, cond)
             return
         if name in ("selectLossMenu", "selectWinMenu") and args and args[0][0] == "arr":
             for row in args[0][1]:
@@ -935,6 +951,8 @@ class Ripper:
                 val = s.cond(c, args[i + 1])
                 if stat:
                     eff.append(f"stat {stat} {op} {val}")
+                elif key.rstrip("+-*") == "hunger":
+                    eff.append(f"field stat_hunger {op} {val}")
                 else:
                     s.todo(c, f"dynStats {key}")
             return
@@ -993,12 +1011,33 @@ class Ripper:
         if flag:
             eff.append(f"flag {flag} {op if op in ('=', '+=', '-=') else '='} {s.cond(c, value)}")
             return
+        if target[0] == "name" and op == "=" and value[0] == "call" and dotted(value[1]) == "player.growCock":
+            args = ", ".join(s.cond(c, a) for a in value[2])
+            eff.append(f"fx growCock({args})")
+            c.locals[target[1]] = "lastGrow()"
+            return
         if target[0] == "name" and target[1] in c.locals:
             if op == "=":
                 c.locals[target[1]] = s.cond(c, value)
             else:
                 c.locals[target[1]] = f"({c.locals[target[1]]} {op[0]} {s.cond(c, value)})"
             return
+        src_t = src_of(target)
+        if op in ("+=", "-="):
+            val = s.cond(c, value)
+            signed = val if op == "+=" else f"-({val})"
+            if "vaginalLooseness" in src_t:
+                eff.append(f"fx looseness('vag', {signed})")
+                return
+            if "analLooseness" in src_t:
+                eff.append(f"fx looseness('ass', {signed})")
+                return
+            if "breastRating" in src_t:
+                eff.append(f"fx growTits({signed})")
+                return
+            if "cockLength" in src_t:
+                eff.append(f"fx growCock(0, {signed})")
+                return
         d = dotted(target)
         if d and d.startswith("player.") and d[7:] in PLAYER_PROPS and PLAYER_PROPS[d[7:]].startswith("player."):
             eff.append(f"stat {d[7:]} {op if op in ('=', '+=', '-=') else '='} {s.cond(c, value)}")
@@ -1189,6 +1228,10 @@ class Ripper:
                 return d
             if p == "ass.analLooseness":
                 return "analLooseness()"
+            if p in ("pregnancyType", "pregnancy2Type"):
+                return "flag.preg.type" if p == "pregnancyType" else "flag.preg2.type"
+            if p == "pregnancyIncubation":
+                return "flag.preg.incubation"
             if p in PLAYER_PROPS:
                 return PLAYER_PROPS[p]
             if p == "cocks.length":
@@ -1232,7 +1275,7 @@ class Ripper:
         fe, args = e[1], e[2]
         d = dotted(fe) or ""
         A = [s.cond(c, a) for a in args]
-        if d == "rand" and args:
+        if d in ("rand", "Utils.rand") and args:
             site = f"{c.fid}#{c.todo + len(c.choices)}:{getattr(c, 'roll_n', 0)}"
             c.roll_n = getattr(c, "roll_n", 0) + 1
             return f"roll({js(site)}, {A[0]})"
@@ -1328,10 +1371,25 @@ def main():
     ap.add_argument("--npc", required=True)
     ap.add_argument("--out", default="content/rippa")
     ap.add_argument("--roots", default="", help="comma list of entry functions (default: all public functions)")
+    ap.add_argument("--bind", action="append", default=[], help="name:param=true|false|number (repeat for each specialization)")
     a = ap.parse_args()
     r = Ripper(os.path.join(a.root, a.rel), a.rel.replace("\\", "/"), a.npc)
     roots = [x for x in a.roots.split(",") if x] or [n for n in r.funcs if n[0].islower() and n != r.rel.split("/")[-1][:-3]]
-    r.rip(roots)
+    binds = {}
+    for raw in a.bind:
+        fname, rest = raw.split(":", 1)
+        key, val = rest.split("=", 1)
+        if val == "true":
+            parsed = True
+        elif val == "false":
+            parsed = False
+        else:
+            parsed = float(val) if "." in val else int(val)
+        specs = binds.setdefault(fname, [])
+        if not specs or key in specs[-1]:
+            specs.append({})
+        specs[-1][key] = parsed
+    r.rip(roots, binds)
     rows = r.write(os.path.join(a.out, a.npc))
     print(f"{a.npc}: {len(rows)} scenes, {sum(x[1] for x in rows)} todo -> {os.path.join(a.out, a.npc)}")
 

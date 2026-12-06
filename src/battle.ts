@@ -44,6 +44,7 @@ import type { Rng } from "./rng";
 import { play as playSound } from "./sounds";
 import { openImpLossSim } from "./loss-sim";
 import { openScene } from "./scenes/runner";
+import { library } from "./scenes/library";
 import { snapshotMonster } from "./scenes/cocx";
 import { grantItem, rollFind } from "./finds";
 import { noteBattle } from "./journal";
@@ -162,14 +163,18 @@ export function battleAction(
       logB(state, `${t} You: Item - you have no usable items. (No turn spent.)`, "system");
       return { acted: false, ended: null };
     }
-    // Consume one and open the use scene after battle ends would be ideal;
-    // in-combat: apply consume + note; TF scenes run out of battle via Inventory.
+    const sceneId = `item_use_${usable.key.toLowerCase()}`;
+    if (library.scenes.has(sceneId)) {
+      // The scene consumes the item. @camp only clears the scene, so the fight stays.
+      logB(state, `${t} You: Item -> ${usable.name}.`, "system");
+      openScene(state, rng, sceneId);
+      return { acted: false, ended: null };
+    }
     const k = `item.${usable.key}`;
     state.flags[k] = Math.max(0, Number(state.flags[k] || 0) - 1);
     state.flags["item.last"] = usable.key;
     const stepped = applyItemStep(state, usable.key);
     logB(state, `${t} You: Item -> used ${usable.name}. ${stepped}`, "system");
-    // No combat effect yet for most TFs; still spends the turn.
   }
 
   if (action === "tease" && s.fatigue + PH_BATTLE_TEASE_FATIGUE > s.fatigueMax) {
