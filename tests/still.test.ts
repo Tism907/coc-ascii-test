@@ -69,6 +69,46 @@ describe("dual-layer still prompts", () => {
     expect(ch.negative).toContain("child");
   });
 
+  it("describes the sheet cock without a naked flag", () => {
+    const { state } = createGame();
+    const ch = characterPrompt(state, DEFAULT_STILL);
+    expect(ch.positive).toContain("penis");
+    expect(ch.positive).toContain("nude");
+    expect(ch.positive).toContain("genitals visible");
+    expect(ch.positive).not.toContain("comfortable clothes");
+  });
+
+  it("tags a long horse cock with size and type", () => {
+    const { state } = createGame();
+    state.body.cocks = [{ length: 20, thickness: 4, type: "HORSE", knot: true }];
+    const ch = characterPrompt(state, DEFAULT_STILL);
+    expect(ch.positive).toContain("hyper penis");
+    expect(ch.positive).toContain("horse penis");
+    expect(ch.positive).toContain("knotted");
+  });
+
+  it("tags a herm with both sets", () => {
+    const { state } = createGame();
+    state.body.genital2 = { kind: "cunt", count: 1, virgin: true };
+    const ch = characterPrompt(state, DEFAULT_STILL);
+    expect(ch.positive).toContain("futanari");
+    expect(ch.positive).toContain("penis");
+    expect(ch.positive).toContain("pussy");
+    expect(ch.positive).toContain("virgin");
+  });
+
+  it("tags a second cock and a tentacle cock", () => {
+    const { state } = createGame();
+    state.body.cocks = [
+      { length: 6, thickness: 1, type: "HUMAN", knot: false },
+      { length: 14, thickness: 2, type: "TENTACLE", knot: false },
+    ];
+    const ch = characterPrompt(state, DEFAULT_STILL);
+    expect(ch.positive).toContain("tentacles");
+    expect(ch.positive).toContain("multiple penises");
+    expect(ch.positive).toContain("huge penis");
+  });
+
   it("builds NovaPixel graphs without RemBG by default", () => {
     const { state } = createGame();
     const loc = locationPrompt("camp", DEFAULT_STILL);

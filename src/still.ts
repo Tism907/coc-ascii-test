@@ -15,7 +15,7 @@
  * Settings live in localStorage under "stillSettings".
  */
 import type { GameState } from "./types";
-import { field, genderWord } from "./scenes/descriptors";
+import { cupName, field, genderWord } from "./scenes/descriptors";
 import {
   MASTER_SIZE,
   chromaBackgroundTags,
@@ -142,9 +142,50 @@ export const LOCATION_TAGS: Record<string, string> = {
 const CUP_TAG = (r: number) =>
   r <= 0 ? "flat chest" : r <= 2 ? "small breasts" : r <= 4 ? "medium breasts" : r <= 9 ? "large breasts" : r <= 19 ? "huge breasts" : "gigantic breasts";
 
+/** Booru noun for a non-human Cock.type. HUMAN is just "penis". */
+const COCK_TYPE_TAG: Record<string, string> = {
+  HORSE: "horse penis",
+  DOG: "canine penis",
+  WOLF: "canine penis",
+  FOX: "canine penis",
+  CAT: "feline penis",
+  LIZARD: "reptilian penis",
+  DRAGON: "dragon penis",
+  DEMON: "demon penis",
+  TENTACLE: "tentacles",
+  ANEMONE: "tentacles",
+  KANGAROO: "kangaroo penis",
+  BEE: "bee penis",
+  PIG: "pig penis",
+  AVIAN: "avian penis",
+  RHINO: "rhino penis",
+};
+
+function cockSizeTag(length: number): string {
+  if (length < 4) return "small penis";
+  if (length < 8) return "penis";
+  if (length < 12) return "large penis";
+  if (length < 18) return "huge penis";
+  return "hyper penis";
+}
+
+function cockTypeTag(type: string): string {
+  const key = type.toUpperCase();
+  if (!key || key === "HUMAN") return "";
+  return COCK_TYPE_TAG[key] ?? `${type.toLowerCase()} penis`;
+}
+
 function bandTag(v: number, bands: [number, string][], last: string): string {
   for (const [max, tag] of bands) if (v < max) return tag;
   return last;
+}
+
+/** Cup ratings. Typed breast rows win when they are set; otherwise the numeric mirror. */
+function chestRatings(b: GameState["body"]): number[] {
+  const typed = b.breasts?.length ? b.breasts.map((r) => r.rating) : [];
+  const mirror = b.breastRows.length ? b.breastRows : [0];
+  const typedMax = typed.length ? Math.max(...typed) : 0;
+  return typedMax > 0 ? typed : mirror;
 }
 
 /** Tags describing the player (numeric adult age tags always included). */
@@ -179,25 +220,53 @@ export function playerTags(state: GameState): string[] {
   if (str("hornType") !== "none") tags.push(`${str("hornType")} horns`);
   if (str("wingType") !== "none") tags.push(`${str("wingType")} wings`);
   if (str("tailType") !== "none") tags.push(num("tailCount") > 1 ? `multiple tails, ${str("tailType")} tail` : `${str("tailType")} tail`);
-  if (str("lowerBody") !== "human") tags.push(str("lowerBody") === "naga" ? "lamia, snake tail" : str("lowerBody") === "taur" ? "centaur" : `${str("lowerBody")} legs`);
-  if (g !== "male" || b.breastRows.some((r) => r > 0)) tags.push(CUP_TAG(Math.max(0, ...b.breastRows)));
+  const lower = str("lowerBody");
+  if (lower !== "human") tags.push(lower === "naga" ? "lamia, snake tail" : lower === "taur" ? "centaur" : `${lower} legs`);
+  const ratings = chestRatings(b);
+  const topCup = Math.max(0, ...ratings);
+  if (g !== "male" || topCup > 0) {
+    tags.push(CUP_TAG(topCup));
+    if (topCup > 0) tags.push(`${cupName(topCup)} breasts`);
+  }
+  if (ratings.length > 1 && topCup > 0) tags.push("multiple breast rows");
+  if (b.breasts?.some((r) => r.lactation > 0)) tags.push("lactating");
+  if (b.nipples?.type === "lipple") tags.push("lipples");
+  else if (b.nipples?.type === "nunt") tags.push("nunts");
   const hips = num("hips");
   if (hips >= 10) tags.push("wide hips");
   if (num("butt") >= 10) tags.push("large ass");
   const cor = state.stats.cor;
   if (cor >= 80) tags.push("heavily corrupted");
   else if (cor >= 40) tags.push("corrupted");
-  const naked = Boolean(b.fields.coc_naked);
-  if (naked) {
-    tags.push("nude");
-    if (b.genital1.kind === "cock" || b.genital2.kind === "cock") tags.push("penis", ...(num("balls") > 0 ? ["testicles"] : []));
-    if (b.genital1.kind === "cunt" || b.genital2.kind === "cunt") {
-      const virgin = b.vaginas.length ? b.vaginas.every((v) => v.virgin) : (b.genital1.kind === "cunt" ? b.genital1.virgin : b.genital2.virgin);
-      tags.push(virgin ? "virgin, pussy" : "pussy");
+  const hasCock = b.genital1.kind === "cock" || b.genital2.kind === "cock";
+  const hasCunt = b.genital1.kind === "cunt" || b.genital2.kind === "cunt";
+  if (hasCock) {
+    const cocks = b.cocks.length ? b.cocks : [];
+    if (cocks.length === 0) tags.push("penis");
+    for (const c of cocks) {
+      tags.push(cockSizeTag(c.length));
+      const kind = cockTypeTag(c.type);
+      if (kind) tags.push(kind);
+      if (c.knot) tags.push("knotted");
     }
-  } else {
-    tags.push(str("armorName"));
+    if (cocks.length > 1) tags.push("multiple penises");
+    if (num("balls") > 0) {
+      const ballSize = num("ballSize") || 1;
+      tags.push(ballSize >= 5 ? "huge testicles" : ballSize >= 3 ? "large testicles" : "testicles");
+    }
   }
+  if (hasCunt) {
+    const virgin = b.vaginas.length ? b.vaginas.every((v) => v.virgin) : (b.genital1.kind === "cunt" ? b.genital1.virgin : b.genital2.virgin);
+    if (virgin) tags.push("virgin");
+    tags.push("pussy");
+  }
+  let odd = 0;
+  if (hasCock && b.cocks.some((c) => c.type && c.type.toUpperCase() !== "HUMAN")) odd += 1;
+  if (lower !== "human") odd += 1;
+  if (str("hornType") !== "none") odd += 1;
+  if (str("wingType") !== "none") odd += 1;
+  if (ratings.length > 1 && topCup > 0) odd += 1;
+  if (odd >= 3) tags.push("monstrous body");
   return tags.filter((t) => t && t.trim());
 }
 
@@ -226,7 +295,7 @@ export function characterPrompt(
   settings: StillSettings = loadStillSettings(),
   opts: CharacterPromptOpts = {},
 ): StillPrompt {
-  const parts = [stillPrefix(settings), ...playerTags(state)];
+  const parts = [stillPrefix(settings), ...playerTags(state), "nude", "genitals visible"];
   const other = state.battle?.enemyName ?? (state.scene ? String(state.flags["monster.name"] ?? state.scene.npc ?? "") : "");
   if (other) parts.push(`with ${other}`, state.battle ? "fighting stance, battle" : "");
   const bg = resolveChromaBg({
