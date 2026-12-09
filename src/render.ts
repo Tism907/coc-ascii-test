@@ -20,7 +20,7 @@ import {
 } from "./world";
 import { atCampSite } from "./camp-site";
 import { PC_KIND_ID, appearanceVersion, getAppearance, usableBattleImage, usableSprite, type AppearanceEntry } from "./appearance";
-import { SPRITE_1X, SPRITE_2X, integerScaleForPanel } from "./sprite-pipeline";
+import { SPRITE_1X, SPRITE_2X, integerScaleForPanel, spriteSizeFromPath } from "./sprite-pipeline";
 import { BATTLE_ACTIONS, type BattleAction } from "./battle";
 import { lossChoices, lossFeedText, lossSimOpen } from "./loss-sim";
 import { getVolume, isMuted, setVolume, toggleMuted } from "./sounds";
@@ -218,7 +218,7 @@ export function mountApp(root: HTMLElement): RenderHandles {
                 </label>
                 <label>Checkpoint <select data-still-ckpt style="width: 100%;"></select></label>
                 <button type="button" class="btn" data-still-ckpt-load>Load model list</button>
-                <label>Size <input data-still-set="width" size="5" /> × <input data-still-set="height" size="5" /></label>
+                <span class="placeholder-tag" data-still-size></span>
                 <label>Steps <input data-still-set="steps" size="3" /> CFG <input data-still-set="cfg" size="3" /></label>
                 <label><input type="checkbox" data-still-use-rembg /> Legacy RemBG (old assets only)</label>
                 <button type="button" class="btn" data-still-copy>Copy prompts</button>
@@ -694,7 +694,7 @@ export function render(
   renderStatsBar(handles.root, state, nowMs);
 }
 
-/** Location panel: show 72×128 / 144×256 sprite at integer scale (pixelated). */
+/** Location panel: integer-scale the loaded sprite so it fits without a fractional shrink. */
 function renderLocationSprite(root: HTMLElement, state: GameState): void {
   const img = root.querySelector<HTMLImageElement>("[data-still-sprite]");
   const panel = root.querySelector<HTMLElement>("[data-still-stack-panel]");
@@ -704,8 +704,10 @@ function renderLocationSprite(root: HTMLElement, state: GameState): void {
     ? getAppearance(battle.enemyId, battle.enemyKind)
     : getAppearance("pc", PC_KIND_ID);
   const panelH = panel.clientHeight || 256;
-  const prefer2x = panelH >= 256 && usableBattleImage(entry, true);
-  const path = usableBattleImage(entry, Boolean(prefer2x));
+  const path2 = usableBattleImage(entry, true);
+  const h2 = path2 && entry.portrait2x && path2 === entry.portrait2x ? spriteSizeFromPath(path2, SPRITE_2X).h : Infinity;
+  const prefer2x = h2 <= panelH;
+  const path = usableBattleImage(entry, prefer2x);
   if (!path) {
     img.hidden = true;
     img.removeAttribute("src");
@@ -713,14 +715,19 @@ function renderLocationSprite(root: HTMLElement, state: GameState): void {
     return;
   }
   panel.hidden = false;
-  const native = prefer2x ? SPRITE_2X : SPRITE_1X;
-  const scale = integerScaleForPanel(native.h, panelH, native.w, panel.clientWidth || Infinity);
+  const apply = () => {
+    const native =
+      img.naturalWidth > 0
+        ? { w: img.naturalWidth, h: img.naturalHeight }
+        : spriteSizeFromPath(path, prefer2x ? SPRITE_2X : SPRITE_1X);
+    const scale = integerScaleForPanel(native.h, panel.clientHeight || panelH, native.w, panel.clientWidth || Infinity);
+    img.style.width = `${native.w * scale}px`;
+    img.style.height = `${native.h * scale}px`;
+  };
+  img.onload = apply;
   img.src = path;
-  img.width = native.w * scale;
-  img.height = native.h * scale;
-  img.style.width = `${native.w * scale}px`;
-  img.style.height = `${native.h * scale}px`;
   img.hidden = false;
+  if (img.complete) apply();
 }
 
 function legendText(state: GameState): string {
@@ -831,10 +838,14 @@ function actorInner(
     const path1x = usableBattleImage(entry, false);
     const path = path2x ?? path1x;
     if (path) {
-      const is2x = Boolean(path2x && path === path2x);
+      const is2x = Boolean(entry.portrait2x) && path === entry.portrait2x;
+      const native = spriteSizeFromPath(path, is2x ? SPRITE_2X : SPRITE_1X);
+      const scale = !is2x && prefer2x ? 2 : 1;
+      const w = native.w * scale;
+      const h = native.h * scale;
       const cls = is2x ? "sprite sprite--2x" : "sprite";
       return {
-        html: `<img class="${cls}" src="${escapeHtml(path)}" alt="" width="${is2x ? 144 : 72}" height="${is2x ? 256 : 128}" draggable="false">`,
+        html: `<img class="${cls}" src="${escapeHtml(path)}" alt="" width="${w}" height="${h}" style="width:${w}px;height:${h}px" draggable="false">`,
         isSprite: true,
         is2x,
       };

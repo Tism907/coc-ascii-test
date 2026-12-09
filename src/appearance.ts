@@ -5,16 +5,16 @@
  *
  * Lookup order for an actor: its own id (e.g. "feral-2"), then its kind id
  * ("pc", "imp", "feral"). The map uses sprite if it loaded, else the glyph.
- * The battle view uses portrait2x / portrait (72×128 / 144×256) if loaded,
- * else glyph — never browser-resample a 720×1280 master.
+ * The battle view uses portrait2x / portrait if loaded, else glyph.
+ * New sprites are 104×152 and 208×304. Older 72×128 / 144×256 files still load.
  *
- * Authoring sizes (locked): map sprites are 16×16; battle/location character
- * sprites are 72×128 (1×) and 144×256 (2×). Masters are 720×1280 offline only.
+ * Authoring sizes: map sprites are 16×16. Character sprites are 104×152 (1×)
+ * and 208×304 (2×), box-averaged from an on-grid Comfy master.
  *
  * Swap at runtime with no code edits:
  *   - edit appearance.json next to the HTML, then press R (or the "Reload look" button)
  *   - "Load JSON..." button (works from file:// double-click too)
- *   - window.setAppearance("imp", { glyph: "I", sprite: "sprites/imp.png", portrait: "sprites/imp-72x128.png" })
+ *   - window.setAppearance("imp", { glyph: "I", sprite: "sprites/imp.png", portrait: "sprites/imp-104x152.png" })
  */
 import { GLYPH, PALETTE } from "./palette";
 import type { ChromaBg } from "./sprite-pipeline";
@@ -25,9 +25,9 @@ export interface AppearanceEntry {
   color: string;
   /** 16x16 map icon, path relative to the HTML, e.g. "sprites/imp.png". Empty = glyph on the map. */
   sprite?: string;
-  /** 72×128 (1×) battle / location character sprite. Empty = fall back to glyph (not map sprite). */
+  /** 104×152 (1×) battle / location character sprite. Older 72×128 files still work. */
   portrait?: string;
-  /** 144×256 (2×) battle / location character sprite. Used when the battle area is tall enough. */
+  /** 208×304 (2×) battle / location character sprite, when the panel is tall enough. */
   portrait2x?: string;
   /**
    * Chroma-key bg for character still generation: "green" (default) or "magenta"
@@ -232,7 +232,7 @@ export function usableSprite(entry: AppearanceEntry): string | null {
 
 /**
  * Battle / location character image at the locked pixel sizes.
- * Prefer 2× (144×256) when `prefer2x`, else 1× (72×128). Does not fall back
+ * Prefer portrait2x when `prefer2x`, else portrait. Does not fall back
  * to the 16×16 map sprite (that would look wrong at battle scale).
  */
 export function usableBattleImage(entry: AppearanceEntry, prefer2x = false): string | null {

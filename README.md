@@ -189,7 +189,7 @@ One registry (`src/appearance.ts`, data in `appearance.json`) drives how **every
 Authoring sizes (locked):
 
 - **Map sprites:** 16×16 icons. Draw these as separate silhouette tiles, not downscaled full-body renders. When any in-use appearance entry has a sprite that has loaded, the map switches to square cells (`.map--sprites`: cell width = row height = 1.05em). The fitter snaps the cell to a multiple of 16 px when that still fits, so 16×16 art stays crisp; if the box is too tight for a 16 px cell, it keeps the unsnapped size and stays pixelated. With no loaded map sprites, the glyph map keeps its current 1ch look.
-- **Battle / location character sprites:** authored at **72×128 (1×)** and **144×256 (2×)** from a **720×1280** master (chroma-key → nearest-neighbor → palette snap). The battle view loads those files directly (pixelated, no resample). Map icons stay **16×16**. Do not browser-shrink the 720×1280 master into the UI.
+- **Battle / location character sprites:** authored at **104×152 (1×)** and **208×304 (2×)** from an on-grid master (NovaPixel/Pony **832×1216**, Anima **928×1664**): chroma-key → box-average → palette snap. Older **72×128** / **144×256** files still display at their own size. Map icons stay **16×16**. Location stills generate at **1024×1024** (Anima **1328×1328**) and the preview box-fits the whole frame.
 
 ### Format
 
@@ -334,7 +334,7 @@ library glob (or lazy-load it) and point the map/encounters at its ids.
   `content/cocx_data/appearance_bands.json`. Values come from body fields `coc_<name>` (seeded in
   `defaultBody()`), the same ones scenes read as `player.<name>`.
 - **Dual-layer stills** (Location panel, `src/still.ts`): location background + character overlay.
-  Default stack is **NovaPixel IL v3** (720×1280, euler_ancestral/normal, 28 steps, CFG 6.5,
+  Default stack is **NovaPixel IL v3** (character 832×1216, location 1024×1024, euler_ancestral/normal, 28 steps, CFG 6.5,
   Illustrious booru tags). Character layers use green/magenta chroma key + offline post
   (`tools/process_character_sprite.py`); RemBG is legacy-only (`useRembg`). Anima + aziib 0.85
   remains behind `stack: "anima"`; Pony via `stack: "pony"`. Buttons: Make both / Location / Character.

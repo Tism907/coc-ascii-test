@@ -3,14 +3,16 @@ Drop sprite images (png, gif, webp) here.
 Next to the HTML, this folder is `sprites/`. Point an appearance entry at a file
 with a path relative to the HTML.
 
-Authoring sizes (locked, ascii-coc-sprite-pipeline rev 3):
+Authoring sizes (ascii-coc-sprite-pipeline):
   Map sprites:     16x16 icons (silhouette tiles, not downscaled full-body art).
-  Character 1x:    72x128  (battle + location panel)
-  Character 2x:    144x256 (battle when tall enough; location integer scale)
-  Master still:    720x1280 (Comfy / offline only — never browser-shrink into UI)
+  Character 1x:    104x152 (battle + location panel). Older 72x128 files still load.
+  Character 2x:    208x304 when the panel is tall enough. Older 144x256 files still load.
+  Comfy masters:   NovaPixel/Pony character 832x1216, location 1024x1024.
+                   Anima character 928x1664, location 1328x1328.
+                   The preview box-fits the whole frame into the location column.
 
   Pipeline for character layers:
-    chroma-key bg on 720x1280 -> nearest-neighbor to 72x128 and 144x256
+    chroma-key the master -> box-average to 104x152 and 208x304
     -> snap to palettes/<id>.json (~20 colors, no dither) -> reapply alpha
   Tools: tools/extract_palette.py, tools/process_character_sprite.py
   RemBG is legacy only (old assets); new assets use chroma key.
@@ -18,8 +20,8 @@ Authoring sizes (locked, ascii-coc-sprite-pipeline rev 3):
   appearance.json:
     { "id": "imp", "glyph": "i", "color": "#E0402A",
       "sprite": "sprites/imp.png",
-      "portrait": "sprites/imp-72x128.png",
-      "portrait2x": "sprites/imp-144x256.png",
+      "portrait": "sprites/imp-104x152.png",
+      "portrait2x": "sprites/imp-208x304.png",
       "bg": "green", "palette": "imp" }
   Green-coded characters set "bg": "magenta".
 

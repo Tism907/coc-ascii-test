@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Character-layer post chain (replaces RemBG for new assets).
 
-Order (locked):
-  1. Chroma-key background on full master (default 720×1280)
-  2. Nearest-neighbor downscale to 72×128 and 144×256
+Order:
+  1. Chroma-key background on the full master (Illustrious 832×1216, Anima 928×1664)
+  2. Box-average downscale to 104×152 and 208×304 (transparent pixels skipped)
   3. Snap to that character's palette file (no dither)
   4. Reapply alpha
 
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from PIL import Image
@@ -25,8 +26,8 @@ CHROMA = {
     # Old white-bg masters (pre-chroma pipeline).
     "white": (255, 255, 255),
 }
-SPRITE_1X = (72, 128)
-SPRITE_2X = (144, 256)
+SPRITE_1X = (104, 152)
+SPRITE_2X = (208, 304)
 
 
 def load_palette(path: Path) -> list[tuple[int, int, int]]:
@@ -67,8 +68,48 @@ def chroma_to_alpha(img: Image.Image, bg: str | None, tol: int) -> Image.Image:
     return rgba
 
 
-def nearest(img: Image.Image, size: tuple[int, int]) -> Image.Image:
-    return img.resize(size, resample=Image.Resampling.NEAREST)
+def box_downscale(img: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """Area average. Skip alpha 0 so a keyed fringe does not tint the figure."""
+    rgba = img.convert("RGBA")
+    sw, sh = rgba.size
+    dw, dh = size
+    src = rgba.load()
+    out = Image.new("RGBA", size)
+    dst = out.load()
+    for y in range(dh):
+        y0 = y * sh / dh
+        y1 = (y + 1) * sh / dh
+        iy0 = math.floor(y0)
+        iy1 = min(sh, math.ceil(y1))
+        for x in range(dw):
+            x0 = x * sw / dw
+            x1 = (x + 1) * sw / dw
+            ix0 = math.floor(x0)
+            ix1 = min(sw, math.ceil(x1))
+            wr = wg = wb = wa = cover = 0.0
+            for sy in range(iy0, iy1):
+                wy = min(sy + 1, y1) - max(sy, y0)
+                if wy <= 0:
+                    continue
+                for sx in range(ix0, ix1):
+                    wx = min(sx + 1, x1) - max(sx, x0)
+                    if wx <= 0:
+                        continue
+                    area = wx * wy
+                    cover += area
+                    r, g, b, a = src[sx, sy]
+                    if a == 0:
+                        continue
+                    aw = area * (a / 255)
+                    wr += r * aw
+                    wg += g * aw
+                    wb += b * aw
+                    wa += aw
+            if cover <= 0 or wa * 2 < cover:
+                dst[x, y] = (0, 0, 0, 0)
+            else:
+                dst[x, y] = (round(wr / wa), round(wg / wa), round(wb / wa), 255)
+    return out
 
 
 def snap_palette(img: Image.Image, palette: list[tuple[int, int, int]]) -> Image.Image:
@@ -102,11 +143,11 @@ def snap_palette(img: Image.Image, palette: list[tuple[int, int, int]]) -> Image
 def process(master: Path, palette_path: Path, bg: str | None, tol: int, out_dir: Path, cid: str) -> None:
     img = Image.open(master)
     keyed = chroma_to_alpha(img, bg, tol)
-    s1 = snap_palette(nearest(keyed, SPRITE_1X), load_palette(palette_path))
-    s2 = snap_palette(nearest(keyed, SPRITE_2X), load_palette(palette_path))
+    s1 = snap_palette(box_downscale(keyed, SPRITE_1X), load_palette(palette_path))
+    s2 = snap_palette(box_downscale(keyed, SPRITE_2X), load_palette(palette_path))
     out_dir.mkdir(parents=True, exist_ok=True)
-    p1 = out_dir / f"{cid}-72x128.png"
-    p2 = out_dir / f"{cid}-144x256.png"
+    p1 = out_dir / f"{cid}-{SPRITE_1X[0]}x{SPRITE_1X[1]}.png"
+    p2 = out_dir / f"{cid}-{SPRITE_2X[0]}x{SPRITE_2X[1]}.png"
     s1.save(p1)
     s2.save(p2)
     print(f"Wrote {p1}")

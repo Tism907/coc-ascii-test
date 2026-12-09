@@ -9,6 +9,7 @@ import {
   characterPrompt,
   comfyWorkflow,
   DEFAULT_STILL,
+  stillGenSize,
   isUnetOnlyCheckpoint,
   locationPrompt,
   pickCheckpoint,
@@ -120,6 +121,8 @@ describe("dual-layer still prompts", () => {
     const charWf = comfyWorkflow(ch, DEFAULT_STILL, 1, "character") as Record<string, { class_type: string }>;
     const locTypes = Object.values(locWf).map((n) => n.class_type);
     const charTypes = Object.values(charWf).map((n) => n.class_type);
+    expect(locWf["5"]?.inputs).toMatchObject({ width: 1024, height: 1024 });
+    expect(stillGenSize(DEFAULT_STILL, "character")).toEqual({ w: 832, h: 1216 });
     expect(locTypes).toContain("CheckpointLoaderSimple");
     expect(locTypes).toContain("KSampler");
     expect(locTypes).not.toContain("ImageRemoveBackground+");
@@ -139,6 +142,7 @@ describe("dual-layer still prompts", () => {
     expect(locWf["2"]?.class_type).toBe("CLIPLoader");
     expect(locWf["2"]?.inputs?.type).toBe(ANIMA_CLIP_TYPE);
     expect(locWf["6"]?.inputs?.clip).toEqual(["10", 1]);
+    expect(locWf["5"]?.inputs).toMatchObject({ width: 1328, height: 1328 });
   });
 
   it("reroutes Pony+Anima-UNET checkpoint to the Anima graph (avoids CLIP None)", () => {

@@ -8,10 +8,19 @@ import {
   pickCheckpoint,
   renderStill,
   saveStillSettings,
+  stillGenSize,
   type StillSettings,
   type StillStack,
 } from "./still";
-import { chromaKeyToAlpha, keyPlateToAlpha, resolveChromaBg, type ChromaBg } from "./sprite-pipeline";
+import {
+  boxDownscale,
+  chromaKeyToAlpha,
+  fittedSize,
+  keyPlateToAlpha,
+  resolveChromaBg,
+  type ChromaBg,
+  type RgbaBuffer,
+} from "./sprite-pipeline";
 import {
   createGame,
   doRecallToCamp,
@@ -491,13 +500,21 @@ function bindStillControls(): void {
       saveStillSettings(settings);
       for (const input of document.querySelectorAll<HTMLInputElement>("[data-still-set]")) {
         const k = input.dataset.stillSet as keyof StillSettings;
-        if (k === "steps" || k === "cfg" || k === "width" || k === "height") {
+        if (k === "steps" || k === "cfg") {
           input.value = String(settings[k]);
         }
       }
       if (!posLoc.dataset.edited && !posChar.dataset.edited) rebuild();
+      refreshSize();
     });
   }
+  const refreshSize = () => {
+    const c = stillGenSize(settings, "character");
+    const l = stillGenSize(settings, "location");
+    const el = q("[data-still-size]");
+    if (el) el.textContent = `Character ${c.w}×${c.h} · Location ${l.w}×${l.h}`;
+  };
+  refreshSize();
   const rembgBox = q<HTMLInputElement>("[data-still-use-rembg]");
   if (rembgBox) {
     rembgBox.checked = settings.useRembg;
@@ -529,6 +546,7 @@ function bindStillControls(): void {
   ckpt?.addEventListener("change", () => {
     settings = { ...settings, checkpoint: ckpt.value };
     saveStillSettings(settings);
+    refreshSize();
   });
   const loadModels = async (quiet: boolean) => {
     try {
@@ -537,6 +555,7 @@ function bindStillControls(): void {
       if (pick !== settings.checkpoint) {
         settings = { ...settings, checkpoint: pick };
         saveStillSettings(settings);
+        refreshSize();
       }
       setCkptOptions(names);
       if (!quiet) status.textContent = `${names.length} models`;
@@ -555,46 +574,100 @@ function bindStillControls(): void {
     );
     status.textContent = "prompts copied";
   });
-  /** Location sits behind. The character is chroma-keyed and drawn on top. */
+  /** Location sits behind. The character is chroma-keyed, box-fit, and drawn on top. */
+  let locBuf: RgbaBuffer | null = null;
+  let charBuf: RgbaBuffer | null = null;
   const syncComposite = () => {
     const hasLoc = !locImg.hidden && locImg.getAttribute("src") != null;
     const hasChar = !charCanvas.hidden;
     charCanvas.classList.toggle("is-overlay", hasLoc && hasChar);
     masterWrap.hidden = !hasLoc && !hasChar;
   };
-  const showLocation = (url: string) => {
-    locImg.src = url;
-    locImg.hidden = false;
-    syncComposite();
+  const previewMax = () => {
+    const host = masterWrap.parentElement ?? masterWrap;
+    return { w: Math.max(96, (host.clientWidth || 220) - 4), h: 384 };
   };
-  const showCharacter = async (url: string, bg: ChromaBg) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve();
-      img.onerror = () => reject(new Error("character image failed to load"));
+  const imageDataFrom = (buf: RgbaBuffer) => new ImageData(new Uint8ClampedArray(buf.data), buf.width, buf.height);
+  const bufToUrl = (buf: RgbaBuffer) => {
+    const c = document.createElement("canvas");
+    c.width = buf.width;
+    c.height = buf.height;
+    const ctx = c.getContext("2d");
+    if (!ctx) return "";
+    ctx.putImageData(imageDataFrom(buf), 0, 0);
+    return c.toDataURL();
+  };
+  const loadImage = (url: string) =>
+    new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("image failed to load"));
       img.src = url;
     });
-    charCanvas.width = img.naturalWidth;
-    charCanvas.height = img.naturalHeight;
-    const ctx = charCanvas.getContext("2d");
+  const imageToRgba = (img: HTMLImageElement): RgbaBuffer => {
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    const ctx = c.getContext("2d");
     if (!ctx) throw new Error("no canvas");
-    ctx.clearRect(0, 0, charCanvas.width, charCanvas.height);
     ctx.drawImage(img, 0, 0);
+    const frame = ctx.getImageData(0, 0, c.width, c.height);
+    return { width: c.width, height: c.height, data: frame.data };
+  };
+  const paintPreview = () => {
+    const max = previewMax();
+    const locFit = locBuf ? fittedSize(locBuf.width, locBuf.height, max.w, max.h) : null;
+    const charFit = charBuf ? fittedSize(charBuf.width, charBuf.height, max.w, max.h) : null;
+    if (locBuf && locFit) {
+      const small = boxDownscale(locBuf, locFit.w, locFit.h);
+      locImg.src = bufToUrl(small);
+      locImg.width = small.width;
+      locImg.height = small.height;
+      locImg.hidden = false;
+    }
+    if (charBuf) {
+      const frameW = locFit?.w ?? charFit?.w ?? charBuf.width;
+      const frameH = locFit?.h ?? charFit?.h ?? charBuf.height;
+      const sprite = fittedSize(charBuf.width, charBuf.height, frameW, frameH);
+      const scaled = boxDownscale(charBuf, sprite.w, sprite.h);
+      const ctx = charCanvas.getContext("2d");
+      if (!ctx) throw new Error("no canvas");
+      charCanvas.width = frameW;
+      charCanvas.height = frameH;
+      ctx.clearRect(0, 0, frameW, frameH);
+      ctx.putImageData(imageDataFrom(scaled), Math.floor((frameW - scaled.width) / 2), Math.floor((frameH - scaled.height) / 2));
+      charCanvas.hidden = false;
+    }
+    syncComposite();
+  };
+  const showLocation = async (url: string) => {
+    locBuf = imageToRgba(await loadImage(url));
+    paintPreview();
+  };
+  const showCharacter = async (url: string, bg: ChromaBg) => {
+    const img = await loadImage(url);
     try {
-      const frame = ctx.getImageData(0, 0, charCanvas.width, charCanvas.height);
-      const rgba = { width: charCanvas.width, height: charCanvas.height, data: frame.data };
+      const rgba = imageToRgba(img);
       chromaKeyToAlpha(rgba, bg);
       const plated = keyPlateToAlpha(rgba);
-      ctx.putImageData(frame, 0, 0);
-      if (!plated && frame.data[3] !== 0) {
+      charBuf = rgba;
+      paintPreview();
+      if (!plated && rgba.data[3] !== 0) {
         status.textContent = "Character background stayed opaque. It was not a flat plate the key could cut.";
       }
     } catch {
       status.textContent = "Character stayed opaque. ComfyUI needs --enable-cors-header \"*\" to key the background.";
+      charBuf = null;
+      const fit = fittedSize(img.naturalWidth, img.naturalHeight, previewMax().w, previewMax().h);
+      const ctx = charCanvas.getContext("2d");
+      if (!ctx) throw new Error("no canvas");
+      charCanvas.width = fit.w;
+      charCanvas.height = fit.h;
+      ctx.drawImage(img, 0, 0, fit.w, fit.h);
+      charCanvas.hidden = false;
+      syncComposite();
     }
-    charCanvas.hidden = false;
-    syncComposite();
   };
   const runLayer = async (layer: "location" | "character") => {
     if (layer === "location" && !posLoc.dataset.edited) {
@@ -612,7 +685,7 @@ function bindStillControls(): void {
         ? { positive: posLoc.value, negative: negLoc.value }
         : { positive: posChar.value, negative: neg.value };
     const url = await renderStill(prompt, settings, (s) => (status.textContent = s), layer);
-    if (layer === "location") showLocation(url);
+    if (layer === "location") await showLocation(url);
     else await showCharacter(url, resolveChromaBg({ ...charOpts(), fallback: settings.chromaBg }));
   };
   const bindMake = (sel: string, layers: ("location" | "character")[]) => {

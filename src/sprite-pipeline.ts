@@ -1,17 +1,34 @@
 /**
- * Locked ASCII CoC sprite pipeline sizes + offline post-chain helpers.
+ * Sprite sizes + post-chain helpers.
  *
- * Master still: 720×1280. Character layers: chroma-key → nearest-neighbor
- * downscale to 72×128 and 144×256 → snap to per-character palette (no dither)
- * → reapply alpha. Map icons stay 16×16. Paper doll is out of scope.
+ * Comfy generates on the checkpoint's own grid (see stillGenSize):
+ *   NovaPixel / Pony character 832×1216, location 1024×1024.
+ *   Anima character 928×1664, location 1328×1328.
+ * Character layers: chroma-key → box-average down to 104×152 and 208×304
+ * (exact ÷8 and ÷4 of 832×1216) → snap to the character palette (no dither)
+ * → reapply alpha. Location stills box-fit into the panel so the whole
+ * place is visible. Map icons stay 16×16. Older 72×128 / 144×256 files
+ * still display at their own pixel size. Paper doll is out of scope.
  */
 
-export const MASTER_SIZE = { w: 720, h: 1280 } as const;
-export const SPRITE_1X = { w: 72, h: 128 } as const;
-export const SPRITE_2X = { w: 144, h: 256 } as const;
+/** Illustrious portrait bucket. 104×152 is ÷8, 208×304 is ÷4. */
+export const MASTER_SIZE = { w: 832, h: 1216 } as const;
+export const SPRITE_1X = { w: 104, h: 152 } as const;
+export const SPRITE_2X = { w: 208, h: 304 } as const;
+/** Square place tile. 256×256 is ÷4 of the 1024×1024 location bucket. */
+export const LOCATION_STILL = { w: 256, h: 256 } as const;
 export const MAP_ICON_SIZE = { w: 16, h: 16 } as const;
 /** Location panel heights (multiples of 128). */
 export const LOCATION_PANEL_HEIGHTS = [256, 384] as const;
+
+/** Pixel size encoded in a sprite filename, else `fallback`. */
+export function spriteSizeFromPath(path: string, fallback: { w: number; h: number }): { w: number; h: number } {
+  const known = [SPRITE_1X, SPRITE_2X, { w: 72, h: 128 }, { w: 144, h: 256 }, LOCATION_STILL];
+  for (const s of known) {
+    if (path.includes(`${s.w}x${s.h}`)) return { w: s.w, h: s.h };
+  }
+  return fallback;
+}
 
 export type ChromaBg = "green" | "magenta";
 
@@ -206,6 +223,72 @@ export function keyPlateToAlpha(buf: RgbaBuffer, pad = 16, maxSpread = 40): bool
   return qt > 0;
 }
 
+/**
+ * Area-average resize. Transparent pixels are skipped so a keyed fringe
+ * does not tint the figure. A destination pixel that is less than half
+ * opaque becomes fully transparent; otherwise alpha is 255.
+ */
+export function boxDownscale(src: RgbaBuffer, dw: number, dh: number): RgbaBuffer {
+  const out = new Uint8ClampedArray(Math.max(0, dw) * Math.max(0, dh) * 4);
+  const { width: sw, height: sh, data } = src;
+  if (dw < 1 || dh < 1 || sw < 1 || sh < 1) return { width: Math.max(0, dw), height: Math.max(0, dh), data: out };
+  for (let y = 0; y < dh; y++) {
+    const y0 = (y * sh) / dh;
+    const y1 = ((y + 1) * sh) / dh;
+    const iy0 = Math.floor(y0);
+    const iy1 = Math.min(sh, Math.ceil(y1));
+    for (let x = 0; x < dw; x++) {
+      const x0 = (x * sw) / dw;
+      const x1 = ((x + 1) * sw) / dw;
+      const ix0 = Math.floor(x0);
+      const ix1 = Math.min(sw, Math.ceil(x1));
+      let wr = 0;
+      let wg = 0;
+      let wb = 0;
+      let wa = 0;
+      let cover = 0;
+      for (let sy = iy0; sy < iy1; sy++) {
+        const wy = Math.min(sy + 1, y1) - Math.max(sy, y0);
+        if (wy <= 0) continue;
+        for (let sx = ix0; sx < ix1; sx++) {
+          const wx = Math.min(sx + 1, x1) - Math.max(sx, x0);
+          if (wx <= 0) continue;
+          const area = wx * wy;
+          cover += area;
+          const i = (sy * sw + sx) * 4;
+          const a = data[i + 3]!;
+          if (a === 0) continue;
+          const aw = area * (a / 255);
+          wr += data[i]! * aw;
+          wg += data[i + 1]! * aw;
+          wb += data[i + 2]! * aw;
+          wa += aw;
+        }
+      }
+      const di = (y * dw + x) * 4;
+      if (cover <= 0 || wa * 2 < cover) continue;
+      out[di] = Math.round(wr / wa);
+      out[di + 1] = Math.round(wg / wa);
+      out[di + 2] = Math.round(wb / wa);
+      out[di + 3] = 255;
+    }
+  }
+  return { width: dw, height: dh, data: out };
+}
+
+/** Largest size that fits in maxW×maxH, keeping aspect, never upscaling. */
+export function fittedSize(
+  srcW: number,
+  srcH: number,
+  maxW: number,
+  maxH: number,
+): { w: number; h: number } {
+  const sw = Math.max(1, srcW);
+  const sh = Math.max(1, srcH);
+  const scale = Math.min(Math.max(1, maxW) / sw, Math.max(1, maxH) / sh, 1);
+  return { w: Math.max(1, Math.round(sw * scale)), h: Math.max(1, Math.round(sh * scale)) };
+}
+
 /** Nearest-neighbor resize (preserves alpha). */
 export function nearestNeighborScale(src: RgbaBuffer, dw: number, dh: number): RgbaBuffer {
   const out = new Uint8ClampedArray(dw * dh * 4);
@@ -257,8 +340,9 @@ export interface ProcessCharacterResult {
 }
 
 /**
- * Full character post chain on an RGBA master (typically 720×1280):
- * chroma key → NN to 72×128 & 144×256 → palette snap → reapply alpha.
+ * Full character post chain on an RGBA master (Illustrious 832×1216,
+ * Anima 928×1664, or any other on-grid master):
+ * chroma key → box-average to 104×152 and 208×304 → palette snap → reapply alpha.
  */
 export function processCharacterLayer(
   master: RgbaBuffer,
@@ -273,8 +357,8 @@ export function processCharacterLayer(
   };
   chromaKeyToAlpha(keyed, bg, tolerance);
 
-  const sprite1x = nearestNeighborScale(keyed, SPRITE_1X.w, SPRITE_1X.h);
-  const sprite2x = nearestNeighborScale(keyed, SPRITE_2X.w, SPRITE_2X.h);
+  const sprite1x = boxDownscale(keyed, SPRITE_1X.w, SPRITE_1X.h);
+  const sprite2x = boxDownscale(keyed, SPRITE_2X.w, SPRITE_2X.h);
   snapToPalette(sprite1x, palette);
   snapToPalette(sprite2x, palette);
 

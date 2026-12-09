@@ -1,7 +1,8 @@
 /**
  * Dual-layer scene stills for the Location panel.
  *
- * Default stack: NovaPixel IL v3 (Illustrious checkpoint) at 720×1280.
+ * Default stack: NovaPixel IL v3 (Illustrious checkpoint).
+ * Character 832×1216, location 1024×1024. Anima uses Qwen-Image buckets.
  * Character layers use a chroma-key background (green, or magenta when the
  * character is green-coded) and an offline post chain — not runtime RemBG.
  * RemBG remains available only for old assets (`useRembg: true`).
@@ -17,7 +18,6 @@
 import type { GameState } from "./types";
 import { cupName, field, genderWord } from "./scenes/descriptors";
 import {
-  MASTER_SIZE,
   chromaBackgroundTags,
   resolveChromaBg,
   type ChromaBg,
@@ -42,8 +42,6 @@ export interface StillSettings {
   rembgNode: string;
   rembgSessionNode: string;
   rembgModel: string;
-  width: number;
-  height: number;
   steps: number;
   cfg: number;
   sampler: string;
@@ -85,8 +83,6 @@ export const DEFAULT_STILL: StillSettings = {
   rembgNode: "ImageRemoveBackground+",
   rembgSessionNode: "RemBGSession+",
   rembgModel: "isnet-anime: anime illustrations",
-  width: MASTER_SIZE.w,
-  height: MASTER_SIZE.h,
   steps: 28,
   cfg: 6.5,
   sampler: "euler_ancestral",
@@ -334,16 +330,34 @@ export function isUnetOnlyCheckpoint(ckpt: string, st: StillSettings = DEFAULT_S
   return false;
 }
 
+/**
+ * Latent size for a layer. Illustrious / Pony stay on the SDXL 64-grid near 1MP.
+ * Anima uses the Qwen-Image buckets (divisible by 16, not the SDXL grid).
+ */
+export function stillGenSize(st: StillSettings, layer: StillLayer): { w: number; h: number } {
+  if (resolveStillStack(st) === "anima") {
+    return layer === "character" ? { w: 928, h: 1664 } : { w: 1328, h: 1328 };
+  }
+  return layer === "character" ? { w: 832, h: 1216 } : { w: 1024, h: 1024 };
+}
+
 /** Stack actually used for the graph (Pony/NovaPixel + UNET-only ckpt → Anima). */
 export function resolveStillStack(st: StillSettings): StillStack {
   if ((st.stack === "pony" || st.stack === "novapixel") && isUnetOnlyCheckpoint(st.checkpoint, st)) return "anima";
   return st.stack;
 }
 
-function checkpointGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: boolean, prefix: string): Record<string, unknown> {
+function checkpointGraph(
+  p: StillPrompt,
+  st: StillSettings,
+  seed: number,
+  rembg: boolean,
+  prefix: string,
+  size: { w: number; h: number },
+): Record<string, unknown> {
   const g: Record<string, unknown> = {
     "4": { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: st.checkpoint } },
-    "5": { class_type: "EmptyLatentImage", inputs: { width: st.width, height: st.height, batch_size: 1 } },
+    "5": { class_type: "EmptyLatentImage", inputs: { width: size.w, height: size.h, batch_size: 1 } },
     "6": { class_type: "CLIPTextEncode", inputs: { text: p.positive, clip: ["4", 1] } },
     "7": { class_type: "CLIPTextEncode", inputs: { text: p.negative, clip: ["4", 1] } },
     "3": {
@@ -360,7 +374,13 @@ function checkpointGraph(p: StillPrompt, st: StillSettings, seed: number, rembg:
   return g;
 }
 
-function animaGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: boolean): Record<string, unknown> {
+function animaGraph(
+  p: StillPrompt,
+  st: StillSettings,
+  seed: number,
+  rembg: boolean,
+  size: { w: number; h: number },
+): Record<string, unknown> {
   // Qwen/Anima: separate UNET + CLIP(type=qwen_image) + VAE. LoraLoader clip out → encode.
   const g: Record<string, unknown> = {
     "1": { class_type: "UNETLoader", inputs: { unet_name: st.animaUnet, weight_dtype: "default" } },
@@ -375,7 +395,7 @@ function animaGraph(p: StillPrompt, st: StillSettings, seed: number, rembg: bool
     },
     "6": { class_type: "CLIPTextEncode", inputs: { clip: ["10", 1], text: p.positive } },
     "7": { class_type: "CLIPTextEncode", inputs: { clip: ["10", 1], text: p.negative } },
-    "5": { class_type: "EmptyLatentImage", inputs: { width: st.width, height: st.height, batch_size: 1 } },
+    "5": { class_type: "EmptyLatentImage", inputs: { width: size.w, height: size.h, batch_size: 1 } },
     "3": {
       class_type: "KSampler",
       inputs: {
@@ -415,9 +435,10 @@ export function comfyWorkflow(
 ): Record<string, unknown> {
   const rembg = layer === "character" && st.useRembg;
   const stack = resolveStillStack(st);
-  if (stack === "anima") return animaGraph(p, st, seed, rembg);
+  const size = stillGenSize(st, layer);
+  if (stack === "anima") return animaGraph(p, st, seed, rembg, size);
   const prefix = layer === "character" ? "coc_still_char" : "coc_still_loc";
-  return checkpointGraph(p, st, seed, rembg, prefix);
+  return checkpointGraph(p, st, seed, rembg, prefix, size);
 }
 
 /** Image checkpoints ComfyUI has (audio / 3D / UNET-only Anima dumps filtered out). */
@@ -460,6 +481,8 @@ export async function renderStill(
   const base = st.endpoint.replace(/\/+$/, "");
   const seed = Math.floor(Math.random() * 2 ** 32);
   const stack = resolveStillStack(st);
+  const size = stillGenSize(st, layer);
+  const label = `${layer} ${size.w}×${size.h}`;
   if ((st.stack === "pony" || st.stack === "novapixel") && stack === "anima") {
     onStatus("checkpoint is Anima UNET-only — using Anima stack (CLIP+VAE)…");
   }
@@ -495,7 +518,7 @@ export async function renderStill(
     throw new Error(`ComfyUI refused the job (${res.status}): ${msg}`);
   }
   const { prompt_id } = (await res.json()) as { prompt_id: string };
-  onStatus(layer === "character" ? "character queued…" : "location queued…");
+  onStatus(`${label} queued…`);
   for (let i = 0; i < 600; i++) {
     await new Promise((r) => setTimeout(r, 1000));
     const h = (await (await fetch(`${base}/history/${prompt_id}`)).json()) as Record<
@@ -523,7 +546,7 @@ export async function renderStill(
       const q = new URLSearchParams({ filename: img.filename, subfolder: img.subfolder, type: img.type });
       return `${base}/view?${q}`;
     }
-    onStatus(`${layer === "character" ? "character" : "location"}… ${i + 1}s`);
+    onStatus(`${label}… ${i + 1}s`);
   }
   throw new Error("ComfyUI took longer than 10 minutes.");
 }
