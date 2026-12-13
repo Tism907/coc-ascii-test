@@ -7,6 +7,8 @@ import { LOOK_CAMP } from "./log-lines";
 import { isSolidTile } from "./map-parse";
 import type { TileId } from "./palette";
 import type { GameState, Vec } from "./types";
+import { WORLD_H, WORLD_W } from "./world-data";
+import { worldTile } from "./world-tiles";
 
 export interface CampSite {
   /** Tile you stood on when the camp was put down. Recall returns here. */
@@ -40,25 +42,41 @@ export function atCampSite(state: GameState): boolean {
   return near(state.player, c.stand) || near(state.player, c.tent) || near(state.player, c.fire);
 }
 
+function onOverworld(state: GameState): boolean {
+  return state.flags["world.map"] === "overworld";
+}
+
+function groundAt(state: GameState, x: number, y: number): TileId | undefined {
+  if (onOverworld(state)) {
+    if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) return undefined;
+    return worldTile(x, y);
+  }
+  if (y < 0 || x < 0 || y >= state.height || x >= state.width) return undefined;
+  return state.tiles[y]?.[x];
+}
+
 function openGround(state: GameState, x: number, y: number): boolean {
-  if (y < 0 || x < 0 || y >= state.height || x >= state.width) return false;
-  const tile = state.tiles[y]![x];
+  const tile = groundAt(state, x, y);
   if (tile == null || isSolidTile(tile)) return false;
   if (state.player.x === x && state.player.y === y) return false;
   return !state.imps.some((i) => i.pos.x === x && i.pos.y === y);
 }
 
 function stamp(state: GameState, site: CampSite): void {
-  state.tiles[site.tent.y]![site.tent.x] = "tent";
-  state.tiles[site.fire.y]![site.fire.x] = "fire";
+  if (!onOverworld(state)) {
+    state.tiles[site.tent.y]![site.tent.x] = "tent";
+    state.tiles[site.fire.y]![site.fire.x] = "fire";
+  }
   state.camp = site;
 }
 
 function lift(state: GameState): CampSite | null {
   const site = state.camp;
   if (!site) return null;
-  state.tiles[site.tent.y]![site.tent.x] = site.underTent;
-  state.tiles[site.fire.y]![site.fire.x] = site.underFire;
+  if (!onOverworld(state)) {
+    state.tiles[site.tent.y]![site.tent.x] = site.underTent;
+    state.tiles[site.fire.y]![site.fire.x] = site.underFire;
+  }
   state.camp = null;
   return site;
 }
@@ -84,8 +102,8 @@ export function depositCamp(state: GameState): boolean {
     stand: { x: state.player.x, y: state.player.y },
     fire,
     tent,
-    underFire: state.tiles[fire.y]![fire.x]!,
-    underTent: state.tiles[tent.y]![tent.x]!,
+    underFire: groundAt(state, fire.x, fire.y)!,
+    underTent: groundAt(state, tent.x, tent.y)!,
   });
   state.log.push({
     text: previous ? "You move camp. The tent and the fire come with you." : LOOK_CAMP,
@@ -97,7 +115,7 @@ export function depositCamp(state: GameState): boolean {
 /** After the overworld tiles are rebuilt, put the deposited camp back on them. */
 export function restampCamp(state: GameState): void {
   const site = state.camp;
-  if (!site) return;
+  if (!site || onOverworld(state)) return;
   const underTent = state.tiles[site.tent.y]?.[site.tent.x];
   const underFire = state.tiles[site.fire.y]?.[site.fire.x];
   if (!underTent || !underFire) {

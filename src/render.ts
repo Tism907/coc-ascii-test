@@ -17,6 +17,7 @@ import {
   districtDisplayName,
   exitDestinationName,
   exitDirLabel,
+  readTile,
 } from "./world";
 import { atCampSite } from "./camp-site";
 import { PC_KIND_ID, appearanceVersion, getAppearance, usableBattleImage, usableSprite, type AppearanceEntry } from "./appearance";
@@ -51,12 +52,11 @@ const INVENTORY_SLOTS = [
 
 const REST_HOUR_OPTIONS = [1, 2, 4, 8] as const;
 
-/** Leave / Search / Rest / Sleep / Wait / Recall are live; Explore retired → Search. */
+/** Leave / Search / Rest / Sleep / Wait are live. Explore retired → Search. */
 export function actionButtonsMarkup(
   canLeave = true,
   canRest = false,
   canSearch = false,
-  canRecall = false,
   canMakeCamp = false,
   campDown = false,
 ): string {
@@ -78,7 +78,6 @@ export function actionButtonsMarkup(
         canMakeCamp,
         "Put down the tent and the fire. Rest and sleep happen here.",
       )}
-      ${btn("recall", campDown ? "Recall camp" : "Recall portal", canRecall, campDown ? "Return to your camp (+15 min)" : "Return to the portal (+15 min)")}
       <button type="button" class="action-btn" disabled title="[PLACEHOLDER] not in test scope">Masturbate</button>
       <button type="button" class="action-btn" disabled title="[PLACEHOLDER] not in test scope">Stats</button>
       <button type="button" class="action-btn" disabled title="[PLACEHOLDER] not in test scope">Debug: Contrive</button>
@@ -98,17 +97,12 @@ function leavePickerMarkup(state: GameState): string {
     const name = exitDestinationName(e);
     return `<button type="button" class="action-btn" data-leave-dir="${escapeHtml(e.dir)}">${escapeHtml(dir)} — ${escapeHtml(name)}</button>`;
   });
-  const recall =
-    !atCampSite(state)
-      ? `<button type="button" class="action-btn" data-camp-action="recall">${state.camp ? "Camp — your tent (+15 min)" : "Portal — where you arrived (+15 min)"}</button>`
-      : "";
   return `
     <div class="action-grid">
       ${rows.join("")}
-      ${recall}
       <button type="button" class="action-btn" data-camp-action="leave-cancel">Cancel</button>
     </div>
-    <div class="action-hint">Portal goes to the enemy strip. Forest, lake, and desert ask before you enter.</div>
+    <div class="action-hint">Portal goes to the enemy strip. Walk the land to cross a zone.</div>
   `;
 }
 
@@ -757,7 +751,6 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
   const canMakeCamp = !inB && !inScene && !grappled && currentMapId(state) === "overworld";
   // Camp Search rolls the ImpGang pool; strip has no encounters.
   const canSearch = !inB && !inScene && !grappled && currentMapId(state) !== "strip";
-  const canRecall = !inB && !inScene && !grappled && !atCampSite(state);
   const mode = state.edgeAsk
     ? `edge:${state.edgeAsk.area}`
     : lossSimOpen(state)
@@ -772,7 +765,7 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
         ? "rest"
         : waitPickerOpen
           ? "wait"
-          : `normal:${canLeave ? "leave" : "noleave"}:${canRest ? "rest" : "norest"}:${canSearch ? "search" : "nosearch"}:${canRecall ? "recall" : "norecall"}:${canMakeCamp ? "makecamp" : "nomake"}:${state.camp ? "down" : "up"}`;
+          : `normal:${canLeave ? "leave" : "noleave"}:${canRest ? "rest" : "norest"}:${canSearch ? "search" : "nosearch"}:${canMakeCamp ? "makecamp" : "nomake"}:${state.camp ? "down" : "up"}`;
   if (inB && !wasInBattle) {
     const active = root.querySelector<HTMLElement>(".tab-btn.active");
     tabBeforeBattle = active?.dataset.tab ?? "character";
@@ -805,7 +798,7 @@ function syncBattleActions(root: HTMLElement, state: GameState): void {
         ? restPickerMarkup()
         : waitPickerOpen
           ? waitPickerMarkup()
-          : actionButtonsMarkup(canLeave, canRest, canSearch, canRecall, canMakeCamp, state.camp != null);
+          : actionButtonsMarkup(canLeave, canRest, canSearch, canMakeCamp, state.camp != null);
     return;
   }
   body.innerHTML = `
@@ -993,7 +986,7 @@ function renderMap(
     for (let x = cam.x; x < cam.x + cam.viewW && x < state.width; x++) {
       const isPlayer = state.player.x === x && state.player.y === y;
       const actor = state.imps.find((i) => i.pos.x === x && i.pos.y === y);
-      const tile = state.tiles[y]![x]!;
+      const tile = readTile(state, x, y) ?? "rock";
       let glyph: string;
       let color: string;
       let extra = "";

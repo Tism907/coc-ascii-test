@@ -7,22 +7,25 @@ import forestJson from "../content/maps/forest_outer.json";
 import lakeJson from "../content/maps/lake.json";
 import desertJson from "../content/maps/desert_outer.json";
 import { CAMP } from "./camp-map";
-import { restampCamp } from "./camp-site";
+import { atCampSite, restampCamp } from "./camp-site";
 import { parseMapRows } from "./map-parse";
-import {
-  DISTRICTS,
-  districtAt,
-  distanceFromCamp,
-  getOverworld,
-  OVERWORLD_CAMP_SPAWN,
-  OVERWORLD_HEIGHT,
-  OVERWORLD_WIDTH,
-  type DistrictId,
-  type OverworldBuild,
-} from "./overworld-gen";
 import { buildStripMap, type StripBuild } from "./strip-map";
 import type { TileId } from "./palette";
 import type { GameState, ImpActor, Vec } from "./types";
+import {
+  CAMP_ENCOUNTERS,
+  FOOTPRINTS,
+  placeNameAt,
+  PORTAL_TILE,
+  SPAWN_TILE,
+  WORLD_H,
+  WORLD_W,
+  ZONES,
+  zoneAt,
+  zoneById,
+  type ZoneId,
+} from "./world-data";
+import { inIslandMoat, worldTile } from "./world-tiles";
 
 export interface MapExit {
   dir: string;
@@ -78,19 +81,40 @@ function stripAsMapDef(): MapDef {
 }
 
 function overworldAsMapDef(): MapDef {
-  const o = getOverworld();
   return {
-    id: o.id,
-    name: o.name,
-    level: o.level,
-    width: o.width,
-    height: o.height,
-    spawn: o.spawn,
-    exits: o.exits,
-    encounters: o.encounters,
-    discoveredFlag: o.discoveredFlag,
-    locationTags: o.locationTags,
+    id: "overworld",
+    name: "Mareth",
+    level: 0,
+    width: WORLD_W,
+    height: WORLD_H,
+    spawn: { ...SPAWN_TILE },
+    exits: [{ dir: "portal", to: "strip", x: PORTAL_TILE.x, y: PORTAL_TILE.y, requires: [] }],
+    encounters: ZONES.FO.encounters,
+    discoveredFlag: "discovered.overworld",
+    locationTags: "camp",
   };
+}
+
+/** Camp tent and fire sit on top of the generated land. Pocket maps still use state.tiles. */
+export function readTile(state: GameState, x: number, y: number): TileId | undefined {
+  if (currentMapId(state) === "overworld") {
+    if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) return undefined;
+    const camp = state.camp;
+    if (camp && camp.tent.x === x && camp.tent.y === y) return "tent";
+    if (camp && camp.fire.x === x && camp.fire.y === y) return "fire";
+    return worldTile(x, y);
+  }
+  if (y < 0 || x < 0 || y >= state.height || x >= state.width) return undefined;
+  return state.tiles[y]?.[x];
+}
+
+export function waterWalkable(state: GameState, x: number, y: number): boolean {
+  const z = zoneAt(x, y);
+  if (!z) return false;
+  if (z.id === "OC") return true;
+  if (z.id === "DS") return Boolean(state.flags["ship"]);
+  if (z.id === "LK" && inIslandMoat(x, y)) return Boolean(state.flags["boat"]);
+  return false;
 }
 
 /** Legacy pocket maps kept for travelTo / tests; default play uses overworld. */
@@ -128,61 +152,101 @@ export function isDiscovered(state: GameState, mapId: string): boolean {
   return Boolean(state.flags[m.discoveredFlag]);
 }
 
-export function currentDistrictId(state: GameState): DistrictId | "pocket" | "strip" {
-  const mapId = currentMapId(state);
-  if (mapId === "strip") return "strip";
-  if (mapId === "overworld") return districtAt(state.player.x, state.player.y);
-  if (mapId === "camp") return "camp";
-  if (mapId === "forest_outer" || mapId === "lake" || mapId === "desert_outer") {
-    return mapId;
-  }
-  return "pocket";
+export function currentZoneId(state: GameState): ZoneId | null {
+  if (currentMapId(state) !== "overworld") return null;
+  return zoneAt(state.player.x, state.player.y)?.id ?? null;
 }
 
-/** Sync world.district / discovery flags from the player tile (overworld). */
-export function syncDistrict(state: GameState): DistrictId | string {
-  const id = currentDistrictId(state);
+/** Sync world.zone / discovery from the player tile. */
+export function syncZone(state: GameState): string {
+  const mapId = currentMapId(state);
+  if (mapId !== "overworld") {
+    state.flags["world.zone"] = mapId;
+    state.flags["world.district"] = mapId;
+    return mapId;
+  }
+  const z = zoneAt(state.player.x, state.player.y);
+  const id = z?.id ?? "void";
+  state.flags["world.zone"] = id;
   state.flags["world.district"] = id;
-  if (id === "camp" || id === "forest_outer" || id === "lake" || id === "desert_outer" || id === "wilds") {
-    state.flags[`discovered.${id === "wilds" ? "wilds" : id}`] = true;
+  if (z) state.flags[`discovered.${z.id}`] = true;
+  for (const f of FOOTPRINTS) {
+    if (state.flags[`discovered.place.${f.id}`]) continue;
+    const inside = state.player.x >= f.x && state.player.y >= f.y && state.player.x < f.x + f.w && state.player.y < f.y + f.h;
+    const near =
+      f.kind === "feature" &&
+      state.player.x >= f.x - 1 &&
+      state.player.y >= f.y - 1 &&
+      state.player.x < f.x + f.w + 1 &&
+      state.player.y < f.y + f.h + 1;
+    if (!inside && !near) continue;
+    state.flags[`discovered.place.${f.id}`] = true;
+    state.log.push({ text: `You find ${f.name}.`, kind: "system" });
   }
   return id;
 }
 
+/**
+ * Saves from the 128×64 map restore a position that is void on this land.
+ * Drop that champion at the portal instead of a wall of rock. A save that
+ * already stands in a zone on the current world is left alone.
+ */
+export function resettleStaleOverworld(state: GameState): boolean {
+  if (currentMapId(state) !== "overworld") return false;
+  const sizeOk = state.width === WORLD_W && state.height === WORLD_H;
+  const here = zoneAt(state.player.x, state.player.y);
+  if (sizeOk && here) return false;
+  state.width = WORLD_W;
+  state.height = WORLD_H;
+  state.tiles = [];
+  state.player = { ...SPAWN_TILE };
+  if (state.camp && !zoneAt(state.camp.stand.x, state.camp.stand.y)) state.camp = null;
+  state.edgeAsk = null;
+  state.flags["discovered.overworld"] = true;
+  state.flags["discovered.P"] = true;
+  state.log.push({ text: "The land has shifted. You are back at the portal.", kind: "system" });
+  syncZone(state);
+  return true;
+}
+
+export function syncDistrict(state: GameState): string {
+  return syncZone(state);
+}
+
+export function zoneDisplayName(state: GameState): string {
+  if (currentMapId(state) === "overworld") {
+    const name = placeNameAt(state.player.x, state.player.y);
+    if (name) return name;
+  }
+  const id = currentZoneId(state);
+  if (id) return ZONES[id].name;
+  return currentMap(state).name;
+}
+
 export function districtDisplayName(state: GameState): string {
-  const id = currentDistrictId(state);
-  if (id === "strip") return getStrip().name;
-  if (id === "pocket") return currentMap(state).name;
-  return DISTRICTS[id as DistrictId]?.name ?? currentMap(state).name;
+  return zoneDisplayName(state);
 }
 
 export function isAtCamp(state: GameState): boolean {
-  const id = currentDistrictId(state);
-  return id === "camp" || currentMapId(state) === "camp";
+  return atCampSite(state);
 }
 
 /**
- * Pick a weighted encounter for the active district / map.
- * Effective level = player level + district danger + distance bonus on overworld.
+ * Pick a weighted encounter for the zone the player is standing in.
+ * At a deposited camp, Search uses the Imp Gang pool.
  */
 export function pickEncounter(state: GameState, roll01: number): MapEncounter | null {
-  const mapId = currentMapId(state);
-  let pool: MapEncounter[] = [];
-  let danger = 0;
-
-  if (mapId === "overworld") {
-    const d = districtAt(state.player.x, state.player.y);
-    const def = DISTRICTS[d];
-    pool = def.encounters;
-    danger = def.dangerBonus;
-    const dist = distanceFromCamp(state.player.x, state.player.y, campOrigin(state));
-    if (dist > 40) danger += 1;
-    if (dist > 55) danger += 1;
+  let pool: ZoneEncounterLike[] = [];
+  if (atCampSite(state) && currentMapId(state) !== "strip") {
+    pool = CAMP_ENCOUNTERS;
+  } else if (currentMapId(state) === "overworld") {
+    const z = zoneAt(state.player.x, state.player.y);
+    pool = z?.encounters ?? [];
   } else {
     pool = currentMap(state).encounters;
   }
 
-  const level = (Number(state.stats.level) || 0) + danger;
+  const level = Number(state.stats.level) || 0;
   const filtered = pool.filter((e) => e.minLevel <= level);
   if (!filtered.length) return null;
   const total = filtered.reduce((s, e) => s + e.weight, 0);
@@ -194,31 +258,31 @@ export function pickEncounter(state: GameState, roll01: number): MapEncounter | 
   return filtered[filtered.length - 1] ?? null;
 }
 
+interface ZoneEncounterLike {
+  id: string;
+  weight: number;
+  monster: string;
+  minLevel: number;
+  scene?: string;
+}
+
 /** Encounter chance 0–100 for a step (or Search). */
 export function encounterChanceAt(state: GameState): number {
   const mapId = currentMapId(state);
   if (mapId === "camp" || mapId === "strip") return 0;
+  if (atCampSite(state)) return 0;
   if (mapId === "overworld") {
-    const d = districtAt(state.player.x, state.player.y);
-    if (d === "camp") return 0;
-    let ch = DISTRICTS[d].encounterChance;
-    const dist = distanceFromCamp(state.player.x, state.player.y, campOrigin(state));
-    if (dist > 35) ch += 2;
-    if (dist > 50) ch += 3;
-    return Math.min(40, ch);
+    const z = zoneAt(state.player.x, state.player.y);
+    return z?.encounterChance ?? 0;
   }
-  // Legacy pocket maps.
   return 8;
 }
 
 export function seedWorldFlags(state: GameState): void {
   if (!state.flags["world.map"]) state.flags["world.map"] = "overworld";
   state.flags[overworldAsMapDef().discoveredFlag] = true;
-  state.flags[MAPS.camp.discoveredFlag] = true;
-  state.flags["discovered.forest_outer"] = true;
-  state.flags["discovered.lake"] = true;
-  state.flags["discovered.desert_outer"] = true;
-  syncDistrict(state);
+  state.flags["discovered.P"] = true;
+  syncZone(state);
 }
 
 export interface Camera {
@@ -241,8 +305,8 @@ export function cameraFor(state: GameState, playerX: number, playerY: number, vi
 export function locationArtKey(state: GameState): string {
   const mapId = currentMapId(state);
   if (mapId === "overworld") {
-    const d = districtAt(state.player.x, state.player.y);
-    return DISTRICTS[d].locationTags;
+    const z = zoneAt(state.player.x, state.player.y);
+    return z?.locationTags ?? "camp";
   }
   return currentMap(state).locationTags || mapId;
 }
@@ -314,14 +378,13 @@ function tilesFor(mapId: string): {
     };
   }
   if (mapId === "overworld") {
-    const o = getOverworld();
     return {
-      tiles: o.tiles.map((r) => r.slice()),
-      width: o.width,
-      height: o.height,
-      player: { ...o.spawn },
+      tiles: [],
+      width: WORLD_W,
+      height: WORLD_H,
+      player: { ...SPAWN_TILE },
       ferals: [],
-      actors: o.actors.map((a) => ({ ...a, pos: { ...a.pos } })),
+      actors: [],
     };
   }
   if (mapId === "camp") {
@@ -336,12 +399,11 @@ function tilesFor(mapId: string): {
   }
   const def = MAPS[mapId];
   if (!def?.rows?.length) {
-    const o = getOverworld();
     return {
-      tiles: o.tiles.map((r) => r.slice()),
-      width: o.width,
-      height: o.height,
-      player: def?.spawn ? { ...def.spawn } : { ...o.spawn },
+      tiles: [],
+      width: WORLD_W,
+      height: WORLD_H,
+      player: def?.spawn ? { ...def.spawn } : { ...SPAWN_TILE },
       ferals: [],
     };
   }
@@ -404,34 +466,9 @@ export function travelTo(state: GameState, mapId: string): boolean {
   return true;
 }
 
-function campOrigin(state: GameState): Vec {
-  return state.camp?.stand ?? getOverworld().spawn;
-}
-
 export function setMap(state: GameState, mapId: string): boolean {
   return travelTo(state, mapId);
 }
 
-/** Return to the deposited camp, or the portal approach if none is down. */
-export function recallToCamp(state: GameState, minutes = 15): boolean {
-  if (currentMapId(state) !== "overworld") {
-    if (!travelTo(state, "overworld")) return false;
-  }
-  const home = state.camp?.stand ?? getOverworld().spawn;
-  state.player = { ...home };
-  syncDistrict(state);
-  const where = state.camp ? "camp" : "the portal";
-  state.log.push({ text: `You make your way back to ${where}. (+${minutes} min)`, kind: "system" });
-  return true;
-}
-
-export type { DistrictId, OverworldBuild };
-export {
-  DISTRICTS,
-  districtAt,
-  distanceFromCamp,
-  getOverworld,
-  OVERWORLD_CAMP_SPAWN,
-  OVERWORLD_HEIGHT,
-  OVERWORLD_WIDTH,
-};
+export { zoneAt, zoneById, ZONES, WORLD_W as OVERWORLD_WIDTH, WORLD_H as OVERWORLD_HEIGHT, SPAWN_TILE as OVERWORLD_CAMP_SPAWN };
+export type { ZoneId };

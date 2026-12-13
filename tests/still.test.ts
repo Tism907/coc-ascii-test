@@ -208,20 +208,21 @@ describe("world plumbing", () => {
   it("seeds overworld discovery and camp location art key", () => {
     const { state } = createGame();
     expect(state.flags["discovered.overworld"]).toBe(true);
-    expect(state.flags["discovered.camp"]).toBe(true);
+    expect(state.flags["discovered.P"]).toBe(true);
     expect(currentMap(state).id).toBe("overworld");
     expect(locationArtKey(state)).toBe("camp");
     seedWorldFlags(state);
     expect(state.flags["world.map"]).toBe("overworld");
   });
 
-  it("district walk changes location art without map travel", async () => {
-    const { districtAt, locationArtKey: art, syncDistrict } = await import("../src/world");
+  it("zone walk changes location art without map travel", async () => {
+    const { locationArtKey: art, syncZone } = await import("../src/world");
+    const { ZONES } = await import("../src/world-data");
     const { state } = createGame({ openingLog: false });
-    expect(districtAt(state.player.x, state.player.y)).toBe("camp");
-    state.player = { x: 64, y: 8 };
-    syncDistrict(state);
-    expect(districtAt(state.player.x, state.player.y)).toBe("forest_outer");
+    expect(art(state)).toBe("camp");
+    const forest = ZONES.FO;
+    state.player = { x: forest.x + Math.floor(forest.w / 2), y: forest.y + Math.floor(forest.h / 2) };
+    syncZone(state);
     expect(art(state)).toBe("forest");
     expect(pickEncounter(state, 0)?.monster).toBeTruthy();
   });

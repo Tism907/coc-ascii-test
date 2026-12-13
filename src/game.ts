@@ -1,22 +1,23 @@
-import { inBounds, isSolidTile, parseCamp } from "./camp-map";
+import { isSolidTile, parseCamp } from "./camp-map";
 import { atCampSite } from "./camp-site";
 import { grantItem, rollFind } from "./finds";
 import { captureSinceSleep } from "./journal";
 import { defaultBody } from "./scenes/body";
-import { DISTRICTS, districtAt, getOverworld } from "./overworld-gen";
 import {
-  availableExits,
   currentMapId,
   encounterChanceAt,
   exitAt,
   pickEncounter,
-  recallToCamp,
+  readTile,
   seedWorldFlags,
-  syncDistrict,
+  syncZone,
   travelTo,
+  waterWalkable,
+  availableExits,
   type MapEncounter,
   type MapExit,
 } from "./world";
+import { CAMP_ENCOUNTERS, SPAWN_TILE, WORLD_H, WORLD_W, crossingGate, zoneAt } from "./world-data";
 import { tickPregnancy } from "./pregnancy";
 import { COC_FATIGUE_MAX, COC_LUST_MAX, COC_START, impBumpLust, maxHp } from "./defaults";
 import {
@@ -105,7 +106,6 @@ export function createGame(opts: CreateGameOptions = {}): {
   rng: Rng;
   clock: Clock;
 } {
-  const overworld = getOverworld();
   const parsed = opts.tiles
     ? {
         tiles: opts.tiles,
@@ -117,13 +117,13 @@ export function createGame(opts: CreateGameOptions = {}): {
         actors: undefined as ImpActor[] | undefined,
       }
     : {
-        tiles: overworld.tiles.map((r) => r.slice()),
-        width: overworld.width,
-        height: overworld.height,
-        player: { ...overworld.spawn },
+        tiles: [] as GameState["tiles"],
+        width: WORLD_W,
+        height: WORLD_H,
+        player: { ...SPAWN_TILE },
         imp: undefined as Vec | undefined,
         ferals: [] as Vec[],
-        actors: overworld.actors.map((a) => ({ ...a, pos: { ...a.pos } })),
+        actors: [] as ImpActor[],
       };
 
   const hpMax = maxHp(opts.stats?.tou ?? COC_START.tou);
@@ -229,7 +229,7 @@ export function createGame(opts: CreateGameOptions = {}): {
     // Full overworld play: discovery flags + contiguous near-camp map.
     seedWorldFlags(state);
     state.flags["world.map"] = "overworld";
-    syncDistrict(state);
+    syncZone(state);
   } else {
     // Isolated / unit-test maps: treat as camp so walk encounters don't fire
     // (legacy "overworld" default made boxedFloor cooldown loops hang forever).
@@ -306,14 +306,14 @@ export function samePos(a: Vec, b: Vec): boolean {
 }
 
 export function tileAt(state: GameState, x: number, y: number) {
-  if (!inBounds(state.width, state.height, x, y)) return undefined;
-  return state.tiles[y]![x];
+  return readTile(state, x, y);
 }
 
 /** Solid tiles, water, camp objects, and the map edge all block movement. */
 export function isBlocked(state: GameState, x: number, y: number): boolean {
   const tile = tileAt(state, x, y);
   if (tile == null) return true;
+  if (tile === "water" && waterWalkable(state, x, y)) return false;
   return isSolidTile(tile);
 }
 
@@ -403,13 +403,14 @@ export function tryMove(
   }
 
   if (currentMapId(state) === "overworld") {
-    const from = districtAt(state.player.x, state.player.y);
-    const into = districtAt(nx, ny);
-    if (into !== from && (into === "forest_outer" || into === "lake" || into === "desert_outer")) {
-      state.edgeAsk = { area: into };
-      const place = into === "forest_outer" ? "the forest" : into === "lake" ? "the lake" : "the desert";
-      pushLog(state, { text: `You are at the edge of ${place}. Enter it?`, kind: "system" });
-      return idleTurn();
+    const from = zoneAt(state.player.x, state.player.y);
+    const into = zoneAt(nx, ny);
+    if (from && into && from.id !== into.id) {
+      const gate = crossingGate(from.id, into.id, Number(state.stats.level) || 0, state.flags);
+      if (!gate.ok) {
+        if ("message" in gate) pushLog(state, { text: gate.message, kind: "system" });
+        return { ok: false, reason: "blocked" };
+      }
     }
   }
 
@@ -429,7 +430,7 @@ export function tryMove(
   advanceClock(state, 1);
   if (state.bumpCooldown > 0) state.bumpCooldown -= 1;
   if (state.impFlashBeatsLeft > 0) state.impFlashBeatsLeft -= 1;
-  syncDistrict(state);
+  syncZone(state);
 
   // Walk-triggered encounter → combat (not a log-only slot machine).
   if (maybeExploreEncounter(state, rng)) {
@@ -477,7 +478,7 @@ export function setEncounterSceneHandler(
 }
 
 function campSearchPool(): MapEncounter[] {
-  return DISTRICTS.camp.encounters;
+  return CAMP_ENCOUNTERS;
 }
 
 /** Start a map encounter: scene narration when present, else raw combat. */
@@ -574,23 +575,11 @@ export function startEncounterBattle(state: GameState, monster: string, quiet = 
   return false;
 }
 
-/** Yes enters that area's map. No leaves her on the overworld tile she already stands on. */
-export function answerEdge(state: GameState, yes: boolean): boolean {
-  const ask = state.edgeAsk;
-  if (!ask) return false;
+/** Kept so old saves that still hold an edge prompt can clear it. Entering land no longer asks. */
+export function answerEdge(state: GameState, _yes: boolean): boolean {
+  if (!state.edgeAsk) return false;
   state.edgeAsk = null;
-  if (!yes) {
-    pushLog(state, { text: "You turn back.", kind: "system" });
-    return true;
-  }
-  return travelTo(state, ask.area);
-}
-
-/** Recall to camp hearth on the overworld (+15 min). */
-export function doRecallToCamp(state: GameState): boolean {
-  if (state.battle || isGrappled(state) || isEventPending(state) || state.scene || state.lossSim) return false;
-  advanceClock(state, 15);
-  return recallToCamp(state, 15);
+  return true;
 }
 
 /** Imp takes one wander step. Never pathfinds toward the player. */

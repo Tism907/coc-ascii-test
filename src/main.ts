@@ -23,7 +23,6 @@ import {
 } from "./sprite-pipeline";
 import {
   createGame,
-  doRecallToCamp,
   wireImpAlias,
   feralImps,
   isGrappled,
@@ -79,7 +78,7 @@ import { chooseScene, openScene } from "./scenes/runner";
 import { depositCamp } from "./camp-site";
 import { clearStorage, loadFromStorage, saveToStorage } from "./save";
 import { applyLossChoice, lossSimOpen } from "./loss-sim";
-import { locationArtKey } from "./world";
+import { locationArtKey, resettleStaleOverworld } from "./world";
 import { library } from "./scenes/library";
 import {
   closeActionPickers,
@@ -123,12 +122,17 @@ if (!anyDemo) {
   const saved = loadFromStorage();
   if (saved) {
     wireImpAlias(saved);
+    resettleStaleOverworld(saved);
     state = saved;
   }
 }
 if (!wantChargen) state.flags["chargen.done"] = true;
 let chargenDraft: ChargenDraft | null = wantChargen && !isChargenDone(state) ? freshChargenDraft() : null;
 let pauseOpen = false;
+const heldDirs = new Set<Dir>();
+let walkDir: Dir | null = null;
+let walkTimer: number | null = null;
+const WALK_MS = 120;
 
 const root = document.getElementById("app");
 if (!root) throw new Error("#app missing");
@@ -161,12 +165,6 @@ function visual(): {
 
 function paint(): void {
   render(handles, state, visual());
-}
-
-function handleDir(dir: Dir): void {
-  tryMove(state, rng, dir, clock.now());
-  flashOn = isFlashing();
-  paint();
 }
 
 function handleBattle(action: BattleAction): void {
@@ -270,14 +268,6 @@ function handleCampAction(action: CampAction): void {
     paint();
     return;
   }
-  if (action === "recall") {
-    if (doRecallToCamp(state)) {
-      closeActionPickers();
-      setStatus("Returned to camp.");
-    }
-    paint();
-    return;
-  }
   if (action === "rest-till-dawn") {
     if (restTillDawn(state)) {
       closeActionPickers();
@@ -286,6 +276,7 @@ function handleCampAction(action: CampAction): void {
     paint();
     return;
   }
+  if (typeof action === "string") return;
   if ("leaveDir" in action) {
     const before = String(state.flags["world.map"] ?? "camp");
     const ok = takeMapExitByDir(state, action.leaveDir);
@@ -378,6 +369,7 @@ function doLoad(): void {
     return;
   }
   wireImpAlias(next);
+  resettleStaleOverworld(next);
   state = next;
   chargenDraft = isChargenDone(state) ? null : freshChargenDraft();
   pauseOpen = false;
@@ -920,6 +912,87 @@ function finishChargen(): void {
 
 syncChargenOverlay();
 
+function walkHeldBlocked(): boolean {
+  return Boolean(
+    chargenDraft ||
+      pauseOpen ||
+      state.battle ||
+      state.scene ||
+      state.lossSim ||
+      state.edgeAsk ||
+      isGrappled(state) ||
+      lossSimOpen(state),
+  );
+}
+
+function haltWalk(): void {
+  walkDir = null;
+  if (walkTimer != null) {
+    window.clearInterval(walkTimer);
+    walkTimer = null;
+  }
+}
+
+/** One step of a held direction. Returns false when the hold should stop repeating. */
+function stepHeldWalk(): boolean {
+  if (!walkDir || walkHeldBlocked()) {
+    haltWalk();
+    return false;
+  }
+  const dir = walkDir;
+  const target = bumpedRegularImp(state, dir);
+  if (target) {
+    haltWalk();
+    startBattle(state, target);
+    paint();
+    return false;
+  }
+  const before = `${state.player.x},${state.player.y}`;
+  const result = tryMove(state, rng, dir, clock.now());
+  flashOn = isFlashing();
+  paint();
+  if (walkHeldBlocked()) {
+    haltWalk();
+    return false;
+  }
+  const after = `${state.player.x},${state.player.y}`;
+  return result.ok || after !== before;
+}
+
+function startHeldWalk(dir: Dir): void {
+  heldDirs.add(dir);
+  walkDir = dir;
+  const keep = stepHeldWalk();
+  if (!keep || !walkDir) {
+    haltWalk();
+    return;
+  }
+  if (walkTimer == null) {
+    walkTimer = window.setInterval(() => {
+      if (!stepHeldWalk()) haltWalk();
+    }, WALK_MS);
+  }
+}
+
+window.addEventListener("keyup", (ev) => {
+  const dir = keyToDir(ev.key);
+  if (!dir) return;
+  heldDirs.delete(dir);
+  if (walkDir !== dir) return;
+  const next = heldDirs.values().next().value ?? null;
+  if (!next) {
+    haltWalk();
+    return;
+  }
+  walkDir = next;
+  if (walkTimer == null) startHeldWalk(next);
+});
+
+window.addEventListener("blur", () => {
+  heldDirs.clear();
+  haltWalk();
+});
+
 window.addEventListener("keydown", (ev) => {
   if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const tag = (ev.target as HTMLElement | null)?.tagName;
@@ -1008,14 +1081,8 @@ window.addEventListener("keydown", (ev) => {
   const dir = keyToDir(ev.key);
   if (!dir) return;
   ev.preventDefault();
-  // Walking into any adjacent foe (imp, feral / FeralImps, …) starts normal battle.
-  const target = bumpedRegularImp(state, dir);
-  if (target) {
-    startBattle(state, target);
-    paint();
-    return;
-  }
-  handleDir(dir);
+  if (heldDirs.has(dir) && walkDir === dir) return;
+  startHeldWalk(dir);
 });
 
 function tick(now: number): void {
