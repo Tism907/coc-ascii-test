@@ -344,12 +344,4 @@ library glob (or lazy-load it) and point the map/encounters at its ids.
 - **Wirable packets** in `content/cocx_data/`: flags, monsters, perks, status effects, helpers,
   appearance_bands, body_fields. Monsters feed `monsterRuntime()` (battle snapshots).
 
-## v10.1 — imp contact goes straight into combat
 
-- The regular imp walking into you (or you into it) starts a battle immediately. The 4-beat bump
-  scene is no longer triggered by contact. Its code (`startBumpEvent`, `IMP_BUMP_BEATS`) is kept but
-  dormant, so nothing was deleted.
-- Lose → the ripped CoCX loss scene; win → `imp_victory`; win or flee → the imp backs off and can't
-  re-engage for `PH_IMP_BUMP_COOLDOWN_STEPS` (10) steps.
-- Ferals are unchanged: contact still starts the A/D strafe grapple.
-- `?demo=bump` now shows the contact → battle start.
