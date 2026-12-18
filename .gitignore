@@ -3,7 +3,6 @@ vite-bundle/
 *.log
 .DS_Store
 Thumbs.db
-play/
 screenshots-kept/
 *.local
 .vscode/
